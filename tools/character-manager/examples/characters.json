@@ -1,0 +1,6156 @@
+[
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "e2d21175-5bbf-424f-ac1e-24598cf5b9e5",
+    "name": "Entry-level Kobold engineer",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 0,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 0,
+      "INT": 2,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "2be0f426-35f1-4fdb-ae4b-0de23445a9cd": {
+        "id": "2be0f426-35f1-4fdb-ae4b-0de23445a9cd",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "02b18c1a-a582-47a1-af3e-ac49f103faec": {
+        "id": "02b18c1a-a582-47a1-af3e-ac49f103faec",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-energetics",
+        "rank": 1,
+        "cost": 5,
+        "name": "Energetics 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "7505bca2-8d93-4604-a2d8-d9ce1fba630f": {
+        "id": "7505bca2-8d93-4604-a2d8-d9ce1fba630f",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 1,
+        "cost": 5,
+        "name": "Computation 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 127,
+      "shimmer": 127,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "69457d34-1082-4d3b-a99b-fc96c19071ba": {
+          "id": "69457d34-1082-4d3b-a99b-fc96c19071ba",
+          "kind": "gadget",
+          "name": "omniwrench",
+          "size": "handheld",
+          "children": [
+            "82945a4a-ac16-435d-ad14-cb05b51c616a",
+            "e593bdce-4f08-4faa-a5e4-6e8a80a10fe1",
+            "5c983914-9bea-4593-a305-ed53264193c4",
+            "92200c87-9f21-4655-aba1-bfc1b495e468",
+            "b146a54e-f4a0-42ed-a3ac-6794df37f0ef",
+            "2208f65a-a655-4193-a0ef-b4772405ebc1"
+          ],
+          "config": {
+            "fabricationRank": 1,
+            "form": "ordinary"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "e2d21175-5bbf-424f-ac1e-24598cf5b9e5"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "82945a4a-ac16-435d-ad14-cb05b51c616a": {
+          "id": "82945a4a-ac16-435d-ad14-cb05b51c616a",
+          "kind": "component",
+          "catalogId": "omniwrench",
+          "quality": 1,
+          "size": "handheld",
+          "name": "Omniwrench",
+          "config": {},
+          "hp": 25,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "e593bdce-4f08-4faa-a5e4-6e8a80a10fe1": {
+          "id": "e593bdce-4f08-4faa-a5e4-6e8a80a10fe1",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 1,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 6,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "5c983914-9bea-4593-a305-ed53264193c4": {
+          "id": "5c983914-9bea-4593-a305-ed53264193c4",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 1,
+          "size": "handheld",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 25,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "92200c87-9f21-4655-aba1-bfc1b495e468": {
+          "id": "92200c87-9f21-4655-aba1-bfc1b495e468",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 1,
+          "size": "handheld",
+          "name": "Codex",
+          "config": {},
+          "hp": 25,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 7.5
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "b146a54e-f4a0-42ed-a3ac-6794df37f0ef": {
+          "id": "b146a54e-f4a0-42ed-a3ac-6794df37f0ef",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 1,
+          "size": "handheld",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 25,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "2208f65a-a655-4193-a0ef-b4772405ebc1": {
+          "id": "2208f65a-a655-4193-a0ef-b4772405ebc1",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 1,
+          "size": "handheld",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 25,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "8b838546-0af8-492c-a0c2-c90169e48296": {
+          "id": "8b838546-0af8-492c-a0c2-c90169e48296",
+          "kind": "component",
+          "catalogId": "repair-kit",
+          "quality": 1,
+          "size": "handheld",
+          "name": "Repair Kit",
+          "config": {},
+          "hp": 25,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          },
+          "charges": 5
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 7.5 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "db57ffe3-3f32-43ec-aae6-90cb860256b5",
+    "name": "Technological marksman",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 5200,
+    "allocated": {
+      "STR": 0,
+      "DEX": 40,
+      "END": 0,
+      "INT": 10,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "255408ab-d5b6-4c8d-a93a-dccf0e9ede18": {
+        "id": "255408ab-d5b6-4c8d-a93a-dccf0e9ede18",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "d8091305-1404-48bc-a899-1f02fc35f149": {
+        "id": "d8091305-1404-48bc-a899-1f02fc35f149",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 147,
+      "shimmer": 147,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "55a0ea50-20c9-40e8-a3fe-5f489f08024e": {
+          "id": "55a0ea50-20c9-40e8-a3fe-5f489f08024e",
+          "kind": "gadget",
+          "name": "laser",
+          "size": "handheld",
+          "children": [
+            "19a1beb3-51b4-4e4f-ae7d-cd41d0464510",
+            "f886723a-4c2d-434b-afc4-956550d4a7ed",
+            "e3dbd487-2160-426e-a3d9-945dc6981bcc",
+            "1f1812e0-7507-4eb3-a78c-aae86503605c",
+            "abaf748b-0318-4867-a8a6-ff8c13ff0b89",
+            "a440a84c-fcbb-440b-ad14-adc0fdc34bdc",
+            "a7343f27-d6b2-44ac-abd5-8d76e5345468"
+          ],
+          "config": {
+            "fabricationRank": 2,
+            "form": "weapon",
+            "body": {
+              "id": "127b9aa8-7e26-4850-a0c3-049419fc1617",
+              "presetId": "ranged-T-01",
+              "mode": 0,
+              "template": "catalogue",
+              "name": "Boughsteel Throwing dagger II",
+              "category": "weapon",
+              "quality": 2,
+              "quantity": 1,
+              "weight": 5,
+              "equipped": false,
+              "modifiers": {},
+              "profileModifiers": {},
+              "inherentDamage": 60,
+              "rating": null,
+              "ap": 34,
+              "governing": "DEX",
+              "description": "Boughsteel · Light · Piercing · Unenchanted",
+              "notes": "Use real ammunition and legal support. Shots before reload / reload actions: (1, 0)",
+              "provenance": "Approved working ranged profile · https://github.com/MyStalker/mystaria-codex/blob/main/27_Ranged_Weapon_Catalogue_DRAFT.md",
+              "historicalMR": null,
+              "profileStatus": "Approved working ranged profile",
+              "material": "Boughsteel",
+              "handling": "Light",
+              "requirements": {},
+              "junk": false,
+              "enchantment": "none",
+              "enchantmentAttribute": "STR",
+              "enchantmentEffect": "",
+              "enchantQuote": null,
+              "enchantmentSlots": 1,
+              "basePrice": 240,
+              "price": 240,
+              "priceStatus": "Current Gem reference"
+            },
+            "delivery": "ranged"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "db57ffe3-3f32-43ec-aae6-90cb860256b5"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "19a1beb3-51b4-4e4f-ae7d-cd41d0464510": {
+          "id": "19a1beb3-51b4-4e4f-ae7d-cd41d0464510",
+          "kind": "component",
+          "catalogId": "laser",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Laser Emitter",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "f886723a-4c2d-434b-afc4-956550d4a7ed": {
+          "id": "f886723a-4c2d-434b-afc4-956550d4a7ed",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": true
+          },
+          "hp": 9,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "e3dbd487-2160-426e-a3d9-945dc6981bcc": {
+          "id": "e3dbd487-2160-426e-a3d9-945dc6981bcc",
+          "kind": "component",
+          "catalogId": "collimator",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Collimator",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "1f1812e0-7507-4eb3-a78c-aae86503605c": {
+          "id": "1f1812e0-7507-4eb3-a78c-aae86503605c",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "abaf748b-0318-4867-a8a6-ff8c13ff0b89": {
+          "id": "abaf748b-0318-4867-a8a6-ff8c13ff0b89",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Codex",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 11.25
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "a440a84c-fcbb-440b-ad14-adc0fdc34bdc": {
+          "id": "a440a84c-fcbb-440b-ad14-adc0fdc34bdc",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "a7343f27-d6b2-44ac-abd5-8d76e5345468": {
+          "id": "a7343f27-d6b2-44ac-abd5-8d76e5345468",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 11.25 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "d0ebcfe2-31ce-4443-abd3-b54afd126706",
+    "name": "Multipurpose Fabricator specialist",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 333300,
+    "allocated": {
+      "STR": 20,
+      "DEX": 0,
+      "END": 20,
+      "INT": 160,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "374ad34c-e99a-4d6d-a448-ec048e1cf2e3": {
+        "id": "374ad34c-e99a-4d6d-a448-ec048e1cf2e3",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "09d193e8-38f9-4d58-a4a3-d61048637a64": {
+        "id": "09d193e8-38f9-4d58-a4a3-d61048637a64",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "3be67636-8d73-417c-acb6-c88342d0abf6": {
+        "id": "3be67636-8d73-417c-acb6-c88342d0abf6",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "c548f195-26da-426e-a4cb-7eddf303b41b": {
+        "id": "c548f195-26da-426e-a4cb-7eddf303b41b",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 4,
+        "cost": 5,
+        "name": "Fabrication 4",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "c692b5e8-1298-4faf-a7ff-eb8b79ae92d3": {
+        "id": "c692b5e8-1298-4faf-a7ff-eb8b79ae92d3",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 5,
+        "cost": 5,
+        "name": "Fabrication 5",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "ef5c8adf-9163-49a7-a5b3-41cf80279ff9": {
+        "id": "ef5c8adf-9163-49a7-a5b3-41cf80279ff9",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fieldcraft",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fieldcraft 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "6951d780-596b-4a5a-a2f3-feb258431028": {
+        "id": "6951d780-596b-4a5a-a2f3-feb258431028",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fieldcraft",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fieldcraft 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "8cd870e2-3936-4764-a09b-0d4f88b119a0": {
+        "id": "8cd870e2-3936-4764-a09b-0d4f88b119a0",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fieldcraft",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fieldcraft 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "687b75c2-2c26-411f-abc0-f7590d9923d5": {
+        "id": "687b75c2-2c26-411f-abc0-f7590d9923d5",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fieldcraft",
+        "rank": 4,
+        "cost": 5,
+        "name": "Fieldcraft 4",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "b1567298-b575-4ee2-aa79-1bbdd3b4054c": {
+        "id": "b1567298-b575-4ee2-aa79-1bbdd3b4054c",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fieldcraft",
+        "rank": 5,
+        "cost": 5,
+        "name": "Fieldcraft 5",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "fdc30d26-2e93-4725-aaae-85b29725e2b3": {
+        "id": "fdc30d26-2e93-4725-aaae-85b29725e2b3",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-magne-field",
+        "rank": 1,
+        "cost": 5,
+        "name": "Magne-Field Research 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "d1a632af-3fb6-4017-a61f-66e17a3341d1": {
+        "id": "d1a632af-3fb6-4017-a61f-66e17a3341d1",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-energetics",
+        "rank": 1,
+        "cost": 5,
+        "name": "Energetics 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "d512600f-2d3f-4676-a3a5-e45634d4926f": {
+        "id": "d512600f-2d3f-4676-a3a5-e45634d4926f",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-wirecraft",
+        "rank": 1,
+        "cost": 5,
+        "name": "Wirecraft 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 287,
+      "shimmer": 287,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "067b6cc9-cb94-4ad7-a68d-eb7329c587f5": {
+          "id": "067b6cc9-cb94-4ad7-a68d-eb7329c587f5",
+          "kind": "assembly",
+          "name": "Six-mode Fabricator",
+          "size": "personal",
+          "children": [
+            "4d67b345-435f-4394-a81b-8e5c53b52daf",
+            "cee4eab5-7b54-4a21-aba5-96963ec8b631",
+            "043f980f-1324-4f42-a8e7-6f4ed044ab14",
+            "0a911a2a-0fd8-4a07-a95c-bf032fd8db63",
+            "120ba1f7-7d24-4995-a343-639fc55a8248",
+            "61c43ddb-4ee4-44d5-a784-440eae61b322",
+            "3655a0b2-a310-4b80-ad71-bf38a085661c",
+            "9f9651c8-5330-461b-aa32-0d224ec7cc83",
+            "4e916070-f5a6-482b-a2f3-e3ae7546597c",
+            "c0c6dab3-4b91-4d6e-ac81-f794b9c497fc",
+            "05b36e88-8c4c-408f-a6a0-189c58022190",
+            "9e5e52d2-73eb-4305-aa68-99c7638edbbc"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "d0ebcfe2-31ce-4443-abd3-b54afd126706"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "4d67b345-435f-4394-a81b-8e5c53b52daf": {
+          "id": "4d67b345-435f-4394-a81b-8e5c53b52daf",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "personal",
+          "name": "Load-bearing Structure",
+          "config": {
+            "material": "Boughsteel"
+          },
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "cee4eab5-7b54-4a21-aba5-96963ec8b631": {
+          "id": "cee4eab5-7b54-4a21-aba5-96963ec8b631",
+          "kind": "component",
+          "catalogId": "frame",
+          "quality": 5,
+          "size": "personal",
+          "name": "HP-providing Frame",
+          "config": {},
+          "hp": 185,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "043f980f-1324-4f42-a8e7-6f4ed044ab14": {
+          "id": "043f980f-1324-4f42-a8e7-6f4ed044ab14",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 5,
+          "size": "personal",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "0a911a2a-0fd8-4a07-a95c-bf032fd8db63": {
+          "id": "0a911a2a-0fd8-4a07-a95c-bf032fd8db63",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 5,
+          "size": "personal",
+          "name": "Codex",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 45
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "120ba1f7-7d24-4995-a343-639fc55a8248": {
+          "id": "120ba1f7-7d24-4995-a343-639fc55a8248",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 5,
+          "size": "personal",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "61c43ddb-4ee4-44d5-a784-440eae61b322": {
+          "id": "61c43ddb-4ee4-44d5-a784-440eae61b322",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 5,
+          "size": "personal",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "3655a0b2-a310-4b80-ad71-bf38a085661c": {
+          "id": "3655a0b2-a310-4b80-ad71-bf38a085661c",
+          "kind": "gadget",
+          "name": "omniwrench",
+          "size": "handheld",
+          "children": [
+            "1c894000-5319-49a6-a784-52940335dc8d",
+            "c9415275-41c1-48f6-abdf-f992ca9817c5"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "d0ebcfe2-31ce-4443-abd3-b54afd126706"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "1c894000-5319-49a6-a784-52940335dc8d": {
+          "id": "1c894000-5319-49a6-a784-52940335dc8d",
+          "kind": "component",
+          "catalogId": "omniwrench",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Omniwrench",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "c9415275-41c1-48f6-abdf-f992ca9817c5": {
+          "id": "c9415275-41c1-48f6-abdf-f992ca9817c5",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 18,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "9f9651c8-5330-461b-aa32-0d224ec7cc83": {
+          "id": "9f9651c8-5330-461b-aa32-0d224ec7cc83",
+          "kind": "gadget",
+          "name": "hardlight screws",
+          "size": "handheld",
+          "children": [
+            "1d3868b8-cc1f-4ebc-ae0d-2b299ba25b06",
+            "f25e077f-11f9-41bb-aced-e16f4b15aa0f"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "d0ebcfe2-31ce-4443-abd3-b54afd126706"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "1d3868b8-cc1f-4ebc-ae0d-2b299ba25b06": {
+          "id": "1d3868b8-cc1f-4ebc-ae0d-2b299ba25b06",
+          "kind": "component",
+          "catalogId": "hardlight-screws",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Hardlight Screws",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          },
+          "deployed": 0
+        },
+        "f25e077f-11f9-41bb-aced-e16f4b15aa0f": {
+          "id": "f25e077f-11f9-41bb-aced-e16f4b15aa0f",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 18,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "4e916070-f5a6-482b-a2f3-e3ae7546597c": {
+          "id": "4e916070-f5a6-482b-a2f3-e3ae7546597c",
+          "kind": "gadget",
+          "name": "arcane welder",
+          "size": "handheld",
+          "children": [
+            "d0a35f3e-1338-45fa-a916-b620764a30a5",
+            "0c3522a4-faa8-49ef-ada1-ee6e05d85dc2"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "d0ebcfe2-31ce-4443-abd3-b54afd126706"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "d0a35f3e-1338-45fa-a916-b620764a30a5": {
+          "id": "d0a35f3e-1338-45fa-a916-b620764a30a5",
+          "kind": "component",
+          "catalogId": "arcane-welder",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Arcane Welder",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "0c3522a4-faa8-49ef-ada1-ee6e05d85dc2": {
+          "id": "0c3522a4-faa8-49ef-ada1-ee6e05d85dc2",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 18,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "c0c6dab3-4b91-4d6e-ac81-f794b9c497fc": {
+          "id": "c0c6dab3-4b91-4d6e-ac81-f794b9c497fc",
+          "kind": "gadget",
+          "name": "fluxglue",
+          "size": "handheld",
+          "children": [
+            "90ec2c0f-7a0b-4d9c-ae82-7138250b0ea2",
+            "0f3dbfc4-0088-4297-a885-4eeb5949ba77"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "d0ebcfe2-31ce-4443-abd3-b54afd126706"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "90ec2c0f-7a0b-4d9c-ae82-7138250b0ea2": {
+          "id": "90ec2c0f-7a0b-4d9c-ae82-7138250b0ea2",
+          "kind": "component",
+          "catalogId": "fluxglue",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Fluxglue",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "0f3dbfc4-0088-4297-a885-4eeb5949ba77": {
+          "id": "0f3dbfc4-0088-4297-a885-4eeb5949ba77",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 18,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "05b36e88-8c4c-408f-a6a0-189c58022190": {
+          "id": "05b36e88-8c4c-408f-a6a0-189c58022190",
+          "kind": "gadget",
+          "name": "wire emitter",
+          "size": "handheld",
+          "children": [
+            "f8451173-4f8e-4653-a316-c32238f3a2de",
+            "b7765a7d-2adf-479f-ab91-a8986f17ee98"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "d0ebcfe2-31ce-4443-abd3-b54afd126706"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "f8451173-4f8e-4653-a316-c32238f3a2de": {
+          "id": "f8451173-4f8e-4653-a316-c32238f3a2de",
+          "kind": "component",
+          "catalogId": "wire-emitter",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Wirecraft Emitter",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          },
+          "deployed": 0
+        },
+        "b7765a7d-2adf-479f-ab91-a8986f17ee98": {
+          "id": "b7765a7d-2adf-479f-ab91-a8986f17ee98",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 18,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "9e5e52d2-73eb-4305-aa68-99c7638edbbc": {
+          "id": "9e5e52d2-73eb-4305-aa68-99c7638edbbc",
+          "kind": "gadget",
+          "name": "magne emitter",
+          "size": "handheld",
+          "children": [
+            "ecf22ed3-e4ba-48c3-a897-ffb3a2f6c25e",
+            "1fe5d113-23ed-4c38-a306-3263ef726582"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "d0ebcfe2-31ce-4443-abd3-b54afd126706"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "ecf22ed3-e4ba-48c3-a897-ffb3a2f6c25e": {
+          "id": "ecf22ed3-e4ba-48c3-a897-ffb3a2f6c25e",
+          "kind": "component",
+          "catalogId": "magne-emitter",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Magne-Field Emitter",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "1fe5d113-23ed-4c38-a306-3263ef726582": {
+          "id": "1fe5d113-23ed-4c38-a306-3263ef726582",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 18,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 45 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "3242032a-dd19-47d7-acb5-48a22a374361",
+    "name": "Screws & Wirecraft specialist",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 41650,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 10,
+      "INT": 90,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "bd1d57dc-93ea-43de-a65d-a7145dae760e": {
+        "id": "bd1d57dc-93ea-43de-a65d-a7145dae760e",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "6d3b8758-8c35-4796-a83e-1b7812f63556": {
+        "id": "6d3b8758-8c35-4796-a83e-1b7812f63556",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "1cd3595a-f59a-442f-ad56-a3b89100e385": {
+        "id": "1cd3595a-f59a-442f-ad56-a3b89100e385",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "199c55bd-638b-48e7-a47f-c63d40425e6a": {
+        "id": "199c55bd-638b-48e7-a47f-c63d40425e6a",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-energetics",
+        "rank": 1,
+        "cost": 5,
+        "name": "Energetics 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "c583387d-6501-4cc5-a1e5-dcb97c8ad192": {
+        "id": "c583387d-6501-4cc5-a1e5-dcb97c8ad192",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-wirecraft",
+        "rank": 1,
+        "cost": 5,
+        "name": "Wirecraft 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 207,
+      "shimmer": 207,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "eccddc5d-0718-4326-aa1c-e5a9bd0e6ae2": {
+          "id": "eccddc5d-0718-4326-aa1c-e5a9bd0e6ae2",
+          "kind": "assembly",
+          "name": "Threaded engineering rig",
+          "size": "personal",
+          "children": [
+            "cced62be-606c-488c-a63f-e5100eb99a6f",
+            "7f774248-5bc1-497c-acba-2d56396e9181",
+            "bf043308-e8f4-44a1-ac13-2170058e4940",
+            "2c85af9f-d0b4-4633-ad90-efbb79952c34",
+            "9a9facf4-d9b1-44a9-ad60-5d265ac9db7e",
+            "a7f03f4a-d2bf-479a-a522-de6c1aa95a6d",
+            "ea70745c-b971-44f7-a1d0-a3650bfb61c3",
+            "34d1a49a-0cbe-4cbe-ad7f-cf5a41b2ca9f"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "3242032a-dd19-47d7-acb5-48a22a374361"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "cced62be-606c-488c-a63f-e5100eb99a6f": {
+          "id": "cced62be-606c-488c-a63f-e5100eb99a6f",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "personal",
+          "name": "Load-bearing Structure",
+          "config": {
+            "material": "Boughsteel"
+          },
+          "hp": 25,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "7f774248-5bc1-497c-acba-2d56396e9181": {
+          "id": "7f774248-5bc1-497c-acba-2d56396e9181",
+          "kind": "component",
+          "catalogId": "frame",
+          "quality": 3,
+          "size": "personal",
+          "name": "HP-providing Frame",
+          "config": {},
+          "hp": 127,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "bf043308-e8f4-44a1-ac13-2170058e4940": {
+          "id": "bf043308-e8f4-44a1-ac13-2170058e4940",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 3,
+          "size": "personal",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "2c85af9f-d0b4-4633-ad90-efbb79952c34": {
+          "id": "2c85af9f-d0b4-4633-ad90-efbb79952c34",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 3,
+          "size": "personal",
+          "name": "Codex",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 30
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "9a9facf4-d9b1-44a9-ad60-5d265ac9db7e": {
+          "id": "9a9facf4-d9b1-44a9-ad60-5d265ac9db7e",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 3,
+          "size": "personal",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "a7f03f4a-d2bf-479a-a522-de6c1aa95a6d": {
+          "id": "a7f03f4a-d2bf-479a-a522-de6c1aa95a6d",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 3,
+          "size": "personal",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "ea70745c-b971-44f7-a1d0-a3650bfb61c3": {
+          "id": "ea70745c-b971-44f7-a1d0-a3650bfb61c3",
+          "kind": "gadget",
+          "name": "hardlight screws",
+          "size": "handheld",
+          "children": [
+            "3788267d-a47b-4d29-a172-3fa1b32b8ef5",
+            "ff2658b4-fbcc-46a0-a448-78a89fb0bbe3",
+            "518cb324-dc27-4e35-a2d7-3bfc645caf00",
+            "f46c0986-ea68-4113-a982-bb19ef51d612"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "3242032a-dd19-47d7-acb5-48a22a374361"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "3788267d-a47b-4d29-a172-3fa1b32b8ef5": {
+          "id": "3788267d-a47b-4d29-a172-3fa1b32b8ef5",
+          "kind": "component",
+          "catalogId": "hardlight-screws",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Hardlight Screws",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          },
+          "deployed": 0
+        },
+        "ff2658b4-fbcc-46a0-a448-78a89fb0bbe3": {
+          "id": "ff2658b4-fbcc-46a0-a448-78a89fb0bbe3",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 12,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "518cb324-dc27-4e35-a2d7-3bfc645caf00": {
+          "id": "518cb324-dc27-4e35-a2d7-3bfc645caf00",
+          "kind": "component",
+          "catalogId": "tether-spool",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Tether Spools",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "f46c0986-ea68-4113-a982-bb19ef51d612": {
+          "id": "f46c0986-ea68-4113-a982-bb19ef51d612",
+          "kind": "component",
+          "catalogId": "capacity-rack",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Screw Capacity Rack",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "34d1a49a-0cbe-4cbe-ad7f-cf5a41b2ca9f": {
+          "id": "34d1a49a-0cbe-4cbe-ad7f-cf5a41b2ca9f",
+          "kind": "gadget",
+          "name": "wire emitter",
+          "size": "handheld",
+          "children": [
+            "83878067-b471-42e9-a0c1-9430b401a1e5",
+            "4fa6971e-2302-4361-a32f-6ff3940c9719"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "3242032a-dd19-47d7-acb5-48a22a374361"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "83878067-b471-42e9-a0c1-9430b401a1e5": {
+          "id": "83878067-b471-42e9-a0c1-9430b401a1e5",
+          "kind": "component",
+          "catalogId": "wire-emitter",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Wirecraft Emitter",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          },
+          "deployed": 0
+        },
+        "4fa6971e-2302-4361-a32f-6ff3940c9719": {
+          "id": "4fa6971e-2302-4361-a32f-6ff3940c9719",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 12,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "08dcf656-db45-4fd5-a0cb-3b58721d068c": {
+          "id": "08dcf656-db45-4fd5-a0cb-3b58721d068c",
+          "kind": "component",
+          "catalogId": "repair-kit",
+          "quality": 3,
+          "size": "personal",
+          "name": "Repair Kit",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          },
+          "charges": 5
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 30 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "7ba9d81a-d4c3-4d79-ad95-a0dcbb68e15b",
+    "name": "Battlefield scavenger",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 5200,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 10,
+      "INT": 40,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "05e99ae0-647c-4e97-a30c-6eae716a0316": {
+        "id": "05e99ae0-647c-4e97-a30c-6eae716a0316",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "9081be5c-b192-48ad-a8ac-b602dc69c9fb": {
+        "id": "9081be5c-b192-48ad-a8ac-b602dc69c9fb",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 187,
+      "shimmer": 187,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "0eafb14c-6454-4793-a08a-f99c118b7fcd": {
+          "id": "0eafb14c-6454-4793-a08a-f99c118b7fcd",
+          "kind": "assembly",
+          "name": "Scavenger rig",
+          "size": "personal",
+          "children": [
+            "4ff27608-b480-4b07-ab9e-2552939cda7a",
+            "b66715be-c7d4-4064-a52a-28a8a82626fd",
+            "9e17c857-d6d1-45ba-a98b-b5fce267561a",
+            "4d492835-03dd-4158-a8bb-b070b95a3262",
+            "3de48603-04b9-4ec8-a13a-527982054ee3",
+            "86e7aea5-1481-4352-a45c-222bd691a72a",
+            "d3e9e425-5b43-4ebe-a6df-8896c55d8204"
+          ],
+          "config": {
+            "fabricationRank": 2,
+            "form": "ordinary"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "7ba9d81a-d4c3-4d79-ad95-a0dcbb68e15b"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "4ff27608-b480-4b07-ab9e-2552939cda7a": {
+          "id": "4ff27608-b480-4b07-ab9e-2552939cda7a",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 2,
+          "size": "personal",
+          "name": "Load-bearing Structure",
+          "config": {
+            "material": "Boughsteel"
+          },
+          "hp": 18,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "b66715be-c7d4-4064-a52a-28a8a82626fd": {
+          "id": "b66715be-c7d4-4064-a52a-28a8a82626fd",
+          "kind": "component",
+          "catalogId": "frame",
+          "quality": 2,
+          "size": "personal",
+          "name": "HP-providing Frame",
+          "config": {},
+          "hp": 100,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "9e17c857-d6d1-45ba-a98b-b5fce267561a": {
+          "id": "9e17c857-d6d1-45ba-a98b-b5fce267561a",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 2,
+          "size": "personal",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "4d492835-03dd-4158-a8bb-b070b95a3262": {
+          "id": "4d492835-03dd-4158-a8bb-b070b95a3262",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 2,
+          "size": "personal",
+          "name": "Codex",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 22.5
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "3de48603-04b9-4ec8-a13a-527982054ee3": {
+          "id": "3de48603-04b9-4ec8-a13a-527982054ee3",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 2,
+          "size": "personal",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "86e7aea5-1481-4352-a45c-222bd691a72a": {
+          "id": "86e7aea5-1481-4352-a45c-222bd691a72a",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 2,
+          "size": "personal",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "d3e9e425-5b43-4ebe-a6df-8896c55d8204": {
+          "id": "d3e9e425-5b43-4ebe-a6df-8896c55d8204",
+          "kind": "gadget",
+          "name": "omniwrench",
+          "size": "handheld",
+          "children": [
+            "c9b9ad88-5a5d-412a-a17f-662abe7378e7",
+            "78adaef0-e995-4702-ae85-ae3d4d8b671c",
+            "71f8b7b0-2c12-4a64-af89-42a40baa0401",
+            "4ba2c37c-7b38-4723-a8e7-dedd53ff9548",
+            "034ee168-349d-4f4a-a1e2-156e5dba7493"
+          ],
+          "config": {
+            "fabricationRank": 2,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "7ba9d81a-d4c3-4d79-ad95-a0dcbb68e15b"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "c9b9ad88-5a5d-412a-a17f-662abe7378e7": {
+          "id": "c9b9ad88-5a5d-412a-a17f-662abe7378e7",
+          "kind": "component",
+          "catalogId": "omniwrench",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Omniwrench",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "78adaef0-e995-4702-ae85-ae3d4d8b671c": {
+          "id": "78adaef0-e995-4702-ae85-ae3d4d8b671c",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 9,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "71f8b7b0-2c12-4a64-af89-42a40baa0401": {
+          "id": "71f8b7b0-2c12-4a64-af89-42a40baa0401",
+          "kind": "component",
+          "catalogId": "strip-calibrator",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Field Strip Calibrator",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "4ba2c37c-7b38-4723-a8e7-dedd53ff9548": {
+          "id": "4ba2c37c-7b38-4723-a8e7-dedd53ff9548",
+          "kind": "component",
+          "catalogId": "hydraulic-jaws",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Hydraulic Jaws",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "034ee168-349d-4f4a-a1e2-156e5dba7493": {
+          "id": "034ee168-349d-4f4a-a1e2-156e5dba7493",
+          "kind": "component",
+          "catalogId": "inspection-lens",
+          "quality": 2,
+          "size": "handheld",
+          "name": "Transparency Inspection Lens",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "396d4933-0690-4d1a-ad74-29882a0786e5": {
+          "id": "396d4933-0690-4d1a-ad74-29882a0786e5",
+          "kind": "component",
+          "catalogId": "repair-kit",
+          "quality": 2,
+          "size": "personal",
+          "name": "Repair Kit",
+          "config": {},
+          "hp": 37,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          },
+          "charges": 5
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 22.5 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "8e8da552-2770-4713-a5ee-53cb2f7910e1",
+    "name": "Cybernetic warrior",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 41650,
+    "allocated": {
+      "STR": 55,
+      "DEX": 15,
+      "END": 30,
+      "INT": 0,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "126ca1d0-5226-4fdd-aa2d-ade986e94228": {
+        "id": "126ca1d0-5226-4fdd-aa2d-ade986e94228",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "22f4b060-d4f9-4d2d-a0dc-996898359c27": {
+        "id": "22f4b060-d4f9-4d2d-a0dc-996898359c27",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "0ee3f515-33cb-4816-a49a-70b754a8d963": {
+        "id": "0ee3f515-33cb-4816-a49a-70b754a8d963",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "58f91081-f607-4607-a417-fc46a1f9b461": {
+        "id": "58f91081-f607-4607-a417-fc46a1f9b461",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-cybernetics",
+        "rank": 1,
+        "cost": 5,
+        "name": "Cybernetics 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "40985683-5bc4-4c79-a1c3-5312e4c3246f": {
+        "id": "40985683-5bc4-4c79-a1c3-5312e4c3246f",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-cybernetics",
+        "rank": 2,
+        "cost": 5,
+        "name": "Cybernetics 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "50b1e706-059f-46c4-ac9c-41cabce30b63": {
+        "id": "50b1e706-059f-46c4-ac9c-41cabce30b63",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-cybernetics",
+        "rank": 3,
+        "cost": 5,
+        "name": "Cybernetics 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 278,
+      "shimmer": 278,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "c3c7c380-1a80-4c16-a69b-09759226fb4a": {
+          "id": "c3c7c380-1a80-4c16-a69b-09759226fb4a",
+          "kind": "gadget",
+          "name": "Warrior cybernetics",
+          "size": "personal",
+          "children": [
+            "c054c63d-2bfc-4d47-a260-f2c30e7e403d",
+            "b9514198-2fcc-4ded-aa25-81ceee4bd813",
+            "e5c60fd2-7a12-48db-aaeb-6feae19e7b4e",
+            "54d5acda-f6eb-481e-a44f-e12458b53b45"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "cybernetic"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "8e8da552-2770-4713-a5ee-53cb2f7910e1"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "c054c63d-2bfc-4d47-a260-f2c30e7e403d": {
+          "id": "c054c63d-2bfc-4d47-a260-f2c30e7e403d",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {},
+          "hp": 12,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "b9514198-2fcc-4ded-aa25-81ceee4bd813": {
+          "id": "b9514198-2fcc-4ded-aa25-81ceee4bd813",
+          "kind": "component",
+          "catalogId": "reinforced-skeleton",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Reinforced Skeleton",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "e5c60fd2-7a12-48db-aaeb-6feae19e7b4e": {
+          "id": "e5c60fd2-7a12-48db-aaeb-6feae19e7b4e",
+          "kind": "component",
+          "catalogId": "wired-reflexes",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Wired Reflexes",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "54d5acda-f6eb-481e-a44f-e12458b53b45": {
+          "id": "54d5acda-f6eb-481e-a44f-e12458b53b45",
+          "kind": "component",
+          "catalogId": "autoinjector",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Medical Autoinjector",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          },
+          "loaded": []
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "9f9084c3-6ab3-482d-a223-bba5dfb519ee",
+    "name": "Hybrid dermal armor user",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 140600,
+    "allocated": {
+      "STR": 90,
+      "DEX": 10,
+      "END": 50,
+      "INT": 0,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "ab2f6e9a-4bf9-47a6-a538-59bec52630bf": {
+        "id": "ab2f6e9a-4bf9-47a6-a538-59bec52630bf",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "0c589bb7-0624-40ed-a9ea-1d85866d4459": {
+        "id": "0c589bb7-0624-40ed-a9ea-1d85866d4459",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "543cedd2-5a23-4a52-a0d5-9b1832c8f96d": {
+        "id": "543cedd2-5a23-4a52-a0d5-9b1832c8f96d",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "18512b3e-e7b7-459f-a20b-0e4c083cf923": {
+        "id": "18512b3e-e7b7-459f-a20b-0e4c083cf923",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 4,
+        "cost": 5,
+        "name": "Fabrication 4",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "6ee7f765-4bcb-4bfa-aa58-f3ab1903b5a3": {
+        "id": "6ee7f765-4bcb-4bfa-aa58-f3ab1903b5a3",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-cybernetics",
+        "rank": 1,
+        "cost": 5,
+        "name": "Cybernetics 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "28384af3-16e8-4c07-a03e-f6e2a31722c5": {
+        "id": "28384af3-16e8-4c07-a03e-f6e2a31722c5",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-cybernetics",
+        "rank": 2,
+        "cost": 5,
+        "name": "Cybernetics 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "f99c4a46-1c5d-49f7-abfd-a55358d97b5e": {
+        "id": "f99c4a46-1c5d-49f7-abfd-a55358d97b5e",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-cybernetics",
+        "rank": 3,
+        "cost": 5,
+        "name": "Cybernetics 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "7fc60f0e-deab-4b5f-a10e-e7bc925d29f6": {
+        "id": "7fc60f0e-deab-4b5f-a10e-e7bc925d29f6",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-cybernetics",
+        "rank": 4,
+        "cost": 5,
+        "name": "Cybernetics 4",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 370,
+      "shimmer": 370,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "01940c94-e147-4ba1-ae46-beff114d1834": {
+          "id": "01940c94-e147-4ba1-ae46-beff114d1834",
+          "kind": "gadget",
+          "name": "Hybrid dermal protection",
+          "size": "personal",
+          "children": [
+            "c3072652-deba-46a0-ac89-33e2ea8911de",
+            "9b5f3b6a-acbb-4a1a-a999-e013661f5e17",
+            "096af321-510d-45a5-a04a-4f47c9d0558f",
+            "91433c9e-dbee-40a5-a52f-38c9df0cf22e",
+            "2013814d-87ef-4cd4-a75d-d4cefa585eae"
+          ],
+          "config": {
+            "fabricationRank": 4,
+            "form": "cybernetic",
+            "activePrimary": "dermal"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "9f9084c3-6ab3-482d-a223-bba5dfb519ee"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "c3072652-deba-46a0-ac89-33e2ea8911de": {
+          "id": "c3072652-deba-46a0-ac89-33e2ea8911de",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 4,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {},
+          "hp": 15,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "9b5f3b6a-acbb-4a1a-a999-e013661f5e17": {
+          "id": "9b5f3b6a-acbb-4a1a-a999-e013661f5e17",
+          "kind": "component",
+          "catalogId": "light-dermal",
+          "quality": 4,
+          "size": "personal",
+          "name": "Light Dermal Armor",
+          "config": {
+            "class": "light"
+          },
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "096af321-510d-45a5-a04a-4f47c9d0558f": {
+          "id": "096af321-510d-45a5-a04a-4f47c9d0558f",
+          "kind": "component",
+          "catalogId": "heavy-dermal",
+          "quality": 4,
+          "size": "personal",
+          "name": "Heavy Dermal Armor",
+          "config": {
+            "class": "medium",
+            "er": "medium"
+          },
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "91433c9e-dbee-40a5-a52f-38c9df0cf22e": {
+          "id": "91433c9e-dbee-40a5-a52f-38c9df0cf22e",
+          "kind": "component",
+          "catalogId": "armor-softening",
+          "quality": 4,
+          "size": "handheld",
+          "name": "Armor Softening",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "2013814d-87ef-4cd4-a75d-d4cefa585eae": {
+          "id": "2013814d-87ef-4cd4-a75d-d4cefa585eae",
+          "kind": "component",
+          "catalogId": "deflecting-plating",
+          "quality": 4,
+          "size": "handheld",
+          "name": "Deflecting Plating",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "5e4598a7-4353-4bd2-a256-0ca675fc151f",
+    "name": "Prismind engineer",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 41650,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 10,
+      "INT": 90,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "b3f80663-7db1-4b45-a693-6ffb37d5acee": {
+        "id": "b3f80663-7db1-4b45-a693-6ffb37d5acee",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "23747157-0e14-4eb9-a35f-a8940d32906e": {
+        "id": "23747157-0e14-4eb9-a35f-a8940d32906e",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "670733e2-d07c-43c9-a2cd-1bc3914542a2": {
+        "id": "670733e2-d07c-43c9-a2cd-1bc3914542a2",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "498b4ee1-3181-49f0-a338-fd5c4e4d9056": {
+        "id": "498b4ee1-3181-49f0-a338-fd5c4e4d9056",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 1,
+        "cost": 5,
+        "name": "Computation 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "2358d65f-ddbb-487b-adb8-94b60cf30971": {
+        "id": "2358d65f-ddbb-487b-adb8-94b60cf30971",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 2,
+        "cost": 5,
+        "name": "Computation 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "c336a284-66e5-4254-a1b2-d01db10275cc": {
+        "id": "c336a284-66e5-4254-a1b2-d01db10275cc",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 3,
+        "cost": 5,
+        "name": "Computation 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "27c1ec50-2e01-4ae6-a9df-f6d91dbd5e09": {
+        "id": "27c1ec50-2e01-4ae6-a9df-f6d91dbd5e09",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-prismind-interface",
+        "rank": 1,
+        "cost": 5,
+        "name": "Prismind Interface 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 207,
+      "shimmer": 207,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "dfa93def-b4fc-40fd-a699-8be61fbba993": {
+          "id": "dfa93def-b4fc-40fd-a699-8be61fbba993",
+          "kind": "assembly",
+          "name": "Prismind workshop",
+          "size": "personal",
+          "children": [
+            "470d4ca8-59b1-46e1-aa14-1bd3843a2724",
+            "300027b0-69d2-4981-a297-bb1a76162a44",
+            "e5bb7390-3215-401b-a943-c962a353d675",
+            "22d01796-2b72-40df-a467-a9cac703ebf4",
+            "b5311eb6-7033-472c-ab3c-b18236efad3c",
+            "b863b9f0-af99-4fd1-a7ce-78eef5bdd8a8",
+            "e54451ab-64cc-4d3a-a99e-6de9465c29c1",
+            "3028eeeb-9d2f-425b-a64e-6c23517a981a",
+            "b4703122-a4ac-4c2b-a496-b0d4da4a1aa2"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "5e4598a7-4353-4bd2-a256-0ca675fc151f"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "470d4ca8-59b1-46e1-aa14-1bd3843a2724": {
+          "id": "470d4ca8-59b1-46e1-aa14-1bd3843a2724",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "personal",
+          "name": "Load-bearing Structure",
+          "config": {
+            "material": "Boughsteel"
+          },
+          "hp": 25,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "300027b0-69d2-4981-a297-bb1a76162a44": {
+          "id": "300027b0-69d2-4981-a297-bb1a76162a44",
+          "kind": "component",
+          "catalogId": "frame",
+          "quality": 3,
+          "size": "personal",
+          "name": "HP-providing Frame",
+          "config": {},
+          "hp": 127,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "e5bb7390-3215-401b-a943-c962a353d675": {
+          "id": "e5bb7390-3215-401b-a943-c962a353d675",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 3,
+          "size": "personal",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "22d01796-2b72-40df-a467-a9cac703ebf4": {
+          "id": "22d01796-2b72-40df-a467-a9cac703ebf4",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 3,
+          "size": "personal",
+          "name": "Codex",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 30
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "b5311eb6-7033-472c-ab3c-b18236efad3c": {
+          "id": "b5311eb6-7033-472c-ab3c-b18236efad3c",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 3,
+          "size": "personal",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "b863b9f0-af99-4fd1-a7ce-78eef5bdd8a8": {
+          "id": "b863b9f0-af99-4fd1-a7ce-78eef5bdd8a8",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 3,
+          "size": "personal",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "e54451ab-64cc-4d3a-a99e-6de9465c29c1": {
+          "id": "e54451ab-64cc-4d3a-a99e-6de9465c29c1",
+          "kind": "component",
+          "catalogId": "orb",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Orb",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.5,
+            "Springsteel": 0.5
+          }
+        },
+        "3028eeeb-9d2f-425b-a64e-6c23517a981a": {
+          "id": "3028eeeb-9d2f-425b-a64e-6c23517a981a",
+          "kind": "component",
+          "catalogId": "prismind-host",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Prismind Host Interface",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          },
+          "mind": {
+            "identity": "87f89e47-212b-424c-a7ca-ff0c45d16be4",
+            "intellect": 3,
+            "kind": "prismind",
+            "originalTemplate": "5e4598a7-4353-4bd2-a256-0ca675fc151f",
+            "caged": true,
+            "skills": {
+              "engineering": 3
+            },
+            "memories": [
+              {
+                "teacher": "5e4598a7-4353-4bd2-a256-0ca675fc151f",
+                "method": "ordinary",
+                "at": "2026-11-29T23:00:00.000Z"
+              }
+            ],
+            "conventional": {
+              "INT": 10,
+              "STR": 0,
+              "DEX": 0
+            },
+            "fusionContributors": [],
+            "integrationRatio": 2.75
+          }
+        },
+        "b4703122-a4ac-4c2b-a496-b0d4da4a1aa2": {
+          "id": "b4703122-a4ac-4c2b-a496-b0d4da4a1aa2",
+          "kind": "gadget",
+          "name": "omniwrench",
+          "size": "handheld",
+          "children": [
+            "de5fa73e-f2dc-4867-ae3d-d11754b69ed7",
+            "a27b0926-5003-4996-a123-3ad752bef864"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "5e4598a7-4353-4bd2-a256-0ca675fc151f"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "de5fa73e-f2dc-4867-ae3d-d11754b69ed7": {
+          "id": "de5fa73e-f2dc-4867-ae3d-d11754b69ed7",
+          "kind": "component",
+          "catalogId": "omniwrench",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Omniwrench",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "a27b0926-5003-4996-a123-3ad752bef864": {
+          "id": "a27b0926-5003-4996-a123-3ad752bef864",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 12,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 30 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "6a297b33-9c22-4945-a816-32b6f24914b3",
+    "name": "Animind researcher",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 333300,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 20,
+      "INT": 180,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "fca39454-4286-4e93-a57c-bde401267b51": {
+        "id": "fca39454-4286-4e93-a57c-bde401267b51",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "720b99c3-a36c-4de1-abfa-ab1a3a6fce48": {
+        "id": "720b99c3-a36c-4de1-abfa-ab1a3a6fce48",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "34f74976-07d4-4610-aa7b-75f58bc61477": {
+        "id": "34f74976-07d4-4610-aa7b-75f58bc61477",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "fbd65233-e5e2-453e-a8b5-e6f6ba34809d": {
+        "id": "fbd65233-e5e2-453e-a8b5-e6f6ba34809d",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 4,
+        "cost": 5,
+        "name": "Fabrication 4",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "e69b4a8f-c071-425e-a4bd-173b7ed6472d": {
+        "id": "e69b4a8f-c071-425e-a4bd-173b7ed6472d",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 5,
+        "cost": 5,
+        "name": "Fabrication 5",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "fb094ed3-3950-4380-ac83-85dc605c766b": {
+        "id": "fb094ed3-3950-4380-ac83-85dc605c766b",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 1,
+        "cost": 5,
+        "name": "Computation 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "f83299f5-6f3d-4800-abe1-8ec07fd29302": {
+        "id": "f83299f5-6f3d-4800-abe1-8ec07fd29302",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 2,
+        "cost": 5,
+        "name": "Computation 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "fa539d05-4835-4327-a0d5-ef6801c98466": {
+        "id": "fa539d05-4835-4327-a0d5-ef6801c98466",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 3,
+        "cost": 5,
+        "name": "Computation 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "86674763-e207-4736-a89e-9f08c7ca2ffb": {
+        "id": "86674763-e207-4736-a89e-9f08c7ca2ffb",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 4,
+        "cost": 5,
+        "name": "Computation 4",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "5fb67d4e-54fa-42f1-a39c-7de266d41162": {
+        "id": "5fb67d4e-54fa-42f1-a39c-7de266d41162",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 5,
+        "cost": 5,
+        "name": "Computation 5",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "c655d7c6-c2f6-412d-aa36-4a6788b2a1e5": {
+        "id": "c655d7c6-c2f6-412d-aa36-4a6788b2a1e5",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-prismind-interface",
+        "rank": 1,
+        "cost": 5,
+        "name": "Prismind Interface 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "ba4e04d9-0a3c-45aa-a09d-b332e611b48c": {
+        "id": "ba4e04d9-0a3c-45aa-a09d-b332e611b48c",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-anima-research",
+        "rank": 1,
+        "cost": 5,
+        "name": "Anima Research 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 287,
+      "shimmer": 287,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "a214e124-103f-42a9-a4ca-56b8e2091b52": {
+          "id": "a214e124-103f-42a9-a4ca-56b8e2091b52",
+          "kind": "gadget",
+          "name": "anima projector",
+          "size": "handheld",
+          "children": [
+            "be0da9bc-eb62-4032-ada9-4f2c4833c749",
+            "31b75367-2b29-49ed-a8f9-2c026121092a",
+            "47b4b97f-002c-4c4b-a494-581319e49046",
+            "d88aa08f-6f1e-41c5-adfe-f98aeab49554",
+            "3a26a89b-390f-4a6b-a85b-ede573af6555",
+            "f83cb3bf-dd84-497e-a75b-0485caa3203a",
+            "a69070c1-0640-45f7-af0a-688c1e83c6e5",
+            "154d8588-3f35-474a-a7fa-c2da12cb7ab2"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "6a297b33-9c22-4945-a816-32b6f24914b3"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "be0da9bc-eb62-4032-ada9-4f2c4833c749": {
+          "id": "be0da9bc-eb62-4032-ada9-4f2c4833c749",
+          "kind": "component",
+          "catalogId": "anima-projector",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Anima Projector",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "31b75367-2b29-49ed-a8f9-2c026121092a": {
+          "id": "31b75367-2b29-49ed-a8f9-2c026121092a",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 18,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "47b4b97f-002c-4c4b-a494-581319e49046": {
+          "id": "47b4b97f-002c-4c4b-a494-581319e49046",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "d88aa08f-6f1e-41c5-adfe-f98aeab49554": {
+          "id": "d88aa08f-6f1e-41c5-adfe-f98aeab49554",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Codex",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 22.5
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "3a26a89b-390f-4a6b-a85b-ede573af6555": {
+          "id": "3a26a89b-390f-4a6b-a85b-ede573af6555",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "f83cb3bf-dd84-497e-a75b-0485caa3203a": {
+          "id": "f83cb3bf-dd84-497e-a75b-0485caa3203a",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "a69070c1-0640-45f7-af0a-688c1e83c6e5": {
+          "id": "a69070c1-0640-45f7-af0a-688c1e83c6e5",
+          "kind": "component",
+          "catalogId": "orb",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Orb",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.5,
+            "Springsteel": 0.5
+          }
+        },
+        "154d8588-3f35-474a-a7fa-c2da12cb7ab2": {
+          "id": "154d8588-3f35-474a-a7fa-c2da12cb7ab2",
+          "kind": "component",
+          "catalogId": "prismind-host",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Prismind Host Interface",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          },
+          "mind": {
+            "identity": "04dcaf83-de7f-4bec-aa70-ed9939eddd66",
+            "intellect": 5,
+            "kind": "animind",
+            "originalTemplate": "6a297b33-9c22-4945-a816-32b6f24914b3",
+            "caged": true,
+            "skills": {
+              "spell": 1,
+              "accuracy": 4
+            },
+            "memories": [
+              {
+                "teacher": "6a297b33-9c22-4945-a816-32b6f24914b3",
+                "method": "ordinary",
+                "at": "2026-11-29T23:00:00.000Z"
+              }
+            ],
+            "conventional": {
+              "INT": 40,
+              "STR": 0,
+              "DEX": 0
+            },
+            "fusionContributors": [],
+            "integrationRatio": 2.625
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 22.5 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "0bf4352d-b354-4ff1-a363-9fac27f289ed",
+    "name": "Autonomous drone operator",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 41650,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 20,
+      "INT": 80,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "801ba861-a29b-40c9-ac9c-db5aefef1eca": {
+        "id": "801ba861-a29b-40c9-ac9c-db5aefef1eca",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "abdddf57-0c8f-4bba-a8cf-d851487b8662": {
+        "id": "abdddf57-0c8f-4bba-a8cf-d851487b8662",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "35a0ad9f-74f9-4859-ad75-9e70ac739e7c": {
+        "id": "35a0ad9f-74f9-4859-ad75-9e70ac739e7c",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "12afe4c6-959c-4f16-a786-5589d99ea34f": {
+        "id": "12afe4c6-959c-4f16-a786-5589d99ea34f",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 1,
+        "cost": 5,
+        "name": "Computation 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "70db6b77-52a7-4ac2-a3ea-1c741be8a5a4": {
+        "id": "70db6b77-52a7-4ac2-a3ea-1c741be8a5a4",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 2,
+        "cost": 5,
+        "name": "Computation 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "33b44ab5-245e-4813-a29d-f2268cf6fa37": {
+        "id": "33b44ab5-245e-4813-a29d-f2268cf6fa37",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 3,
+        "cost": 5,
+        "name": "Computation 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 247,
+      "shimmer": 247,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "adf3533a-56c5-4996-ada3-7dffd93d284b": {
+          "id": "adf3533a-56c5-4996-ada3-7dffd93d284b",
+          "kind": "assembly",
+          "name": "Autonomous field drone",
+          "size": "vehicle",
+          "children": [
+            "826aaae0-e20e-47cd-a12e-bd40d3ad7a38",
+            "2e07897f-0c43-4a39-a965-b3a43c1c7c1e",
+            "d8bc28c7-66f3-43f6-af29-22881e9831e3",
+            "097794db-1912-497f-a37a-51d1a55b3089",
+            "e6c27c06-38cb-4bea-ac06-0c1836c96187",
+            "aec7f51b-42ca-4b8a-a2ca-1e8bc807ade2",
+            "7da86f01-95bd-4da4-a869-762b022a39f3",
+            "0e804b46-4bb5-4cee-a00b-efdbdee78743",
+            "0fc70a96-2d7e-4082-a2f2-b2d02fb46207",
+            "9b8feb08-ce3b-4616-ab81-3cf91976f426",
+            "e76e2c41-1145-4783-ad58-321bf99dce63",
+            "50812c5e-c7e3-456f-a982-4bdb63dbf5b2",
+            "23ac404b-964c-494b-a8dc-70118c0b04cf",
+            "1fea26a2-78ac-48a5-aa15-040b0d734117"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary",
+            "activated": true
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "autonomous",
+            "id": "0bf4352d-b354-4ff1-a363-9fac27f289ed"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "826aaae0-e20e-47cd-a12e-bd40d3ad7a38": {
+          "id": "826aaae0-e20e-47cd-a12e-bd40d3ad7a38",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Load-bearing Structure",
+          "config": {
+            "material": "Adamantite"
+          },
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "2e07897f-0c43-4a39-a965-b3a43c1c7c1e": {
+          "id": "2e07897f-0c43-4a39-a965-b3a43c1c7c1e",
+          "kind": "component",
+          "catalogId": "frame",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "HP-providing Frame",
+          "config": {},
+          "hp": 255,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "d8bc28c7-66f3-43f6-af29-22881e9831e3": {
+          "id": "d8bc28c7-66f3-43f6-af29-22881e9831e3",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "097794db-1912-497f-a37a-51d1a55b3089": {
+          "id": "097794db-1912-497f-a37a-51d1a55b3089",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Codex",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 60
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "e6c27c06-38cb-4bea-ac06-0c1836c96187": {
+          "id": "e6c27c06-38cb-4bea-ac06-0c1836c96187",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "aec7f51b-42ca-4b8a-a2ca-1e8bc807ade2": {
+          "id": "aec7f51b-42ca-4b8a-a2ca-1e8bc807ade2",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "7da86f01-95bd-4da4-a869-762b022a39f3": {
+          "id": "7da86f01-95bd-4da4-a869-762b022a39f3",
+          "kind": "component",
+          "catalogId": "rotor",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Rotor Propulsion",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "0e804b46-4bb5-4cee-a00b-efdbdee78743": {
+          "id": "0e804b46-4bb5-4cee-a00b-efdbdee78743",
+          "kind": "component",
+          "catalogId": "orb",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Orb",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.5,
+            "Springsteel": 0.5
+          }
+        },
+        "0fc70a96-2d7e-4082-a2f2-b2d02fb46207": {
+          "id": "0fc70a96-2d7e-4082-a2f2-b2d02fb46207",
+          "kind": "component",
+          "catalogId": "magic-mirror",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Magic Mirror",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "9b8feb08-ce3b-4616-ab81-3cf91976f426": {
+          "id": "9b8feb08-ce3b-4616-ab81-3cf91976f426",
+          "kind": "component",
+          "catalogId": "transceiver",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Cipherlight Transceiver",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "e76e2c41-1145-4783-ad58-321bf99dce63": {
+          "id": "e76e2c41-1145-4783-ad58-321bf99dce63",
+          "kind": "component",
+          "catalogId": "actuator",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Actuator",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "50812c5e-c7e3-456f-a982-4bdb63dbf5b2": {
+          "id": "50812c5e-c7e3-456f-a982-4bdb63dbf5b2",
+          "kind": "component",
+          "catalogId": "articulation",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Articulation",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "23ac404b-964c-494b-a8dc-70118c0b04cf": {
+          "id": "23ac404b-964c-494b-a8dc-70118c0b04cf",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Codex",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 60
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "1fea26a2-78ac-48a5-aa15-040b0d734117": {
+          "id": "1fea26a2-78ac-48a5-aa15-040b0d734117",
+          "kind": "gadget",
+          "name": "disruptor",
+          "size": "handheld",
+          "children": [
+            "0004c622-5e5d-4940-a09a-799cf1ab52a2",
+            "af7e2b5c-f2b8-4e2f-af0b-22a7d5fcca75"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "0bf4352d-b354-4ff1-a363-9fac27f289ed"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "0004c622-5e5d-4940-a09a-799cf1ab52a2": {
+          "id": "0004c622-5e5d-4940-a09a-799cf1ab52a2",
+          "kind": "component",
+          "catalogId": "disruptor",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Disruptor",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "af7e2b5c-f2b8-4e2f-af0b-22a7d5fcca75": {
+          "id": "af7e2b5c-f2b8-4e2f-af0b-22a7d5fcca75",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 12,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 60 neutral MP from recorded example stock into Codex"
+        },
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 60 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "e1f54fd0-730e-43ce-ab47-be5f31f7fe22",
+    "name": "Powered armor user",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 41650,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 25,
+      "INT": 75,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "a00e3c14-5c83-4081-a5f2-415254ff6796": {
+        "id": "a00e3c14-5c83-4081-a5f2-415254ff6796",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "e82099cd-9bf7-43f4-a965-52edd3d4975f": {
+        "id": "e82099cd-9bf7-43f4-a965-52edd3d4975f",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "12c1e8d2-68cf-4116-a62c-36f3176858ec": {
+        "id": "12c1e8d2-68cf-4116-a62c-36f3176858ec",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 267,
+      "shimmer": 267,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "686d9860-15ae-4f0a-acf2-94dd2bda1bc8": {
+          "id": "686d9860-15ae-4f0a-acf2-94dd2bda1bc8",
+          "kind": "assembly",
+          "name": "Powered armor",
+          "size": "personal",
+          "children": [
+            "da7dce7c-7c8d-4ca7-ac54-335f588bd5c9",
+            "33a77d51-8cff-4e7c-abfa-478f84a291ec",
+            "02aa19bb-41f4-4257-a5f3-315f632f671c",
+            "0540d892-1529-4144-a9dc-673bbd0e2941",
+            "dd83d06d-ea3a-47cc-ae7d-b12ee3206d64",
+            "f9c91cbe-58c6-40bd-a10d-cd57febc5d91",
+            "142dbe34-ec98-4ed9-ac48-7cdadc1020ca",
+            "f0c718ae-5ca1-4d0e-ab62-92470a6fc17b",
+            "d8acf517-5756-42bf-a0e6-72396a06fbbf",
+            "5ee1a43a-1379-4ac7-afea-f19dbc3bf8f6",
+            "85e4c0a7-4d60-450b-a30b-e12866d0409c"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "suit"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "occupied",
+            "id": "e1f54fd0-730e-43ce-ab47-be5f31f7fe22"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "da7dce7c-7c8d-4ca7-ac54-335f588bd5c9": {
+          "id": "da7dce7c-7c8d-4ca7-ac54-335f588bd5c9",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "personal",
+          "name": "Load-bearing Structure",
+          "config": {
+            "material": "Adamantite"
+          },
+          "hp": 25,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "33a77d51-8cff-4e7c-abfa-478f84a291ec": {
+          "id": "33a77d51-8cff-4e7c-abfa-478f84a291ec",
+          "kind": "component",
+          "catalogId": "frame",
+          "quality": 3,
+          "size": "personal",
+          "name": "HP-providing Frame",
+          "config": {},
+          "hp": 127,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "02aa19bb-41f4-4257-a5f3-315f632f671c": {
+          "id": "02aa19bb-41f4-4257-a5f3-315f632f671c",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 3,
+          "size": "personal",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "0540d892-1529-4144-a9dc-673bbd0e2941": {
+          "id": "0540d892-1529-4144-a9dc-673bbd0e2941",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 3,
+          "size": "personal",
+          "name": "Codex",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 30
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "dd83d06d-ea3a-47cc-ae7d-b12ee3206d64": {
+          "id": "dd83d06d-ea3a-47cc-ae7d-b12ee3206d64",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 3,
+          "size": "personal",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "f9c91cbe-58c6-40bd-a10d-cd57febc5d91": {
+          "id": "f9c91cbe-58c6-40bd-a10d-cd57febc5d91",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 3,
+          "size": "personal",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "142dbe34-ec98-4ed9-ac48-7cdadc1020ca": {
+          "id": "142dbe34-ec98-4ed9-ac48-7cdadc1020ca",
+          "kind": "component",
+          "catalogId": "actuator",
+          "quality": 3,
+          "size": "personal",
+          "name": "Actuator",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "f0c718ae-5ca1-4d0e-ab62-92470a6fc17b": {
+          "id": "f0c718ae-5ca1-4d0e-ab62-92470a6fc17b",
+          "kind": "component",
+          "catalogId": "articulation",
+          "quality": 3,
+          "size": "personal",
+          "name": "Articulation",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "d8acf517-5756-42bf-a0e6-72396a06fbbf": {
+          "id": "d8acf517-5756-42bf-a0e6-72396a06fbbf",
+          "kind": "component",
+          "catalogId": "articulated",
+          "quality": 3,
+          "size": "personal",
+          "name": "Articulated Propulsion",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "5ee1a43a-1379-4ac7-afea-f19dbc3bf8f6": {
+          "id": "5ee1a43a-1379-4ac7-afea-f19dbc3bf8f6",
+          "kind": "component",
+          "catalogId": "plating-boughsteel-light",
+          "quality": 3,
+          "size": "personal",
+          "name": "Boughsteel Light Plating",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "85e4c0a7-4d60-450b-a30b-e12866d0409c": {
+          "id": "85e4c0a7-4d60-450b-a30b-e12866d0409c",
+          "kind": "gadget",
+          "name": "disruptor",
+          "size": "handheld",
+          "children": [
+            "69559a39-3c62-4d19-a9e0-faecb06867e8",
+            "c61ac504-d860-4333-ac66-2e79f9ec2f73"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "e1f54fd0-730e-43ce-ab47-be5f31f7fe22"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "69559a39-3c62-4d19-a9e0-faecb06867e8": {
+          "id": "69559a39-3c62-4d19-a9e0-faecb06867e8",
+          "kind": "component",
+          "catalogId": "disruptor",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Disruptor",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "c61ac504-d860-4333-ac66-2e79f9ec2f73": {
+          "id": "c61ac504-d860-4333-ac66-2e79f9ec2f73",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 12,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 30 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "1ffd9938-b4c4-437d-ac3b-a50c03187f2e",
+    "name": "Piloted mecha engineer",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 140600,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 20,
+      "INT": 130,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "6ff9adf0-7a3d-4e78-a8a9-23e08aa0f178": {
+        "id": "6ff9adf0-7a3d-4e78-a8a9-23e08aa0f178",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "7fd0a81c-fddf-408d-a4ea-575d433c75e4": {
+        "id": "7fd0a81c-fddf-408d-a4ea-575d433c75e4",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "aacf3dda-4fc0-4fed-a7a9-a1acfcc9a35c": {
+        "id": "aacf3dda-4fc0-4fed-a7a9-a1acfcc9a35c",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "c020754b-a1f5-4507-af79-6f925d3f22a4": {
+        "id": "c020754b-a1f5-4507-af79-6f925d3f22a4",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 4,
+        "cost": 5,
+        "name": "Fabrication 4",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 267,
+      "shimmer": 267,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "5e56d51f-37e4-4693-a3af-6b86b9700093": {
+          "id": "5e56d51f-37e4-4693-a3af-6b86b9700093",
+          "kind": "assembly",
+          "name": "Piloted mecha",
+          "size": "vehicle",
+          "children": [
+            "382ecf9e-0de0-4b2b-a164-8fb0828cbea7",
+            "8c34bd7f-7c94-42e4-a2b7-22b23cad1611",
+            "ca19f3ec-5216-4008-a2e3-1163467301c9",
+            "1d6023a6-4206-40d6-a1ba-4b81e7fe8260",
+            "3cccc181-a2f2-4daf-abcc-676d312b4dd3",
+            "1a229fa0-b591-4362-a586-085e11193d98",
+            "30aa2a0c-cabf-4e56-a8ef-ec778a9fa8f3",
+            "da7352fb-c860-4075-a4ae-4eb416caf297",
+            "d78bac99-c5b2-407f-a22e-841a674ff408",
+            "c5b679b8-6394-48af-a22d-a7ad0cb3ca8a",
+            "897035f5-9a1f-44d7-abcf-68a2321914cd"
+          ],
+          "config": {
+            "fabricationRank": 4,
+            "form": "ordinary"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "occupied",
+            "id": "1ffd9938-b4c4-437d-ac3b-a50c03187f2e"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "382ecf9e-0de0-4b2b-a164-8fb0828cbea7": {
+          "id": "382ecf9e-0de0-4b2b-a164-8fb0828cbea7",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Load-bearing Structure",
+          "config": {
+            "material": "Adamantite"
+          },
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "8c34bd7f-7c94-42e4-a2b7-22b23cad1611": {
+          "id": "8c34bd7f-7c94-42e4-a2b7-22b23cad1611",
+          "kind": "component",
+          "catalogId": "frame",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "HP-providing Frame",
+          "config": {},
+          "hp": 315,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "ca19f3ec-5216-4008-a2e3-1163467301c9": {
+          "id": "ca19f3ec-5216-4008-a2e3-1163467301c9",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "1d6023a6-4206-40d6-a1ba-4b81e7fe8260": {
+          "id": "1d6023a6-4206-40d6-a1ba-4b81e7fe8260",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Codex",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 75
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "3cccc181-a2f2-4daf-abcc-676d312b4dd3": {
+          "id": "3cccc181-a2f2-4daf-abcc-676d312b4dd3",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "1a229fa0-b591-4362-a586-085e11193d98": {
+          "id": "1a229fa0-b591-4362-a586-085e11193d98",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "30aa2a0c-cabf-4e56-a8ef-ec778a9fa8f3": {
+          "id": "30aa2a0c-cabf-4e56-a8ef-ec778a9fa8f3",
+          "kind": "component",
+          "catalogId": "actuator",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Actuator",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "da7352fb-c860-4075-a4ae-4eb416caf297": {
+          "id": "da7352fb-c860-4075-a4ae-4eb416caf297",
+          "kind": "component",
+          "catalogId": "articulation",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Articulation",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "d78bac99-c5b2-407f-a22e-841a674ff408": {
+          "id": "d78bac99-c5b2-407f-a22e-841a674ff408",
+          "kind": "component",
+          "catalogId": "articulated",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Articulated Propulsion",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "c5b679b8-6394-48af-a22d-a7ad0cb3ca8a": {
+          "id": "c5b679b8-6394-48af-a22d-a7ad0cb3ca8a",
+          "kind": "component",
+          "catalogId": "plating-boughsteel-medium",
+          "quality": 4,
+          "size": "vehicle",
+          "name": "Boughsteel Medium Plating",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "897035f5-9a1f-44d7-abcf-68a2321914cd": {
+          "id": "897035f5-9a1f-44d7-abcf-68a2321914cd",
+          "kind": "gadget",
+          "name": "disruptor",
+          "size": "handheld",
+          "children": [
+            "bd739487-0df5-40ef-a626-bb52c21f064c",
+            "ad482b60-41a3-4733-af82-7e67fb396a6b"
+          ],
+          "config": {
+            "fabricationRank": 4,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "1ffd9938-b4c4-437d-ac3b-a50c03187f2e"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "bd739487-0df5-40ef-a626-bb52c21f064c": {
+          "id": "bd739487-0df5-40ef-a626-bb52c21f064c",
+          "kind": "component",
+          "catalogId": "disruptor",
+          "quality": 4,
+          "size": "handheld",
+          "name": "Disruptor",
+          "config": {},
+          "hp": 62,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "ad482b60-41a3-4733-af82-7e67fb396a6b": {
+          "id": "ad482b60-41a3-4733-af82-7e67fb396a6b",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 4,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 15,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 75 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "716bc62e-8f94-4cbf-a1cd-4fcc87d1ebde",
+    "name": "Autonomous mecha engineer",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 333300,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 30,
+      "INT": 170,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "37da3a36-b32a-4e40-aa1f-a9ea39a78cf6": {
+        "id": "37da3a36-b32a-4e40-aa1f-a9ea39a78cf6",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "b0a7a1e0-f5b1-419b-a07b-8e9b0de389ae": {
+        "id": "b0a7a1e0-f5b1-419b-a07b-8e9b0de389ae",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "29104d3d-fd62-4f79-a998-91ddf5119508": {
+        "id": "29104d3d-fd62-4f79-a998-91ddf5119508",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "ba08e2e6-2e26-4452-a022-09bc8775e1a4": {
+        "id": "ba08e2e6-2e26-4452-a022-09bc8775e1a4",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 4,
+        "cost": 5,
+        "name": "Fabrication 4",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "1f06ab95-ae0c-4a73-abdd-9ae089cf241a": {
+        "id": "1f06ab95-ae0c-4a73-abdd-9ae089cf241a",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 5,
+        "cost": 5,
+        "name": "Fabrication 5",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "ba7e3914-e60c-487b-a266-4fb9f9a0b55f": {
+        "id": "ba7e3914-e60c-487b-a266-4fb9f9a0b55f",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 1,
+        "cost": 5,
+        "name": "Computation 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "7d019cce-391b-4b1b-a191-47143706e3f4": {
+        "id": "7d019cce-391b-4b1b-a191-47143706e3f4",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 2,
+        "cost": 5,
+        "name": "Computation 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "f188446a-a827-45c2-a350-bfd633aba5f3": {
+        "id": "f188446a-a827-45c2-a350-bfd633aba5f3",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-computation",
+        "rank": 3,
+        "cost": 5,
+        "name": "Computation 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 325,
+      "shimmer": 325,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "42a25b22-1d90-4c42-aa19-c987d3976e66": {
+          "id": "42a25b22-1d90-4c42-aa19-c987d3976e66",
+          "kind": "assembly",
+          "name": "Autonomous mecha",
+          "size": "vehicle",
+          "children": [
+            "612232cd-9cca-4600-a090-7900f67a3413",
+            "c1eb413c-7e6e-4a4f-a1f8-654885ab5c1f",
+            "83b2939f-cdd3-4971-a908-65a2eeceab9b",
+            "202a9a37-d3b1-467e-aecf-b0f44c70dda7",
+            "ddc13290-4568-401f-aeb9-c4342c3da8a8",
+            "54c1fa20-b5cb-42fa-ad9b-3e65b15aab00",
+            "84dec8f9-a327-4ba7-ae57-5edff3ccbc2c",
+            "80b5366b-9ce5-418f-a05c-62d1ede122e5",
+            "52889355-79b6-4395-a425-e2b11d13d358",
+            "e5f7a8db-568f-4ed7-ae54-973e73dbeebc",
+            "d7648e4f-7be6-48d9-a96f-0309b3b0103c",
+            "3902ae83-79f5-40b5-ab34-01871a8eb4fb",
+            "e638bd43-b437-4faf-af2a-498e6ac463be",
+            "43634a7b-41f3-470e-a812-ce4594565d3e"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary",
+            "activated": true
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "autonomous",
+            "id": "716bc62e-8f94-4cbf-a1cd-4fcc87d1ebde"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "612232cd-9cca-4600-a090-7900f67a3413": {
+          "id": "612232cd-9cca-4600-a090-7900f67a3413",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "Load-bearing Structure",
+          "config": {
+            "material": "Adamantite"
+          },
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "c1eb413c-7e6e-4a4f-a1f8-654885ab5c1f": {
+          "id": "c1eb413c-7e6e-4a4f-a1f8-654885ab5c1f",
+          "kind": "component",
+          "catalogId": "frame",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "HP-providing Frame",
+          "config": {},
+          "hp": 370,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "83b2939f-cdd3-4971-a908-65a2eeceab9b": {
+          "id": "83b2939f-cdd3-4971-a908-65a2eeceab9b",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "202a9a37-d3b1-467e-aecf-b0f44c70dda7": {
+          "id": "202a9a37-d3b1-467e-aecf-b0f44c70dda7",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "Codex",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 90
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "ddc13290-4568-401f-aeb9-c4342c3da8a8": {
+          "id": "ddc13290-4568-401f-aeb9-c4342c3da8a8",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "54c1fa20-b5cb-42fa-ad9b-3e65b15aab00": {
+          "id": "54c1fa20-b5cb-42fa-ad9b-3e65b15aab00",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "84dec8f9-a327-4ba7-ae57-5edff3ccbc2c": {
+          "id": "84dec8f9-a327-4ba7-ae57-5edff3ccbc2c",
+          "kind": "component",
+          "catalogId": "actuator",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "Actuator",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "80b5366b-9ce5-418f-a05c-62d1ede122e5": {
+          "id": "80b5366b-9ce5-418f-a05c-62d1ede122e5",
+          "kind": "component",
+          "catalogId": "articulation",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "Articulation",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "52889355-79b6-4395-a425-e2b11d13d358": {
+          "id": "52889355-79b6-4395-a425-e2b11d13d358",
+          "kind": "component",
+          "catalogId": "rotary",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "Rotary Propulsion",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "e5f7a8db-568f-4ed7-ae54-973e73dbeebc": {
+          "id": "e5f7a8db-568f-4ed7-ae54-973e73dbeebc",
+          "kind": "component",
+          "catalogId": "orb",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Orb",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.5,
+            "Springsteel": 0.5
+          }
+        },
+        "d7648e4f-7be6-48d9-a96f-0309b3b0103c": {
+          "id": "d7648e4f-7be6-48d9-a96f-0309b3b0103c",
+          "kind": "component",
+          "catalogId": "magic-mirror",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Magic Mirror",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "3902ae83-79f5-40b5-ab34-01871a8eb4fb": {
+          "id": "3902ae83-79f5-40b5-ab34-01871a8eb4fb",
+          "kind": "component",
+          "catalogId": "transceiver",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Cipherlight Transceiver",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "e638bd43-b437-4faf-af2a-498e6ac463be": {
+          "id": "e638bd43-b437-4faf-af2a-498e6ac463be",
+          "kind": "component",
+          "catalogId": "plating-boughsteel-medium",
+          "quality": 5,
+          "size": "vehicle",
+          "name": "Boughsteel Medium Plating",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "43634a7b-41f3-470e-a812-ce4594565d3e": {
+          "id": "43634a7b-41f3-470e-a812-ce4594565d3e",
+          "kind": "gadget",
+          "name": "disruptor",
+          "size": "handheld",
+          "children": [
+            "b03318b6-61d7-47d5-a659-00064ff860f0",
+            "95d28ff3-2b76-469a-a998-8529fc56e282"
+          ],
+          "config": {
+            "fabricationRank": 5,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "716bc62e-8f94-4cbf-a1cd-4fcc87d1ebde"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "b03318b6-61d7-47d5-a659-00064ff860f0": {
+          "id": "b03318b6-61d7-47d5-a659-00064ff860f0",
+          "kind": "component",
+          "catalogId": "disruptor",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Disruptor",
+          "config": {},
+          "hp": 75,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "95d28ff3-2b76-469a-a998-8529fc56e282": {
+          "id": "95d28ff3-2b76-469a-a998-8529fc56e282",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 5,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 18,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 90 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "rulesVersion": "2026-11-27.jestercraft.2.1.1",
+    "id": "de2b1409-63fc-4466-a451-fa2d044b3290",
+    "name": "Multiple mounted gadgets & Codexes",
+    "player": "",
+    "race": "kobold",
+    "hero": true,
+    "patron": "",
+    "portrait": "",
+    "xpTotal": 41650,
+    "allocated": {
+      "STR": 0,
+      "DEX": 0,
+      "END": 20,
+      "INT": 80,
+      "SKILL": 0
+    },
+    "grants": {
+      "sp": 0,
+      "tp": 0,
+      "stat": 0,
+      "talent": 0
+    },
+    "purchases": {
+      "e0d047e4-159b-4889-ac04-bcba64b3bd20": {
+        "id": "e0d047e4-159b-4889-ac04-bcba64b3bd20",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 1,
+        "cost": 5,
+        "name": "Fabrication 1",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "eb7b23c7-5d5d-4739-a6fd-fc73288d5551": {
+        "id": "eb7b23c7-5d5d-4739-a6fd-fc73288d5551",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 2,
+        "cost": 5,
+        "name": "Fabrication 2",
+        "provenance": "Orbcraft provisional purchase calibration"
+      },
+      "53149e5c-f992-42ec-a0fc-4b2722d7e317": {
+        "id": "53149e5c-f992-42ec-a0fc-4b2722d7e317",
+        "kind": "upgrade",
+        "currency": "sp",
+        "target": "orb-fabrication",
+        "rank": 3,
+        "cost": 5,
+        "name": "Fabrication 3",
+        "provenance": "Orbcraft provisional purchase calibration"
+      }
+    },
+    "crafts": {
+      "orbcraft": {
+        "enabled": true
+      }
+    },
+    "equipment": {},
+    "effects": {},
+    "statuses": {},
+    "resources": {
+      "hp": 247,
+      "shimmer": 247,
+      "guard": "dormant",
+      "mana": {}
+    },
+    "allies": {},
+    "rewards": [],
+    "quests": [],
+    "relationships": [],
+    "notes": "Validated provisional engineering example. Equipment is recorded existing property for inspection, not a free grant to another character.",
+    "identityNotes": "Editable character-creation draft. Race preview uses Untouched Serpentari; confirm or change it. No established build is assumed.",
+    "rulings": {
+      "races": {},
+      "training": {},
+      "upgrades": {},
+      "channelLimit": null,
+      "talentStart": null,
+      "talentPerLevel": null,
+      "hpCap": 1.5,
+      "notes": ""
+    },
+    "wallet": {
+      "glints": 0,
+      "transactions": []
+    },
+    "migration": {
+      "source": "Fresh Veridian creation draft",
+      "sourceDate": "2026-11-27",
+      "warnings": [
+        "No portrait artwork was attached to the implementation conversation; upload the desired artwork using Change portrait.",
+        "Race is an editable Serpentari preview; attributes, purchases, equipment, mana and campaign progression are unallocated."
+      ],
+      "applied": [
+        "2026-11-26.offline-4",
+        "2026-11-26.workshop-1"
+      ]
+    },
+    "appearance": {
+      "theme": "classic"
+    },
+    "creation": {
+      "draft": true
+    },
+    "combat": {
+      "turn": 1,
+      "actions": 0,
+      "offensive": false,
+      "start": true,
+      "running": false,
+      "channel": 0
+    },
+    "orbcraft": {
+      "version": 1,
+      "objects": {
+        "6ee450ce-1a9f-42c7-a231-05dce35ed184": {
+          "id": "6ee450ce-1a9f-42c7-a231-05dce35ed184",
+          "kind": "assembly",
+          "name": "Modular utility vehicle",
+          "size": "vehicle",
+          "children": [
+            "664cb2a0-8722-42db-a580-7090e371676d",
+            "c6789444-fb39-4a13-a4dc-572c83a6f51d",
+            "f6ce3514-ad27-436d-a5c0-c3751833af43",
+            "64fbdf4f-09ef-4734-aa20-3ef85cdcfe07",
+            "63f816c9-93e7-4e84-aec2-493f537ee1e4",
+            "620244d3-d6f2-4517-a3e2-1960c7694c1e",
+            "590a1ba7-c051-458d-a5dc-96bae486c53b",
+            "478b23e7-3b25-4e75-ae44-aa80acefddc6",
+            "c2cc6faa-8eb7-4375-af77-8de38ecc25dc",
+            "dff0a5d6-7a11-45fe-ac0f-9a898c98d624",
+            "17687bae-7e96-4950-af6c-19d1b18d7bab"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": true,
+          "sources": {},
+          "operator": {
+            "mode": "manual",
+            "id": "de2b1409-63fc-4466-a451-fa2d044b3290"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "664cb2a0-8722-42db-a580-7090e371676d": {
+          "id": "664cb2a0-8722-42db-a580-7090e371676d",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Load-bearing Structure",
+          "config": {
+            "material": "Adamantite"
+          },
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "c6789444-fb39-4a13-a4dc-572c83a6f51d": {
+          "id": "c6789444-fb39-4a13-a4dc-572c83a6f51d",
+          "kind": "component",
+          "catalogId": "frame",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "HP-providing Frame",
+          "config": {},
+          "hp": 255,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "f6ce3514-ad27-436d-a5c0-c3751833af43": {
+          "id": "f6ce3514-ad27-436d-a5c0-c3751833af43",
+          "kind": "component",
+          "catalogId": "manual-controls",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Manual Controls",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "64fbdf4f-09ef-4734-aa20-3ef85cdcfe07": {
+          "id": "64fbdf4f-09ef-4734-aa20-3ef85cdcfe07",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Codex",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 60
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "63f816c9-93e7-4e84-aec2-493f537ee1e4": {
+          "id": "63f816c9-93e7-4e84-aec2-493f537ee1e4",
+          "kind": "component",
+          "catalogId": "hex-cell",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Hex-Cell",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.4,
+            "Nullporcelain": 0.6
+          },
+          "storedHex": 0
+        },
+        "620244d3-d6f2-4517-a3e2-1960c7694c1e": {
+          "id": "620244d3-d6f2-4517-a3e2-1960c7694c1e",
+          "kind": "component",
+          "catalogId": "hex-filter",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Hex Filter",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Nullporcelain": 1
+          }
+        },
+        "590a1ba7-c051-458d-a5dc-96bae486c53b": {
+          "id": "590a1ba7-c051-458d-a5dc-96bae486c53b",
+          "kind": "component",
+          "catalogId": "rotary",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Rotary Propulsion",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.5,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25
+          }
+        },
+        "478b23e7-3b25-4e75-ae44-aa80acefddc6": {
+          "id": "478b23e7-3b25-4e75-ae44-aa80acefddc6",
+          "kind": "component",
+          "catalogId": "codex",
+          "quality": 3,
+          "size": "vehicle",
+          "name": "Codex",
+          "config": {
+            "design": "pulse"
+          },
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Glassweave": 0.8,
+            "Springsteel": 0.2
+          },
+          "pool": {
+            "contents": {
+              "neutral": 45
+            },
+            "spent": 0,
+            "received": 0,
+            "turn": 0,
+            "expiresAt": null
+          }
+        },
+        "c2cc6faa-8eb7-4375-af77-8de38ecc25dc": {
+          "id": "c2cc6faa-8eb7-4375-af77-8de38ecc25dc",
+          "kind": "gadget",
+          "name": "omniwrench",
+          "size": "handheld",
+          "children": [
+            "60aa2751-dd9d-4cd0-a30b-20a6f4d296b9",
+            "c64330b3-5bf7-4d52-aa98-b8fb5b1899ab"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {
+            "default": [
+              "64fbdf4f-09ef-4734-aa20-3ef85cdcfe07"
+            ]
+          },
+          "operator": {
+            "mode": "manual",
+            "id": "de2b1409-63fc-4466-a451-fa2d044b3290"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "60aa2751-dd9d-4cd0-a30b-20a6f4d296b9": {
+          "id": "60aa2751-dd9d-4cd0-a30b-20a6f4d296b9",
+          "kind": "component",
+          "catalogId": "omniwrench",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Omniwrench",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "c64330b3-5bf7-4d52-aa98-b8fb5b1899ab": {
+          "id": "c64330b3-5bf7-4d52-aa98-b8fb5b1899ab",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 12,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "dff0a5d6-7a11-45fe-ac0f-9a898c98d624": {
+          "id": "dff0a5d6-7a11-45fe-ac0f-9a898c98d624",
+          "kind": "gadget",
+          "name": "fluxglue",
+          "size": "handheld",
+          "children": [
+            "596730d5-2603-4399-a3b3-3ff563e5c5b1",
+            "e441c55e-1939-4a77-aaae-11a4962b3ae0"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {
+            "default": [
+              "478b23e7-3b25-4e75-ae44-aa80acefddc6"
+            ]
+          },
+          "operator": {
+            "mode": "manual",
+            "id": "de2b1409-63fc-4466-a451-fa2d044b3290"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "596730d5-2603-4399-a3b3-3ff563e5c5b1": {
+          "id": "596730d5-2603-4399-a3b3-3ff563e5c5b1",
+          "kind": "component",
+          "catalogId": "fluxglue",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Fluxglue",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "e441c55e-1939-4a77-aaae-11a4962b3ae0": {
+          "id": "e441c55e-1939-4a77-aaae-11a4962b3ae0",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 12,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        },
+        "17687bae-7e96-4950-af6c-19d1b18d7bab": {
+          "id": "17687bae-7e96-4950-af6c-19d1b18d7bab",
+          "kind": "gadget",
+          "name": "disruptor",
+          "size": "handheld",
+          "children": [
+            "38cff8f6-45ee-4fa8-a70e-40f02a5f6d44",
+            "4da14d89-1968-4221-ab4f-f6be0595327c"
+          ],
+          "config": {
+            "fabricationRank": 3,
+            "form": "ordinary"
+          },
+          "equipped": false,
+          "sources": {
+            "default": [
+              "64fbdf4f-09ef-4734-aa20-3ef85cdcfe07",
+              "478b23e7-3b25-4e75-ae44-aa80acefddc6"
+            ]
+          },
+          "operator": {
+            "mode": "manual",
+            "id": "de2b1409-63fc-4466-a451-fa2d044b3290"
+          },
+          "hp": null,
+          "maxHPLoss": 0
+        },
+        "38cff8f6-45ee-4fa8-a70e-40f02a5f6d44": {
+          "id": "38cff8f6-45ee-4fa8-a70e-40f02a5f6d44",
+          "kind": "component",
+          "catalogId": "disruptor",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Disruptor",
+          "config": {},
+          "hp": 50,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 0.4,
+            "Springsteel": 0.25,
+            "Glassweave": 0.25,
+            "Focusing Gemstone": 0.1
+          }
+        },
+        "4da14d89-1968-4221-ab4f-f6be0595327c": {
+          "id": "4da14d89-1968-4221-ab4f-f6be0595327c",
+          "kind": "component",
+          "catalogId": "structure",
+          "quality": 3,
+          "size": "handheld",
+          "name": "Load-bearing Structure",
+          "config": {
+            "sharedBody": false
+          },
+          "hp": 12,
+          "maxHPLoss": 0,
+          "children": [],
+          "equipped": false,
+          "acquisition": "owned",
+          "materials": {
+            "Boughsteel": 1
+          }
+        }
+      },
+      "templates": {},
+      "effects": {},
+      "log": [
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 60 neutral MP from recorded example stock into Codex"
+        },
+        {
+          "at": "2026-11-29T23:00:00.000Z",
+          "turn": 1,
+          "text": "Recorded 45 neutral MP from recorded example stock into Codex"
+        }
+      ],
+      "bodilyHex": 0,
+      "bioMaxLoss": 0,
+      "tick": 0,
+      "stock": {}
+    }
+  }
+]

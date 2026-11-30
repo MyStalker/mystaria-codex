@@ -1,0 +1,29 @@
+const {U,context,elements,node,listeners}=require('./test-ui.cjs');
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),zlib=require('node:zlib');
+let passed=0;async function test(name,fn){try{await fn();passed++;console.log('PASS',name);}catch(e){console.error('FAIL',name,e.stack);process.exitCode=1;}}
+function crc32(b){let c=0xffffffff;for(const n of b){c^=n;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+function chunk(type,data){const t=Buffer.from(type),len=Buffer.alloc(4),crc=Buffer.alloc(4);len.writeUInt32BE(data.length);crc.writeUInt32BE(crc32(Buffer.concat([t,data])));return Buffer.concat([len,t,data,crc]);}
+const ihdr=Buffer.alloc(13);ihdr.writeUInt32BE(1);ihdr.writeUInt32BE(1,4);ihdr[8]=8;ihdr[9]=6;
+const png=Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ihdr),chunk('IDAT',zlib.deflateSync(Buffer.from([0,210,64,120,255]))),chunk('IEND',Buffer.alloc(0))]);
+const paddedPNG=Buffer.concat([png.subarray(0,png.length-12),chunk('tEXt',Buffer.concat([Buffer.from('Comment\0'),Buffer.alloc(350000-png.length-20,65)])),png.subarray(png.length-12)]);
+class Reader{readAsDataURL(blob){blob.arrayBuffer().then(b=>{this.result='data:'+blob.type+';base64,'+Buffer.from(b).toString('base64');this.onload?.();},()=>this.onerror?.());}}
+context.FileReader=Reader;
+const canvas=()=>({width:0,height:0,getContext:()=>({drawImage(){}})});
+const adapters={decode:async()=>({width:1,height:1,close(){}}),canvas,toBlob:async()=>new Blob([png],{type:'image/png'})};
+class FormDataMock extends FormData{constructor(form){super();if(form?.fields)for(const [k,v] of Object.entries(form.fields))this.set(k,v);}}
+context.FormData=FormDataMock;
+function form(id,fields){return {fields,getAttribute:()=>id,querySelector:()=>({textContent:'Save portrait'}),querySelectorAll:()=>[]};}
+const sendSubmit=(id,fields,method)=>listeners.submit[0]({preventDefault(){},target:form(id,fields),submitter:method?{value:method}:null});
+const originalPrepare=U.portraits.prepare;
+(async()=>{
+ await test('A real 350 KB PNG with missing MIME metadata is accepted and normalized',async()=>{const file=new File([paddedPNG],'portrait.png',{type:''});assert.ok(file.size>=349000&&file.size<=351000);const result=await originalPrepare(file,adapters);assert.ok(result.url.startsWith('data:image/png;base64,'));assert.equal(result.bytes,png.length);});
+ await test('JPEG MIME alias does not falsely reject a small image',async()=>{const result=await originalPrepare(new File([png],'portrait.jpg',{type:'image/jpg'}),adapters);assert.ok(result.url.startsWith('data:image/png;base64,'));});
+ await test('Large decoded images fit the portrait dimension and byte limits',async()=>{const result=await originalPrepare(new File([png],'large.png',{type:'image/png'}),{...adapters,decode:async()=>({width:6000,height:4000,close(){}})});assert.equal(result.width,1400);assert.equal(result.height,933);assert.ok(result.bytes<=512000);});
+ await test('Unsupported decoding gives a clear failure instead of an empty saved portrait',async()=>{await assert.rejects(()=>originalPrepare(new File([png],'broken.png'),{...adapters,decode:async()=>{throw Error('This browser could not decode the image.');}}),/could not decode/);});
+ await test('Save waits for the selected portrait to finish preparing',async()=>{U.init();U.actions.portrait();let release;U.portraits.prepare=()=>new Promise(r=>{release=r});const loading=U.handlePortraitFile(new File([png],'portrait.png'),false);let done=false;const saving=sendSubmit('portrait-form',{portrait:''}).then(()=>done=true);await Promise.resolve();assert.equal(done,false);assert.equal(U.get().portrait,'');const url='data:image/png;base64,'+png.toString('base64');release({url,bytes:png.length,width:1,height:1});await loading;await saving;assert.ok(U.get().portrait===url);});
+ await test('A failed upload cannot silently replace the previous portrait',async()=>{U.init();const old='data:image/png;base64,'+png.toString('base64');U.get().portrait=old;U.actions.portrait();U.portraits.prepare=async()=>{throw Error('The browser could not decode this portrait.');};await U.handlePortraitFile(new File([png],'broken.png'),false);await sendSubmit('portrait-form',{portrait:''});assert.ok(U.get().portrait===old);assert.match(node('#toast').textContent,/could not decode/);});
+ await test('Identity-form upload also waits and saves the prepared portrait',async()=>{U.init();const c=U.get();let release;U.portraits.prepare=()=>new Promise(r=>release=r);const load=U.handlePortraitFile(new File([png],'portrait.png'),true);let done=false;const save=sendSubmit('identity-form',{portrait:'',name:c.name,player:c.player,patron:c.patron,identityNotes:c.identityNotes,notes:c.notes}).then(()=>done=true);await Promise.resolve();assert.equal(done,false);const url='data:image/png;base64,'+png.toString('base64');release({url,bytes:png.length,width:1,height:1});await load;await save;assert.ok(U.get().portrait===url);});
+ await test('A 350 KB portrait survives character validation and JSON reload',async()=>{U.init();const c=U.get(),url='data:image/png;base64,'+paddedPNG.toString('base64');c.portrait=url;const script=fs.readFileSync(require('path').join(__dirname,'../../dist/manager-script.js'),'utf8'),boundary=script.indexOf('\nconst {ATTRS',script.indexOf("__modules['jester']")),ctx=vm.createContext({window:{},structuredClone,crypto:require('node:crypto').webcrypto});vm.runInContext(script.slice(0,boundary)+'\nglobalThis.M=__require("migrations");})();',ctx);const copy=ctx.M.importBackup(JSON.parse(JSON.stringify(ctx.M.backup(c))),vm.runInContext('window.MYSTARIA_BUNDLED.rules',ctx));assert.ok(copy.portrait===url);});
+ U.portraits.prepare=originalPrepare;
+ console.log(passed+' portrait checks passed');
+})().catch(e=>{U.portraits.prepare=originalPrepare;console.error(e);process.exitCode=1;});

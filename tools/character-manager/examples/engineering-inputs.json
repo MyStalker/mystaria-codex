@@ -1,0 +1,6889 @@
+[
+  {
+    "name": "Entry-level Kobold engineer",
+    "expectedPaid": 1,
+    "expectedWeight": 3.1,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Boughsteel",
+          "quality": 1,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 0.75,
+          "stock_consumed": 0.75,
+          "abstract_cost": 20,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 25
+            },
+            {
+              "name": "offense",
+              "value": 50
+            },
+            {
+              "name": "defense",
+              "value": 50
+            },
+            {
+              "name": "utility",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 1,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 1,
+          "abstract_cost": 5,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 6
+            },
+            {
+              "name": "sustained",
+              "value": 4
+            },
+            {
+              "name": "burst",
+              "value": 4
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 1,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.1,
+          "stock_consumed": 0.1,
+          "abstract_cost": 2.5,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 25
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 1,
+          "size": "handheld",
+          "classification": "supply",
+          "finished_weight": 0.5,
+          "stock_consumed": 0.5,
+          "abstract_cost": 20,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 25
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 1,
+          "size": "handheld",
+          "classification": "waste",
+          "finished_weight": 0.5,
+          "stock_consumed": 0.5,
+          "abstract_cost": 10,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 25
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 1,
+          "size": "handheld",
+          "classification": "waste",
+          "finished_weight": 0.25,
+          "stock_consumed": 0.25,
+          "abstract_cost": 5,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 25
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 1
+            },
+            {
+              "name": "mount_limit",
+              "value": 1
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 7.5,
+          "discharge": 3,
+          "recharge": 3.75,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 7.5
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 15,
+          "discharge": 15,
+          "recharge": 15,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 1,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Technological marksman",
+    "expectedPaid": 0.375,
+    "expectedWeight": 8.525,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po5",
+            "po6"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "weapon",
+          "finished_weight": 1.125,
+          "stock_consumed": 2.25,
+          "abstract_cost": 60,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "offense",
+              "value": 100
+            },
+            {
+              "name": "defense",
+              "value": 100
+            },
+            {
+              "name": "utility",
+              "value": 100
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 0,
+          "stock_consumed": 0,
+          "abstract_cost": 0,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 9
+            },
+            {
+              "name": "sustained",
+              "value": 6
+            },
+            {
+              "name": "burst",
+              "value": 6
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "submodule",
+          "finished_weight": 0.375,
+          "stock_consumed": 0.75,
+          "abstract_cost": 15,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.15,
+          "stock_consumed": 0.3,
+          "abstract_cost": 7.5,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "supply",
+          "finished_weight": 0.75,
+          "stock_consumed": 1.5,
+          "abstract_cost": 60,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Glassweave",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "waste",
+          "finished_weight": 0.75,
+          "stock_consumed": 1.5,
+          "abstract_cost": 30,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o7",
+          "material": "Nullporcelain",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "waste",
+          "finished_weight": 0.375,
+          "stock_consumed": 0.75,
+          "abstract_cost": 15,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "bodyo0",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "weapon_body",
+          "finished_weight": 5,
+          "stock_consumed": 5,
+          "abstract_cost": 240,
+          "ratings": [
+            {
+              "name": "inherent_damage",
+              "value": 60
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "handling",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o7",
+            "bodyo0"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "bodyo0"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o7",
+                "bodyo0"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 1
+            },
+            {
+              "name": "mount_limit",
+              "value": 2
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 11.25,
+          "discharge": 4.5,
+          "recharge": 5.625,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 11.25
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po6",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 22.5,
+          "discharge": 22.5,
+          "recharge": 22.5,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po5",
+              "color": "neutral",
+              "amount": 0.375,
+              "waste": [
+                {
+                  "pool": "po6",
+                  "color": "neutral",
+                  "amount": 0.375
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Multipurpose Fabricator specialist",
+    "expectedPaid": 1,
+    "expectedWeight": 37.6,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "personal",
+          "classification": "structure",
+          "finished_weight": 4,
+          "stock_consumed": 180,
+          "abstract_cost": 12500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 48
+            },
+            {
+              "name": "burst",
+              "value": 48
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "personal",
+          "classification": "frame",
+          "finished_weight": 6,
+          "stock_consumed": 90,
+          "abstract_cost": 50000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 185
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "personal",
+          "classification": "controller",
+          "finished_weight": 0.6,
+          "stock_consumed": 18,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 5,
+          "size": "personal",
+          "classification": "supply",
+          "finished_weight": 3,
+          "stock_consumed": 90,
+          "abstract_cost": 50000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 5,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 3,
+          "stock_consumed": 90,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 5,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 1.5,
+          "stock_consumed": 45,
+          "abstract_cost": 12500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 2.25,
+          "stock_consumed": 67.5,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "offense",
+              "value": 250
+            },
+            {
+              "name": "defense",
+              "value": 250
+            },
+            {
+              "name": "utility",
+              "value": 250
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o9",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 90,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 18
+            },
+            {
+              "name": "sustained",
+              "value": 12
+            },
+            {
+              "name": "burst",
+              "value": 12
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o11",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 2.25,
+          "stock_consumed": 67.5,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "offense",
+              "value": 250
+            },
+            {
+              "name": "defense",
+              "value": 250
+            },
+            {
+              "name": "utility",
+              "value": 250
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o12",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 90,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 18
+            },
+            {
+              "name": "sustained",
+              "value": 12
+            },
+            {
+              "name": "burst",
+              "value": 12
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o14",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 2.25,
+          "stock_consumed": 67.5,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "offense",
+              "value": 250
+            },
+            {
+              "name": "defense",
+              "value": 250
+            },
+            {
+              "name": "utility",
+              "value": 250
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o15",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 90,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 18
+            },
+            {
+              "name": "sustained",
+              "value": 12
+            },
+            {
+              "name": "burst",
+              "value": 12
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o17",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 2.25,
+          "stock_consumed": 67.5,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "offense",
+              "value": 250
+            },
+            {
+              "name": "defense",
+              "value": 250
+            },
+            {
+              "name": "utility",
+              "value": 250
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o18",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 90,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 18
+            },
+            {
+              "name": "sustained",
+              "value": 12
+            },
+            {
+              "name": "burst",
+              "value": 12
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o20",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 2.25,
+          "stock_consumed": 67.5,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "offense",
+              "value": 250
+            },
+            {
+              "name": "defense",
+              "value": 250
+            },
+            {
+              "name": "utility",
+              "value": 250
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o21",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 90,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 18
+            },
+            {
+              "name": "sustained",
+              "value": 12
+            },
+            {
+              "name": "burst",
+              "value": 12
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o23",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 2.25,
+          "stock_consumed": 67.5,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "offense",
+              "value": 250
+            },
+            {
+              "name": "defense",
+              "value": 250
+            },
+            {
+              "name": "utility",
+              "value": 250
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o24",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 90,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 18
+            },
+            {
+              "name": "sustained",
+              "value": 12
+            },
+            {
+              "name": "burst",
+              "value": 12
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o8",
+            "o9",
+            "o11",
+            "o12",
+            "o14",
+            "o15",
+            "o17",
+            "o18",
+            "o20",
+            "o21",
+            "o23",
+            "o24"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o8",
+            "o9",
+            "o11",
+            "o12",
+            "o14",
+            "o15",
+            "o17",
+            "o18",
+            "o20",
+            "o21",
+            "o23",
+            "o24"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o8",
+                "o9",
+                "o11",
+                "o12",
+                "o14",
+                "o15",
+                "o17",
+                "o18",
+                "o20",
+                "o21",
+                "o23",
+                "o24"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 6
+            },
+            {
+              "name": "mount_limit",
+              "value": 16
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 45,
+          "discharge": 18,
+          "recharge": 22.5,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 45
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 90,
+          "discharge": 90,
+          "recharge": 90,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 1,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Screws & Wirecraft specialist",
+    "expectedPaid": 1,
+    "expectedWeight": 19.4,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "structure",
+          "finished_weight": 4,
+          "stock_consumed": 20,
+          "abstract_cost": 500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 25
+            },
+            {
+              "name": "sustained",
+              "value": 32
+            },
+            {
+              "name": "burst",
+              "value": 32
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "frame",
+          "finished_weight": 4,
+          "stock_consumed": 10,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 127
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "controller",
+          "finished_weight": 0.4,
+          "stock_consumed": 2,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "personal",
+          "classification": "supply",
+          "finished_weight": 2,
+          "stock_consumed": 10,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 2,
+          "stock_consumed": 10,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 3,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 1,
+          "stock_consumed": 5,
+          "abstract_cost": 500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 1.5,
+          "stock_consumed": 7.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "offense",
+              "value": 150
+            },
+            {
+              "name": "defense",
+              "value": 150
+            },
+            {
+              "name": "utility",
+              "value": 150
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o9",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 10,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 12
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 8
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o10",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "submodule",
+          "finished_weight": 0.5,
+          "stock_consumed": 2.5,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o11",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "submodule",
+          "finished_weight": 0.5,
+          "stock_consumed": 2.5,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o13",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 1.5,
+          "stock_consumed": 7.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "offense",
+              "value": 150
+            },
+            {
+              "name": "defense",
+              "value": 150
+            },
+            {
+              "name": "utility",
+              "value": 150
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o14",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 10,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 12
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 8
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o8",
+            "o9",
+            "o10",
+            "o11",
+            "o13",
+            "o14"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o8",
+            "o9",
+            "o13",
+            "o14"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o8",
+                "o9",
+                "o10",
+                "o11",
+                "o13",
+                "o14"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 2
+            },
+            {
+              "name": "mount_limit",
+              "value": 4
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 30,
+          "discharge": 12,
+          "recharge": 15,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 30
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 60,
+          "discharge": 60,
+          "recharge": 60,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 1,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Battlefield scavenger",
+    "expectedPaid": 1,
+    "expectedWeight": 14.3,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "personal",
+          "classification": "structure",
+          "finished_weight": 4,
+          "stock_consumed": 6,
+          "abstract_cost": 30,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 18
+            },
+            {
+              "name": "sustained",
+              "value": 24
+            },
+            {
+              "name": "burst",
+              "value": 24
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "personal",
+          "classification": "frame",
+          "finished_weight": 3,
+          "stock_consumed": 3,
+          "abstract_cost": 120,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 100
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "personal",
+          "classification": "controller",
+          "finished_weight": 0.3,
+          "stock_consumed": 0.6,
+          "abstract_cost": 15,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 2,
+          "size": "personal",
+          "classification": "supply",
+          "finished_weight": 1.5,
+          "stock_consumed": 3,
+          "abstract_cost": 120,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 2,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 1.5,
+          "stock_consumed": 3,
+          "abstract_cost": 60,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 2,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 0.75,
+          "stock_consumed": 1.5,
+          "abstract_cost": 30,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 1.125,
+          "stock_consumed": 2.25,
+          "abstract_cost": 60,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "offense",
+              "value": 100
+            },
+            {
+              "name": "defense",
+              "value": 100
+            },
+            {
+              "name": "utility",
+              "value": 100
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o9",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 3,
+          "abstract_cost": 15,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 9
+            },
+            {
+              "name": "sustained",
+              "value": 6
+            },
+            {
+              "name": "burst",
+              "value": 6
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o10",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "submodule",
+          "finished_weight": 0.375,
+          "stock_consumed": 0.75,
+          "abstract_cost": 15,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o11",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "submodule",
+          "finished_weight": 0.375,
+          "stock_consumed": 0.75,
+          "abstract_cost": 15,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o12",
+          "material": "Boughsteel",
+          "quality": 2,
+          "size": "handheld",
+          "classification": "submodule",
+          "finished_weight": 0.375,
+          "stock_consumed": 0.75,
+          "abstract_cost": 15,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 37
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o8",
+            "o9",
+            "o10",
+            "o11",
+            "o12"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o8",
+            "o9"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o8",
+                "o9",
+                "o10",
+                "o11",
+                "o12"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 1
+            },
+            {
+              "name": "mount_limit",
+              "value": 2
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 22.5,
+          "discharge": 9,
+          "recharge": 11.25,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 22.5
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 45,
+          "discharge": 45,
+          "recharge": 45,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 1,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Cybernetic warrior",
+    "expectedPaid": 0,
+    "expectedWeight": 4,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": []
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 10,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 12
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 8
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "cybernetic",
+          "finished_weight": 1,
+          "stock_consumed": 5,
+          "abstract_cost": 1500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "cybernetic",
+          "finished_weight": 1,
+          "stock_consumed": 5,
+          "abstract_cost": 1500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "cybernetic",
+          "finished_weight": 1,
+          "stock_consumed": 5,
+          "abstract_cost": 1500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 0
+            },
+            {
+              "name": "mount_limit",
+              "value": 4
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [],
+      "transactions": []
+    }
+  },
+  {
+    "name": "Hybrid dermal armor user",
+    "expectedPaid": 0,
+    "expectedWeight": 81.3125,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": []
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 30,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 15
+            },
+            {
+              "name": "sustained",
+              "value": 10
+            },
+            {
+              "name": "burst",
+              "value": 10
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "personal",
+          "classification": "cybernetic",
+          "finished_weight": 0.3125,
+          "stock_consumed": 30,
+          "abstract_cost": 24000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "armor",
+              "value": 13
+            },
+            {
+              "name": "er",
+              "value": 0
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "personal",
+          "classification": "cybernetic",
+          "finished_weight": 78.75,
+          "stock_consumed": 30,
+          "abstract_cost": 24000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "armor",
+              "value": 95
+            },
+            {
+              "name": "er",
+              "value": 105
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "handheld",
+          "classification": "submodule",
+          "finished_weight": 0.625,
+          "stock_consumed": 7.5,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "handheld",
+          "classification": "submodule",
+          "finished_weight": 0.625,
+          "stock_consumed": 7.5,
+          "abstract_cost": 4000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 0
+            },
+            {
+              "name": "mount_limit",
+              "value": 8
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [],
+      "transactions": []
+    }
+  },
+  {
+    "name": "Prismind engineer",
+    "expectedPaid": 1,
+    "expectedWeight": 16.9,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "structure",
+          "finished_weight": 4,
+          "stock_consumed": 20,
+          "abstract_cost": 500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 25
+            },
+            {
+              "name": "sustained",
+              "value": 32
+            },
+            {
+              "name": "burst",
+              "value": 32
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "frame",
+          "finished_weight": 4,
+          "stock_consumed": 10,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 127
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "controller",
+          "finished_weight": 0.4,
+          "stock_consumed": 2,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "personal",
+          "classification": "supply",
+          "finished_weight": 2,
+          "stock_consumed": 10,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 2,
+          "stock_consumed": 10,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 3,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 1,
+          "stock_consumed": 5,
+          "abstract_cost": 500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o7",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.5,
+          "stock_consumed": 2.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.5,
+          "stock_consumed": 2.5,
+          "abstract_cost": 1500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o10",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 1.5,
+          "stock_consumed": 7.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "offense",
+              "value": 150
+            },
+            {
+              "name": "defense",
+              "value": 150
+            },
+            {
+              "name": "utility",
+              "value": 150
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o11",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 10,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 12
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 8
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o7",
+            "o8",
+            "o10",
+            "o11"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o10",
+            "o11"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o7",
+                "o8",
+                "o10",
+                "o11"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 1
+            },
+            {
+              "name": "mount_limit",
+              "value": 4
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 30,
+          "discharge": 12,
+          "recharge": 15,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 30
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 60,
+          "discharge": 60,
+          "recharge": 60,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 1,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Animind researcher",
+    "expectedPaid": 4,
+    "expectedWeight": 8.8,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "implement",
+          "finished_weight": 2.25,
+          "stock_consumed": 67.5,
+          "abstract_cost": 62500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "offense",
+              "value": 250
+            },
+            {
+              "name": "defense",
+              "value": 250
+            },
+            {
+              "name": "utility",
+              "value": 250
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 90,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 18
+            },
+            {
+              "name": "sustained",
+              "value": 12
+            },
+            {
+              "name": "burst",
+              "value": 12
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.3,
+          "stock_consumed": 9,
+          "abstract_cost": 3125,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "supply",
+          "finished_weight": 1.5,
+          "stock_consumed": 45,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "waste",
+          "finished_weight": 1.5,
+          "stock_consumed": 45,
+          "abstract_cost": 12500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "waste",
+          "finished_weight": 0.75,
+          "stock_consumed": 22.5,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o7",
+          "material": "Glassweave",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.75,
+          "stock_consumed": 22.5,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.75,
+          "stock_consumed": 22.5,
+          "abstract_cost": 37500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o7",
+            "o8"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o7",
+                "o8"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 1
+            },
+            {
+              "name": "mount_limit",
+              "value": 16
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 22.5,
+          "discharge": 9,
+          "recharge": 11.25,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 22.5
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 45,
+          "discharge": 45,
+          "recharge": 45,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 4,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Autonomous drone operator",
+    "expectedPaid": 30,
+    "expectedWeight": 115.8,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5",
+            "po13"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Adamantite",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "structure",
+          "finished_weight": 40,
+          "stock_consumed": 40,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 256
+            },
+            {
+              "name": "burst",
+              "value": 256
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "frame",
+          "finished_weight": 16,
+          "stock_consumed": 20,
+          "abstract_cost": 4000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 255
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "controller",
+          "finished_weight": 0.8,
+          "stock_consumed": 4,
+          "abstract_cost": 500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "supply",
+          "finished_weight": 4,
+          "stock_consumed": 20,
+          "abstract_cost": 4000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "waste",
+          "finished_weight": 4,
+          "stock_consumed": 20,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "waste",
+          "finished_weight": 2,
+          "stock_consumed": 10,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o7",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "propulsion",
+          "finished_weight": 30,
+          "stock_consumed": 360,
+          "abstract_cost": 48000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 80
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.5,
+          "stock_consumed": 2.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o9",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "sensor",
+          "finished_weight": 0.5,
+          "stock_consumed": 2.5,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o10",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.5,
+          "stock_consumed": 2.5,
+          "abstract_cost": 500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o11",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "actuator",
+          "finished_weight": 7,
+          "stock_consumed": 120,
+          "abstract_cost": 6000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 7
+            },
+            {
+              "name": "burst",
+              "value": 7
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o12",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "articulation",
+          "finished_weight": 4,
+          "stock_consumed": 120,
+          "abstract_cost": 6000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 4
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o13",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "supply",
+          "finished_weight": 4,
+          "stock_consumed": 20,
+          "abstract_cost": 4000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o15",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "weapon",
+          "finished_weight": 1.5,
+          "stock_consumed": 7.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "offense",
+              "value": 150
+            },
+            {
+              "name": "defense",
+              "value": 150
+            },
+            {
+              "name": "utility",
+              "value": 150
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o16",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 10,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 12
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 8
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o7",
+            "o8",
+            "o9",
+            "o10",
+            "o11",
+            "o12",
+            "o13",
+            "o15",
+            "o16"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o7",
+            "o11",
+            "o12",
+            "o15",
+            "o16"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o7",
+                "o8",
+                "o9",
+                "o10",
+                "o11",
+                "o12",
+                "o13",
+                "o15",
+                "o16"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 1
+            },
+            {
+              "name": "mount_limit",
+              "value": 4
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 60,
+          "discharge": 24,
+          "recharge": 30,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 60
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 120,
+          "discharge": 120,
+          "recharge": 120,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po13",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 60,
+          "discharge": 24,
+          "recharge": 30,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 60
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 24,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 24
+                }
+              ]
+            },
+            {
+              "kind": "consume",
+              "pool": "po13",
+              "color": "neutral",
+              "amount": 6,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Powered armor user",
+    "expectedPaid": 1.812891,
+    "expectedWeight": 40.4,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Adamantite",
+          "quality": 3,
+          "size": "personal",
+          "classification": "structure",
+          "finished_weight": 10,
+          "stock_consumed": 20,
+          "abstract_cost": 500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 25
+            },
+            {
+              "name": "sustained",
+              "value": 64
+            },
+            {
+              "name": "burst",
+              "value": 64
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "frame",
+          "finished_weight": 4,
+          "stock_consumed": 10,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 127
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "controller",
+          "finished_weight": 0.4,
+          "stock_consumed": 2,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "personal",
+          "classification": "supply",
+          "finished_weight": 2,
+          "stock_consumed": 10,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 2,
+          "stock_consumed": 10,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 3,
+          "size": "personal",
+          "classification": "waste",
+          "finished_weight": 1,
+          "stock_consumed": 5,
+          "abstract_cost": 500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o7",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "actuator",
+          "finished_weight": 3.5,
+          "stock_consumed": 60,
+          "abstract_cost": 3000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 3.5
+            },
+            {
+              "name": "burst",
+              "value": 3.5
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "articulation",
+          "finished_weight": 2,
+          "stock_consumed": 60,
+          "abstract_cost": 3000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 2
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o9",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "propulsion",
+          "finished_weight": 12,
+          "stock_consumed": 60,
+          "abstract_cost": 3000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 16
+            },
+            {
+              "name": "burst",
+              "value": 16
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o10",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "personal",
+          "classification": "plating",
+          "finished_weight": 1,
+          "stock_consumed": 20,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "armor",
+              "value": 40
+            },
+            {
+              "name": "er",
+              "value": 0
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o12",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "weapon",
+          "finished_weight": 1.5,
+          "stock_consumed": 7.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "offense",
+              "value": 150
+            },
+            {
+              "name": "defense",
+              "value": 150
+            },
+            {
+              "name": "utility",
+              "value": 150
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o13",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 10,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 12
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 8
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o7",
+            "o8",
+            "o9",
+            "o10",
+            "o12",
+            "o13"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o7",
+            "o8",
+            "o9",
+            "o10",
+            "o12",
+            "o13"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o7",
+                "o8",
+                "o9",
+                "o10",
+                "o12",
+                "o13"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 1
+            },
+            {
+              "name": "mount_limit",
+              "value": 4
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 30,
+          "discharge": 12,
+          "recharge": 15,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 30
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 60,
+          "discharge": 60,
+          "recharge": 60,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 1.812891,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 1.812891
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Piloted mecha engineer",
+    "expectedPaid": 4.720052,
+    "expectedWeight": 131.375,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Adamantite",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "structure",
+          "finished_weight": 40,
+          "stock_consumed": 120,
+          "abstract_cost": 8000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 320
+            },
+            {
+              "name": "burst",
+              "value": 320
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "frame",
+          "finished_weight": 20,
+          "stock_consumed": 60,
+          "abstract_cost": 32000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 315
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "controller",
+          "finished_weight": 1,
+          "stock_consumed": 12,
+          "abstract_cost": 4000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "supply",
+          "finished_weight": 5,
+          "stock_consumed": 60,
+          "abstract_cost": 32000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "waste",
+          "finished_weight": 5,
+          "stock_consumed": 60,
+          "abstract_cost": 16000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "waste",
+          "finished_weight": 2.5,
+          "stock_consumed": 30,
+          "abstract_cost": 8000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o7",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "actuator",
+          "finished_weight": 9,
+          "stock_consumed": 360,
+          "abstract_cost": 48000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 9
+            },
+            {
+              "name": "burst",
+              "value": 9
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "articulation",
+          "finished_weight": 6,
+          "stock_consumed": 360,
+          "abstract_cost": 48000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 6
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o9",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "propulsion",
+          "finished_weight": 30,
+          "stock_consumed": 360,
+          "abstract_cost": 48000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "sustained",
+              "value": 40
+            },
+            {
+              "name": "burst",
+              "value": 40
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o10",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "vehicle",
+          "classification": "plating",
+          "finished_weight": 10,
+          "stock_consumed": 120,
+          "abstract_cost": 32000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "armor",
+              "value": 95
+            },
+            {
+              "name": "er",
+              "value": 0
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o12",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "handheld",
+          "classification": "weapon",
+          "finished_weight": 1.875,
+          "stock_consumed": 22.5,
+          "abstract_cost": 8000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 62
+            },
+            {
+              "name": "offense",
+              "value": 200
+            },
+            {
+              "name": "defense",
+              "value": 200
+            },
+            {
+              "name": "utility",
+              "value": 200
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o13",
+          "material": "Boughsteel",
+          "quality": 4,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 30,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 15
+            },
+            {
+              "name": "sustained",
+              "value": 10
+            },
+            {
+              "name": "burst",
+              "value": 10
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o7",
+            "o8",
+            "o9",
+            "o10",
+            "o12",
+            "o13"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o7",
+            "o8",
+            "o9",
+            "o10",
+            "o12",
+            "o13"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o7",
+                "o8",
+                "o9",
+                "o10",
+                "o12",
+                "o13"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 1
+            },
+            {
+              "name": "mount_limit",
+              "value": 8
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 75,
+          "discharge": 30,
+          "recharge": 37.5,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 75
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 150,
+          "discharge": 150,
+          "recharge": 150,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 4.720052,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 4.720052
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Autonomous mecha engineer",
+    "expectedPaid": 25.303125,
+    "expectedWeight": 153.7,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Adamantite",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "structure",
+          "finished_weight": 40,
+          "stock_consumed": 360,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 384
+            },
+            {
+              "name": "burst",
+              "value": 384
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "frame",
+          "finished_weight": 24,
+          "stock_consumed": 180,
+          "abstract_cost": 100000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 370
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "controller",
+          "finished_weight": 1.2,
+          "stock_consumed": 36,
+          "abstract_cost": 12500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "supply",
+          "finished_weight": 6,
+          "stock_consumed": 180,
+          "abstract_cost": 100000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "waste",
+          "finished_weight": 6,
+          "stock_consumed": 180,
+          "abstract_cost": 50000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "waste",
+          "finished_weight": 3,
+          "stock_consumed": 90,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o7",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "actuator",
+          "finished_weight": 12,
+          "stock_consumed": 1080,
+          "abstract_cost": 150000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 12
+            },
+            {
+              "name": "burst",
+              "value": 12
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "articulation",
+          "finished_weight": 8,
+          "stock_consumed": 1080,
+          "abstract_cost": 150000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o9",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "propulsion",
+          "finished_weight": 36,
+          "stock_consumed": 1080,
+          "abstract_cost": 150000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 48
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o10",
+          "material": "Glassweave",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.75,
+          "stock_consumed": 22.5,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o11",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "sensor",
+          "finished_weight": 0.75,
+          "stock_consumed": 22.5,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o12",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "controller",
+          "finished_weight": 0.75,
+          "stock_consumed": 22.5,
+          "abstract_cost": 12500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o13",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "vehicle",
+          "classification": "plating",
+          "finished_weight": 12,
+          "stock_consumed": 360,
+          "abstract_cost": 100000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "armor",
+              "value": 115
+            },
+            {
+              "name": "er",
+              "value": 0
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o15",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "weapon",
+          "finished_weight": 2.25,
+          "stock_consumed": 67.5,
+          "abstract_cost": 25000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 75
+            },
+            {
+              "name": "offense",
+              "value": 250
+            },
+            {
+              "name": "defense",
+              "value": 250
+            },
+            {
+              "name": "utility",
+              "value": 250
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o16",
+          "material": "Boughsteel",
+          "quality": 5,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 90,
+          "abstract_cost": 6250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 18
+            },
+            {
+              "name": "sustained",
+              "value": 12
+            },
+            {
+              "name": "burst",
+              "value": 12
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o7",
+            "o8",
+            "o9",
+            "o10",
+            "o11",
+            "o12",
+            "o13",
+            "o15",
+            "o16"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o7",
+            "o8",
+            "o9",
+            "o13",
+            "o15",
+            "o16"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o7",
+                "o8",
+                "o9",
+                "o10",
+                "o11",
+                "o12",
+                "o13",
+                "o15",
+                "o16"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 1
+            },
+            {
+              "name": "mount_limit",
+              "value": 16
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 90,
+          "discharge": 36,
+          "recharge": 45,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 90
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 180,
+          "discharge": 180,
+          "recharge": 180,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 25.303125,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 25.303125
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "Multiple mounted gadgets & Codexes",
+    "expectedPaid": 4.196875,
+    "expectedWeight": 102.3,
+    "configuration": {
+      "config_version": 1,
+      "mode": "numerical",
+      "entities": [
+        {
+          "id": "operator",
+          "team": "A",
+          "kind": "biological",
+          "hero": true,
+          "controller": {
+            "mode": "self",
+            "entity": "operator"
+          },
+          "pool_ids": [
+            "po4",
+            "po5",
+            "po8"
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "o1",
+          "material": "Adamantite",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "structure",
+          "finished_weight": 40,
+          "stock_consumed": 40,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 256
+            },
+            {
+              "name": "burst",
+              "value": 256
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o2",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "frame",
+          "finished_weight": 16,
+          "stock_consumed": 20,
+          "abstract_cost": 4000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 255
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o3",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "controller",
+          "finished_weight": 0.8,
+          "stock_consumed": 4,
+          "abstract_cost": 500,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o4",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "supply",
+          "finished_weight": 4,
+          "stock_consumed": 20,
+          "abstract_cost": 4000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o5",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "waste",
+          "finished_weight": 4,
+          "stock_consumed": 20,
+          "abstract_cost": 2000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o6",
+          "material": "Nullporcelain",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "waste",
+          "finished_weight": 2,
+          "stock_consumed": 10,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o7",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "propulsion",
+          "finished_weight": 24,
+          "stock_consumed": 120,
+          "abstract_cost": 6000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 32
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o8",
+          "material": "Glassweave",
+          "quality": 3,
+          "size": "vehicle",
+          "classification": "supply",
+          "finished_weight": 4,
+          "stock_consumed": 20,
+          "abstract_cost": 4000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o10",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 1.5,
+          "stock_consumed": 7.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "offense",
+              "value": 150
+            },
+            {
+              "name": "defense",
+              "value": 150
+            },
+            {
+              "name": "utility",
+              "value": 150
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o11",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 10,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 12
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 8
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o13",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "fabricator",
+          "finished_weight": 1.5,
+          "stock_consumed": 7.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "offense",
+              "value": 150
+            },
+            {
+              "name": "defense",
+              "value": 150
+            },
+            {
+              "name": "utility",
+              "value": 150
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o14",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 10,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 12
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 8
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o16",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "weapon",
+          "finished_weight": 1.5,
+          "stock_consumed": 7.5,
+          "abstract_cost": 1000,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 50
+            },
+            {
+              "name": "offense",
+              "value": 150
+            },
+            {
+              "name": "defense",
+              "value": 150
+            },
+            {
+              "name": "utility",
+              "value": 150
+            },
+            {
+              "name": "sustained",
+              "value": 0
+            },
+            {
+              "name": "burst",
+              "value": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "o17",
+          "material": "Boughsteel",
+          "quality": 3,
+          "size": "handheld",
+          "classification": "structure",
+          "finished_weight": 1,
+          "stock_consumed": 10,
+          "abstract_cost": 250,
+          "ratings": [
+            {
+              "name": "hp",
+              "value": 12
+            },
+            {
+              "name": "sustained",
+              "value": 8
+            },
+            {
+              "name": "burst",
+              "value": 8
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "assemblies": [
+        {
+          "id": "build",
+          "owner": "operator",
+          "governing": "installed",
+          "component_ids": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o7",
+            "o8",
+            "o10",
+            "o11",
+            "o13",
+            "o14",
+            "o16",
+            "o17"
+          ],
+          "composite_component_ids": [
+            "o1",
+            "o2",
+            "o7",
+            "o10",
+            "o11",
+            "o13",
+            "o14",
+            "o16",
+            "o17"
+          ],
+          "modules": [
+            {
+              "id": "root",
+              "component_ids": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6",
+                "o7",
+                "o8",
+                "o10",
+                "o11",
+                "o13",
+                "o14",
+                "o16",
+                "o17"
+              ],
+              "children": []
+            }
+          ],
+          "connections": [],
+          "context": [
+            {
+              "name": "mounts",
+              "value": 3
+            },
+            {
+              "name": "mount_limit",
+              "value": 4
+            }
+          ],
+          "requirements": [
+            {
+              "name": "mounts",
+              "expression": {
+                "op": "le",
+                "args": [
+                  {
+                    "ref": "owner.mounts"
+                  },
+                  {
+                    "ref": "owner.mount_limit"
+                  }
+                ]
+              },
+              "provenance": {
+                "status": "working_candidate",
+                "source": "2026-11-29.orbcraft.1"
+              }
+            }
+          ]
+        }
+      ],
+      "pools": [
+        {
+          "id": "po4",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 60,
+          "discharge": 24,
+          "recharge": 30,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 60
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po5",
+          "owner": "operator",
+          "kind": "hex_cell",
+          "unit": "Hex",
+          "capacity": 120,
+          "discharge": 120,
+          "recharge": 120,
+          "colors": [
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 0
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        },
+        {
+          "id": "po8",
+          "owner": "operator",
+          "kind": "codex",
+          "unit": "MP",
+          "capacity": 45,
+          "discharge": 72,
+          "recharge": 22.5,
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "white",
+            "black",
+            "neutral"
+          ],
+          "contents": [
+            {
+              "color": "neutral",
+              "amount": 45
+            }
+          ],
+          "provenance": {
+            "status": "working_candidate",
+            "source": "2026-11-29.orbcraft.1"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "id": "operation",
+          "step": 0,
+          "actor": "operator",
+          "reason": "validated example operating payment",
+          "operations": [
+            {
+              "kind": "consume",
+              "pool": "po4",
+              "color": "neutral",
+              "amount": 4.196875,
+              "waste": [
+                {
+                  "pool": "po5",
+                  "color": "neutral",
+                  "amount": 4.196875
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
