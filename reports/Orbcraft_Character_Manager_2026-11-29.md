@@ -1,5 +1,11 @@
 # Orbcraft rules and Character Manager delivery
 
+## Saved-profile startup correction — November 29
+
+Revision `2026-11-29.crafting.3` corrects the reported `Cannot access 'orbButton' before initialization` error. The builder had appended extension `let`/`const` initializers after `await boot()`. Reopening a saved profile with Orbcraft equipment renders immediately during store loading and reached the uninitialized helper. Function declarations were available, but helper constants were still in their temporal dead zone. The earlier fresh-only startup check did not exercise this saved-equipment route.
+
+The builder now initializes all extension state, helpers and listeners before the unchanged boot call. No cache reset, save replacement or new migration is used. The new startup suite evaluates the exact script extracted from the delivered HTML, without replacing its boot call or using the manual UI test initializer. It runs the actual BrowserCache with an in-memory IndexedDB service. Before the fix it reproduced the exact reported startup error for all fourteen saved Orbcraft examples; after the fix, fresh startup and all fourteen saved-profile startups pass. These checks verify preservation of identity, progression, purchases, inventory, resources, wallet and Orbcraft data. The full suite now passes **194 distinct checks** (211 executions including the repeated 17 UI checks).
+
 ## Crafting usability correction — November 29
 
 The revised UI (`2026-11-29.crafting.2`) addresses the author's direct usability review. Crafts & upgrades now renders spell-Craft channel/mastery values only for the spell Crafts that provide them; Orbcraft has its own hardware explanation and unlock controls. **Crafting** is a dedicated grey/disabled sidebar entry until unlocked by its explicit button or by learning Orbcraft's entry Fabrication I skill at the existing cost. The unlock button itself charges no SP.

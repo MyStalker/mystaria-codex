@@ -10,7 +10,7 @@ html=BASE.read_text(encoding='utf-8')
 script=re.findall(r'<script[^>]*>([\s\S]*?)</script>',html)[0]
 bundle=json.loads(script.split('\nconst __modules')[0].removeprefix('window.MYSTARIA_BUNDLED=').rstrip(';\n'))
 rules=bundle['rules'];rules['orbcraft']=json.loads((ROOT/'rules/orbcraft/catalog.json').read_text(encoding='utf-8'))
-bundle['orbcraftUIRevision']='2026-11-29.crafting.2'
+bundle['orbcraftUIRevision']='2026-11-29.crafting.3'
 rules['version']=rules['orbcraft']['version']
 rules['trainingLabels']['accuracy']='Universal Accuracy'
 examples=HERE/'examples/characters.json'
@@ -60,9 +60,10 @@ replace("def.craft==='jester'?'Jestercraft':'Warlock'", "def.craft==='orbcraft'?
 # Orbcraft uses hardware ratings, not a spell-Craft channel/mastery record.
 start=script.index('function craftPanel(d){');end=script.index('function jesterSummary',start)
 script=script[:start]+"function craftPanel(d){return orbCraftPanel(d);}\n"+script[end:]
-# Function declarations remain in the original UI closure and reuse its store,
-# modal, backup, escaping and click dispatcher rather than creating another app.
-script=script.replace('\n})();', '\n'+ui+'\n})();')
+# Initialize extension state and helper constants before boot opens an existing
+# profile and immediately renders its equipment. Functions alone are hoisted;
+# let/const helpers placed after await boot() are still uninitialized then.
+replace('await boot();',ui+'\nawait boot();')
 html=re.sub(r'(<script[^>]*>)[\s\S]*?(</script>)',lambda m:m[1]+script+m[2],html,count=1)
 css=(HERE/'src/orbcraft.css').read_text(encoding='utf-8') if (HERE/'src/orbcraft.css').exists() else ''
 html=html.replace('</style>',css+'\n</style>',1)
