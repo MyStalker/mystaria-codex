@@ -9033,12 +9033,12 @@
                 "kind": "consume",
                 "pool": "po13",
                 "color": "neutral",
-                "amount": 6,
+                "amount": 4,
                 "waste": [
                   {
                     "pool": "po5",
                     "color": "neutral",
-                    "amount": 6
+                    "amount": 4
                   }
                 ]
               }
@@ -9046,7 +9046,7 @@
           }
         ]
       },
-      "configuration_sha256": "956eb05d252205c009b5339c2afc928a550032ad43b6b072422d52c6dfdf20b8",
+      "configuration_sha256": "f1ae17a56157d76a720d367e6ed54bb9d671e5b3ed773b1e9b88f85374507f8b",
       "provenance": {
         "source_commit": null,
         "source_commit_scope": "checkout ref, possibly with local edits; source SHA256 identifies executed code",
@@ -9636,18 +9636,18 @@
               "pool": "po13",
               "color": "neutral",
               "direction": "out",
-              "amount": 6.0,
+              "amount": 4.0,
               "before": 60.0,
-              "after": 54.0,
+              "after": 56.0,
               "reason": "consume"
             },
             {
               "pool": "po5",
               "color": "neutral",
               "direction": "in",
-              "amount": 6.0,
+              "amount": 4.0,
               "before": 24.0,
-              "after": 30.0,
+              "after": 28.0,
               "reason": "generated_waste"
             }
           ]
@@ -9693,12 +9693,12 @@
           "contents": [
             {
               "color": "neutral",
-              "amount": 30.0
+              "amount": 28.0
             }
           ],
-          "total": 30.0,
+          "total": 28.0,
           "discharge_used": 0.0,
-          "recharge_used": 30.0
+          "recharge_used": 28.0
         },
         {
           "id": "po13",
@@ -9726,17 +9726,17 @@
             },
             {
               "color": "neutral",
-              "amount": 54.0
+              "amount": 56.0
             }
           ],
-          "total": 54.0,
-          "discharge_used": 6.0,
+          "total": 56.0,
+          "discharge_used": 4.0,
           "recharge_used": 0.0
         }
       ],
       "resource_totals": {
         "MP": {
-          "consumed": 30.0,
+          "consumed": 28.0,
           "transferred": 0.0,
           "external_supplied": 0.0,
           "generated_waste": 0.0,
@@ -9746,7 +9746,7 @@
           "consumed": 0.0,
           "transferred": 0.0,
           "external_supplied": 0.0,
-          "generated_waste": 30.0,
+          "generated_waste": 28.0,
           "serviced": 0.0
         },
         "count": {

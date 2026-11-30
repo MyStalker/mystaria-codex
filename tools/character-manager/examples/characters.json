@@ -519,7 +519,9 @@
           "quality": 2,
           "size": "handheld",
           "name": "Collimator",
-          "config": {},
+          "config": {
+            "targetId": "19a1beb3-51b4-4e4f-ae7d-cd41d0464510"
+          },
           "hp": 37,
           "maxHPLoss": 0,
           "children": [],
@@ -1738,7 +1740,9 @@
           "quality": 3,
           "size": "handheld",
           "name": "Tether Spools",
-          "config": {},
+          "config": {
+            "targetId": "3788267d-a47b-4d29-a172-3fa1b32b8ef5"
+          },
           "hp": 50,
           "maxHPLoss": 0,
           "children": [],
@@ -1757,7 +1761,9 @@
           "quality": 3,
           "size": "handheld",
           "name": "Screw Capacity Rack",
-          "config": {},
+          "config": {
+            "targetId": "3788267d-a47b-4d29-a172-3fa1b32b8ef5"
+          },
           "hp": 50,
           "maxHPLoss": 0,
           "children": [],
@@ -2192,7 +2198,9 @@
           "quality": 2,
           "size": "handheld",
           "name": "Field Strip Calibrator",
-          "config": {},
+          "config": {
+            "targetId": "c9b9ad88-5a5d-412a-a17f-662abe7378e7"
+          },
           "hp": 37,
           "maxHPLoss": 0,
           "children": [],
@@ -2211,7 +2219,9 @@
           "quality": 2,
           "size": "handheld",
           "name": "Hydraulic Jaws",
-          "config": {},
+          "config": {
+            "targetId": "c9b9ad88-5a5d-412a-a17f-662abe7378e7"
+          },
           "hp": 37,
           "maxHPLoss": 0,
           "children": [],
@@ -2230,7 +2240,9 @@
           "quality": 2,
           "size": "handheld",
           "name": "Transparency Inspection Lens",
-          "config": {},
+          "config": {
+            "targetId": "c9b9ad88-5a5d-412a-a17f-662abe7378e7"
+          },
           "hp": 37,
           "maxHPLoss": 0,
           "children": [],
@@ -2798,7 +2810,9 @@
           "quality": 4,
           "size": "handheld",
           "name": "Armor Softening",
-          "config": {},
+          "config": {
+            "targetId": "096af321-510d-45a5-a04a-4f47c9d0558f"
+          },
           "hp": 62,
           "maxHPLoss": 0,
           "children": [],
@@ -2817,7 +2831,9 @@
           "quality": 4,
           "size": "handheld",
           "name": "Deflecting Plating",
-          "config": {},
+          "config": {
+            "targetId": "096af321-510d-45a5-a04a-4f47c9d0558f"
+          },
           "hp": 62,
           "maxHPLoss": 0,
           "children": [],

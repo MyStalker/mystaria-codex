@@ -10,6 +10,7 @@ html=BASE.read_text(encoding='utf-8')
 script=re.findall(r'<script[^>]*>([\s\S]*?)</script>',html)[0]
 bundle=json.loads(script.split('\nconst __modules')[0].removeprefix('window.MYSTARIA_BUNDLED=').rstrip(';\n'))
 rules=bundle['rules'];rules['orbcraft']=json.loads((ROOT/'rules/orbcraft/catalog.json').read_text(encoding='utf-8'))
+bundle['orbcraftUIRevision']='2026-11-29.crafting.2'
 rules['version']=rules['orbcraft']['version']
 rules['trainingLabels']['accuracy']='Universal Accuracy'
 examples=HERE/'examples/characters.json'
@@ -28,6 +29,8 @@ replace("function upgradePolicy(c,def,index){const entry=def.ranks[index],overri
 replace("const TRAINING_KEYS=['physical'", "const TRAINING_KEYS=['accuracy','physical'")
 replace("if(['physical','magic','evasion','initiative'].includes(key))", "if(['accuracy','physical','magic','evasion','initiative'].includes(key))")
 replace("const n=rank(c,def.id),entry=def.ranks[n];", "for(const [key,n] of Object.entries(def.orbRequires||{}))if(rank(c,key)<n)return 'Requires '+key.replace('orb-','')+' '+n+'.';\n const n=rank(c,def.id),entry=def.ranks[n];")
+replace("if(def.craft&&!craftEnabled(c,def.craft))return 'Acquire '+def.craft+' first.';", "if(def.craft&&!craftEnabled(c,def.craft)&&!(def.orbcraft&&def.id==='orb-fabrication'))return 'Acquire '+def.craft+' first.';")
+replace("provenance:pol.provenance||'Repository rule'};c.purchases[p.id]=p;", "provenance:pol.provenance||'Repository rule'};c.purchases[p.id]=p;if(def.orbcraft){c.crafts.orbcraft={...c.crafts.orbcraft,enabled:true};__require('orbcraft').migrate(c);}")
 replace("function applyBuilderRulings(c,rules){", "function applyBuilderRulings(c,rules){\n if(c.crafts?.orbcraft||c.orbcraft)__require('orbcraft').migrate(c);")
 replace("if(JSON.stringify(c).length>4000000)", "if(c.orbcraft)__require('orbcraft').validateDocument(c,window.MYSTARIA_BUNDLED.rules);\n if(JSON.stringify(c).length>8000000)")
 # Shared turn resets keep discharge and temporary hardware in the same action clock.
@@ -42,16 +45,21 @@ orb=(HERE/'src/orbcraft.js').read_text(encoding='utf-8')
 wrapper="\n__modules['orbcraft']=()=>{\nconst module={exports:{}};\n"+orb+"\nreturn module.exports;\n};\n"
 boundary=script.index('\nconst {ATTRS',script.index("__modules['portraits']"))
 script=script[:boundary]+wrapper+script[boundary:]
-ui=(HERE/'src/orbcraft-ui.js').read_text(encoding='utf-8') if (HERE/'src/orbcraft-ui.js').exists() else ''
+ui=(HERE/'src/orbcraft-ui.js').read_text(encoding='utf-8')
+ui+='\n'+(HERE/'src/orbcraft-workshop.js').read_text(encoding='utf-8')
 replace("const $=s=>document.querySelector(s)", "const O=__require('orbcraft');\nconst $=s=>document.querySelector(s)")
-replace("const nav=[...", "const nav=[['orbcraft','⚙','Orbcraft Workshop'],...")
-replace("${tab==='jester'?jesterPage(d):", "${tab==='orbcraft'?orbcraftPage(d):tab==='jester'?jesterPage(d):")
+replace("const nav=[...", "const nav=[['crafting','⚒','Crafting'],...")
+replace("${tab==='jester'?jesterPage(d):", "${['crafting','orbcraft'].includes(tab)?orbcraftPage(d):tab==='jester'?jesterPage(d):")
+replace("class=\"${tab===key?'active':''}\" ${tab===key?'aria-current=\"page\"':''}", "class=\"${tab===key?'active':''} ${key==='crafting'&&!O.unlocked(c)?'crafting-locked':''}\" ${key==='crafting'&&!O.unlocked(c)?'disabled aria-disabled=\"true\" title=\"Unlock Orbcraft to begin crafting\"':''} ${tab===key?'aria-current=\"page\"':''}")
+replace("</nav><div class=\"side-foot\">", "</nav>${!O.unlocked(c)?btn('Unlock Orbcraft','orb-enable','','small orb-unlock'):''}<div class=\"side-foot\">")
 replace("function sheet(d){", "function sheet(d){")
 replace("panel('Abilities & racial traits',", "orbcraftSheet(d)+panel('Abilities & racial traits',")
 replace("seed=J.applyPlayRulings(seed,rules);jesterRegisterActions();", "seed=J.applyPlayRulings(seed,rules);if(seed.crafts?.orbcraft)O.migrate(seed);jesterRegisterActions();orbcraftRegisterActions();")
 replace("if(id==='j-quick-fabric-form')f.set", "if(id.startsWith('orb-')){await orbcraftSubmit(id,f,formEl);return;}\n   if(id==='j-quick-fabric-form')f.set")
 replace("def.craft==='jester'?'Jestercraft':'Warlock'", "def.craft==='orbcraft'?'Orbcraft':def.craft==='jester'?'Jestercraft':'Warlock'")
-script=script.replace("[['warlock','Warlock Manacraft'", "[['orbcraft','Orbcraft','Modular Kobold engineering; manual purchased gadgets remain available to other adventurers.'],['warlock','Warlock Manacraft'")
+# Orbcraft uses hardware ratings, not a spell-Craft channel/mastery record.
+start=script.index('function craftPanel(d){');end=script.index('function jesterSummary',start)
+script=script[:start]+"function craftPanel(d){return orbCraftPanel(d);}\n"+script[end:]
 # Function declarations remain in the original UI closure and reuse its store,
 # modal, backup, escaping and click dispatcher rather than creating another app.
 script=script.replace('\n})();', '\n'+ui+'\n})();')

@@ -2,7 +2,11 @@
 
 Open `dist/Mystaria-Character-Manager-Orbcraft.html` in a current browser. It is self-contained and works offline; no server or installation is required. Existing Warlock/Jester profiles, JSON backups, progression, inventory, Spell Workshop, portraits and shared-storage code remain in the original application.
 
-Choose **Orbcraft Workshop** in the sidebar. **New Kobold draft** creates a separate character. Buy skills, create a Gadget, acquire a primary and its supporting parts, and inspect its live construction checks. Create an Assembly to mount existing Gadgets and extra Codexes. Select each Gadget to assign dedicated/shared sources. **Templates** includes fourteen validated examples; examples record existing equipment and are not free equipment grants to another character. Export a character backup before experimenting with an existing campaign record.
+Choose **Unlock Orbcraft** to activate the grey **Crafting** sidebar tab. Learning Fabrication I from **Edit Mode > Crafts & upgrades** also unlocks it, at the existing 5 SP cost. The unlock button itself makes no purchase. Create a Gadget, acquire a primary and its supporting parts, and inspect its live construction checks. Create an Assembly to mount existing Gadgets and extra Codexes. Select each Gadget to assign dedicated/shared sources.
+
+Each build has a **What this gadget/assembly can do** explanation and prominent **Add submodules** and **Construction modes** buttons. Submodules list their compatible targets, effects and tradeoffs; acquisition defaults to the target Quality. Structures, Frames, Codexes and mechanical parts expose their actual modes and a live numerical preview. Vehicle profiles include **Racer**, **Hauler** and **Endurance**, configuring propulsion while keeping Frame durability a separate choice. Installed component rows also link directly to construction mode settings.
+
+**Example inspection** opens fourteen read-only example menus. Drill into assemblies, gadgets and every part for its explanation, statistics, configuration, recipe, prerequisites and current resource state. Opening or closing an example never switches or saves the active character. **Your saved characters** restores access to original profiles after the previous version's example switching. **Saved designs** remains the separate explicit acquisition flow for your own templates. Export a character backup before experimenting with an existing campaign record.
 
 The approved rules remain in `40_Kobold_Technology_and_Orbcraft.md`. Newly completed numerical calibration is visibly provisional in the shared catalogue and `43_Orbcraft_Construction_and_Play_PROVISIONAL.md`. The builder makes usable calculations without claiming final combat balance.
 
@@ -12,6 +16,7 @@ The approved rules remain in `40_Kobold_Technology_and_Orbcraft.md`. Newly compl
 - `build.py`: guarded extension of that sheet, embedding the shared catalogue and examples.
 - `src/orbcraft.js`: component identity, mounting, stats, actions, independent resources, repair, living minds and engineering export.
 - `src/orbcraft-ui.js`, `src/orbcraft.css`: integrated workshop interface using the original character store, modals, save/backup and transaction path.
+- `src/orbcraft-workshop.js`: Crafting access, read-only example inspector, compatible submodule selection, construction profiles, live mode previews and plain-language summaries.
 - `examples/characters.json`: deterministic example profiles at levels 1/25/50/75/100.
 - `examples/engineering-inputs.json`, `engineering-receipts.json`: actual existing-engine feasibility/resource evaluations, not win-rate simulations.
 - `tests/`: extension tests plus the preserved pre-existing regression programs.
@@ -35,3 +40,5 @@ The second build embeds the just-validated deterministic examples. Tests run loc
 `baseline.html` is the prior application, not a second maintained rules engine. The extension calls existing advancement, equipment, mana, action and persistence functions. New component numbers live in one compiled catalogue. New save data is isolated under `orbcraft`; old receipts and independent Craft data are retained.
 
 Browser-driven visual verification was blocked by the preview environment's local-network/file navigation policy. Automated UI execution/render checks and startup checks pass; visual layout and real browser download interactions still need a human pass.
+
+The Crafting UI revision `2026-11-29.crafting.2` fixes the Crafts & upgrades Channel Limit crash. Tests now exercise every Edit Mode subsection and main tab for all examples and preserved starter profiles, plus the real unlock, acquisition and construction-mode submit handlers. Example inspection is checked against the entire active document and device profile-selection state.

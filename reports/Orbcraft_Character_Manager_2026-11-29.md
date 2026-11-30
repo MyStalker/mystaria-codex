@@ -1,5 +1,19 @@
 # Orbcraft rules and Character Manager delivery
 
+## Crafting usability correction — November 29
+
+The revised UI (`2026-11-29.crafting.2`) addresses the author's direct usability review. Crafts & upgrades now renders spell-Craft channel/mastery values only for the spell Crafts that provide them; Orbcraft has its own hardware explanation and unlock controls. **Crafting** is a dedicated grey/disabled sidebar entry until unlocked by its explicit button or by learning Orbcraft's entry Fabrication I skill at the existing cost. The unlock button itself charges no SP.
+
+Examples now open read-only inspection menus, never switch profiles, and expose every nested assembly, gadget, component, submodule, mode, recipe, requirement and actual resource state. The active document and device profile selection remain unchanged. A saved-character shortcut helps recover the original profile after the earlier version's example switching.
+
+Build inspectors now expose **Add submodules** and **Construction modes** directly. Compatible modules identify the actual target and default to matching Quality; supporting-source upgrades bind to one specific Codex/Cell/Orb and maintain that association through template copies. Separate Codexes can receive separate stabilizing chambers. Chamber, storage and computer-core bonuses use the real component statistics; removed or destroyed upgrades stop supplying those bonuses. Screw/Wire capacity displays and operating limits use the same expanded capacity.
+
+Vehicle profiles expose Racer/Hauler/Endurance on the combined build and configure its propulsion. Frame Standard/Reinforced/Fortress remains distinct. Every configurable part offers named tradeoffs and a live numerical preview before saving. Reconfiguration neither repairs existing damage nor refills supplies; reducing storage cannot silently discard actual mana. Physical reconstruction modes are setup choices outside combat.
+
+All 136 component definitions have plain-language purpose text. Complete builds summarize installed functions, actual preview output/fuel, movement, machine attributes, protection, separate mana sources, cybernetic/sensor/control contributions and present limitations. Original technical rules and detailed statistical receipts remain available for inspection.
+
+The revision adds 23 targeted checks, including all main tabs and all five Edit Mode subsections across every example and preserved starter profile, real unlock/skill/acquisition/configuration transactions, read-only example navigation, active profile selection, live preview input, Racer statistics, targeted modules and failure atomicity. The final full suite has **179 distinct checks** (196 executions including the repeated 17 UI checks), plus the fourteen refreshed native engineering receipts. Browser-driven visual testing remains blocked as described below; no visual pass is claimed. The updated files remain on the existing unmerged review PR.
+
 The November 29 brief is implemented as a playable provisional expansion of the existing offline Character Manager. The complete numerical catalogue is available now: 136 component definitions, 18 skills, Quality I-VI rows, size scaling, construction recipes, prices, time, operating profiles and resource rules. New calibration is explicitly provisional. It is not described as a previously approved balance result.
 
 ## Source and precedence audit

@@ -13,6 +13,7 @@ function configure(e,rules=null){Engine=e;configuredRules=rules;}
 function catalog(rules){if(!rules.orbcraft)throw Error('Orbcraft catalogue missing');return rules.orbcraft;}
 function def(rules,id){const d=catalog(rules).components.find(x=>x.id===id);if(!d)throw Error('Unknown component '+id);return d;}
 function rank(c,id){return Object.values(c.purchases||{}).filter(p=>p.kind==='upgrade'&&p.target==='orb-'+id).length;}
+function unlocked(c){return !!c.crafts?.orbcraft?.enabled||Object.values(c.purchases||{}).some(p=>p.kind==='upgrade'&&p.target?.startsWith('orb-'));}
 function migrate(c){
  if(!c.orbcraft)c.orbcraft={version:1,objects:{},templates:{},effects:{},log:[],bodilyHex:0,bioMaxLoss:0,tick:0,stock:{}};
  const o=c.orbcraft;if(o.version!==1)throw Error('Unsupported Orbcraft document version');
@@ -33,7 +34,7 @@ function childDefs(c,rules,x){return descendants(c,x.id).filter(v=>v.kind==='com
 function has(c,rules,x,id){return childDefs(c,rules,x).some(v=>v.d.id===id&&v.x.hp>0);}
 function localComponents(c,rules,x){return (x.children||[]).map(id=>obj(c,id)).filter(v=>v.kind==='component').map(v=>({x:v,d:def(rules,v.catalogId)}));}
 function stat(c,rules,x){
- const d=def(rules,x.catalogId),q=x.quality,s=catalog(rules),t=s.tables,si=s.sizes.indexOf(x.size),sc=s.sizeScale[si],f=s.qualityFactor[q],cfg=x.config||{},r=clone(d.rows[q]);
+ const d=def(rules,x.catalogId),q=x.quality,s=catalog(rules),t=s.tables,si=s.sizes.indexOf(x.size),sc=s.sizeScale[si],f=s.qualityFactor[q],cfg=effectiveConfig(c,rules,x),r=clone(d.rows[q]);
  if(!r)throw Error('Unavailable Quality for '+d.name);const ordinaryScale=sc/.25;
  for(const k of ['weight','stockKg','gemPrice','silverPrice','hours'])r[k]=R(r[k]*ordinaryScale);
  const mat=cfg.material||'Boughsteel',mi={Boughsteel:[1,1,1],Springsteel:[.8,1,2],Adamantite:[2.5,2,2],'Reprise Bronze':[1,.75,.75]}[mat];
@@ -57,6 +58,8 @@ function stat(c,rules,x){
   if(d.id==='capacitor')r.discharge=r.capacity;
   if(d.id==='hex-cell'){if(cfg.expansion&&cfg.compression)throw Error('Expansion and Compression exclude each other');if(cfg.expansion)r.capacity*=1.5;if(cfg.compression){r.capacity*=2;r.weight*=1.5;}}
  }
+ if(d.id==='orb'){r.processing=Math.min(6,q+(cfg.accelerator?1:0));r.computationMultiplier=(cfg.parallel?1.5:1)*(cfg.accelerator?1.5:1);if(cfg.parallel){r.capacity*=2;r.weight*=2;}if(cfg.cipherlock)r.capacity=Math.floor(r.capacity*.75);}
+ if(cfg.capacityRack&&['hardlight-screws','wire-emitter'].includes(d.id))r.capacity*=1.5;
  if(d.category==='plating'){
   const [material,cl]=d.roles,cf={light:.25,medium:.5,heavy:1}[cl],mw={boughsteel:1,adamantite:2.5,nullporcelain:.75}[material];r.weight=.5*t.structureWeight[si]*f*cf*mw;
   r.armor=material==='nullporcelain'?0:t.plating[material][cl][q];r.er=material==='nullporcelain'?t.plating[material][cl][q]:0;
@@ -128,9 +131,8 @@ function mount(c,rules,childId,parentId){
  if(parent.kind==='gadget'&&child.kind!=='component')throw Error('Gadget contains components; nested gadgets belong to assemblies');
  if(child.kind==='component'){
   const d=def(rules,child.catalogId),local=localComponents(c,rules,parent);
-  if(d.category==='submodule'&&local.some(y=>y.d.id===d.id))throw Error('Only one submodule of this type per gadget');
   if(d.category==='submodule'&&!compatibleSubmodule(c,rules,parent,d.id))throw Error('Incompatible submodule; install its functional primary first');
-  if(d.category==='submodule'){const target=local.find(v=>isFunctional(v.d))||local.find(v=>v.d.id==='orb');if(target&&child.quality!==target.x.quality)throw Error('Submodule must match its primary component Quality');}
+  if(d.category==='submodule'){const candidates=submoduleTargets(c,rules,parent,d.id),target=child.config.targetId?candidates.find(v=>v.id===child.config.targetId):candidates.find(v=>v.quality===child.quality);if(!target||child.quality!==target.quality)throw Error('Submodule must match its target component Quality');if(local.some(v=>v.d.id===d.id&&(!v.x.config.targetId||v.x.config.targetId===target.id)))throw Error('Only one submodule of this type per target');child.config.targetId=target.id;const conflict={'expansion-chamber':'compression-chamber','compression-chamber':'expansion-chamber'}[d.id];if(conflict&&local.some(v=>v.d.id===conflict&&(!v.x.config.targetId||v.x.config.targetId===target.id)))throw Error('Expansion and Compression exclude each other');}
   if(d.category==='structure'&&local.some(y=>y.d.category==='structure'))throw Error('One Structure per construction');
   if(d.category==='frame'&&local.some(y=>y.d.category==='frame'))throw Error('One Frame per assembly');
  }
@@ -141,12 +143,7 @@ function mount(c,rules,childId,parentId){
 function unmount(c,id){const p=parents(c)[id];if(p){const parent=obj(c,p);parent.children=parent.children.filter(x=>x!==id);}for(const x of Object.values(objects(c)))if(x.sources)for(const [key,ids] of Object.entries(x.sources))x.sources[key]=ids.filter(v=>v!==id);return obj(c,id);}
 function remove(c,id){if(parents(c)[id])throw Error('Unmount first');if(obj(c,id).children?.length)throw Error('Dismantle or unmount installed parts first');delete c.orbcraft.objects[id];}
 function compatibleSubmodule(c,rules,x,id){
- const ids=localComponents(c,rules,x).map(v=>v.d.id),fabric=ids.some(v=>['omniwrench','hardlight-screws','arcane-welder','fluxglue','wire-emitter','magne-emitter'].includes(v));
- const map={ 'dual-field-emitter':['barrier'],'armor-softening':['heavy-dermal'],'deflecting-plating':['heavy-dermal'],'strip-calibrator':['omniwrench'],'hydraulic-jaws':['omniwrench'],'inspection-lens':['omniwrench'], 'tether-spool':['hardlight-screws'],'screw-driver':['hardlight-screws'],'screw-recycler':['hardlight-screws'],'capacity-rack':['hardlight-screws','wire-emitter'],'freefield-projector':['magne-emitter'],'magnetization-projector':['magne-emitter'],'red-projector':['arcane-welder'], 'parallel-core':['orb'],'accelerator':['orb'],'memory-bank':['orb'],'logic-core':['orb'],'isolation-core':['orb'],'cipherlock':['orb'],'counterwave':['sonic'],'signal-filter':['neural-modulator'],'recoil-control':['repulsor','tractor'],'holographic-projector':['barrier','hardlight'] };
- if(map[id])return map[id].some(v=>ids.includes(v));
- if(['offensive-amplifier','defensive-amplifier','utility-amplifier','efficiency-regulator','high-output-regulator','focus-lens','extended-field-lens','magnitude-lens'].includes(id))return fabric;
- if(['amplifier','economizer','collimator','stabilizer','field-shaper'].includes(id))return ids.some(v=>['laser','plasma','sonic','vibrodrive','repulsor','tractor','barrier','hardlight','rupture','disruptor','neural-modulator','field-modulator'].includes(v));
- return ids.includes('hex-cell')||ids.includes('codex');
+ return submoduleTargets(c,rules,x,id).length>0;
 }
 function isFunctional(d){return ['weapon','field','fabricator','launcher','implement'].includes(d.category);}
 function mountCount(c,rules,x){return childDefs(c,rules,x).filter(v=>isFunctional(v.d)).length;}
@@ -154,7 +151,7 @@ function mountLimit(c,x){const rankN=x.config.fabricationRank??rank(c,'fabricati
 function derived(c,rules,id){
  const x=obj(c,id);if(x.kind==='component'){const s=stat(c,rules,x);return {...s,hpMax:Math.max(0,s.hp-x.maxHPLoss),weight:s.weight,quality:x.quality};}
  const s=catalog(rules),t=s.tables,entries=childDefs(c,rules,x).map(v=>({...v,s:stat(c,rules,v.x)})),local=localComponents(c,rules,x).map(v=>({...v,s:stat(c,rules,v.x)}));
- const own=local.filter(v=>v.d.category==='structure'),fr=local.find(v=>v.d.category==='frame'),pr=local.find(v=>isFunctional(v.d)),ids=new Set(local.map(v=>v.d.id));
+ const own=local.filter(v=>v.d.category==='structure'),fr=local.find(v=>v.d.category==='frame'),pr=local.find(v=>isFunctional(v.d)),ids=new Set(local.filter(v=>v.x.hp>0).map(v=>v.d.id));
  let weight=sum(entries.map(v=>v.s.weight)),hp=fr?.s.hp??Math.max(1,Math.floor(25*(pr?s.qualityFactor[pr.x.quality]:1))),offense=pr?.s.offense??0,defense=pr?.s.defense??0,utility=pr?.s.utility??0,range=pr?.s.range??0,accuracy=pr?.s.accuracy??0,mana=pr?.s.mana??0,magnitude=pr?.s.magnitude??0;
  const bodyHousings=descendants(c,x.id).filter(v=>v.kind!=='component'&&v.config.body&&!localComponents(c,rules,v).some(z=>z.d.id==='hardlight'));let bodyPrice=0;
  for(const housing of bodyHousings){const b=housing.config.body,physical=housing.config.physical||'standard',f={standard:[1,1],lightweight:[.75,.5],reinforced:[1.5,1.5]}[physical];weight+=(b.weight||0)*f[1];bodyPrice+=(b.price||0);}
@@ -165,7 +162,7 @@ function derived(c,rules,id){
  if(ids.has('focus-lens')){accuracy+=2;range*=.5;}if(ids.has('extended-field-lens')){range*=2;for(const k of ['offense','defense','utility'])factors[k]*=.75;}
  if(ids.has('strip-calibrator')){accuracy+=2;for(const k of ['offense','defense','utility'])factors[k]*=.75;}
  if(ids.has('collimator'))range*=1.5;if(ids.has('magnitude-lens'))magnitude=Math.min(5,magnitude+1);if(ids.has('screw-driver')){for(const k of ['offense','defense','utility'])factors[k]*=1.5;factors.mana*=1.5;}
- if(ids.has('screw-recycler'))factors.mana*=.75;
+ if(ids.has('screw-recycler')){factors.mana*=.75;for(const key of ['offense','defense','utility'])factors[key]*=.9;}
  if(ids.has('freefield-projector'))range=30;
  offense*=factors.offense;defense*=factors.defense;utility*=factors.utility;mana*=factors.mana;
  const plates=entries.filter(v=>v.d.category==='plating');let armor=Math.max(0,...plates.map(v=>v.s.armor||0)),er=Math.max(0,...plates.map(v=>v.s.er||0));
@@ -293,11 +290,11 @@ function quote(c,rules,id,options={}){
   const surcharge=['fluxglue'].includes(primary)||mode==='magnetize'?2:0;if(surcharge&&mag>3)errors.push('Two-rank surcharge prohibits Magnitude 4 and 5');mana+=mag? t.magnitudeMP[Math.min(5,mag+surcharge)]:surcharge?t.magnitudeMP[2]:0;
   accuracy=(mind?Math.floor((ch.attributes.INT+ch.attributes.DEX)/20):ch.stats.magic-E.training(c,'magic'))+trained('accuracy')+(d.accuracy-s.accuracy[q]);
   if(primary==='hardlight-screws'){
-   ammo=options.screws??1;if(!Number.isInteger(ammo)||ammo<1||ammo>4)errors.push('Use 1–4 screws per attack');const cap=primaryObj.deployed||0,capacity=stat(c,rules,primaryObj).capacity*(d.submodules.includes('capacity-rack')?1.5:1);if(cap+ammo>Math.floor(capacity))errors.push('Not enough undeployed screws');
+   ammo=options.screws??1;if(!Number.isInteger(ammo)||ammo<1||ammo>4)errors.push('Use 1-4 screws per attack');const cap=primaryObj.deployed||0,capacity=stat(c,rules,primaryObj).capacity;if(cap+ammo>Math.floor(capacity))errors.push('Not enough undeployed screws');
    raw*=1+.25*(ammo-1);defense*=1+.25*(ammo-1);utility*=1+.25*(ammo-1);
   }
   if(primary==='wire-emitter'){
-   wire=options.wire??5;if(!Number.isFinite(wire)||wire<0)errors.push('Invalid wire length');if((primaryObj.deployed||0)+wire>stat(c,rules,primaryObj).capacity*(d.submodules.includes('capacity-rack')?1.5:1))errors.push('Wire capacity exceeded');
+   wire=options.wire??5;if(!Number.isFinite(wire)||wire<0)errors.push('Invalid wire length');if((primaryObj.deployed||0)+wire>stat(c,rules,primaryObj).capacity)errors.push('Wire capacity exceeded');
    if(mode==='siphon')extra.siphon=R(utility/25);if(mode==='charged')status=.5*raw;
   }
   if(primary==='omniwrench'){kind=d.submodules.includes('hydraulic-jaws')?'piercing':'physical';const shape=rules.equipmentCatalogue.find(p=>p.category==='weapon'&&p.handling==='Light'&&p.modes?.some(m=>m.name.includes('Blunt'))),inherent=shape?.modes.find(m=>m.name.includes('Blunt')).damage[Math.min(5,q)-1]??.75*s.power[q];raw=(inherent+10+E.marginalSTR(ch.attributes.INT)+trained('damage'))*d.factors.offense;if(kind==='piercing')ap=Math.floor(raw*.5);extra.throwDistance=40*q;}
@@ -352,7 +349,7 @@ function quote(c,rules,id,options={}){
  if(machine){
   if(body&&['vibrodrive','hardlight'].includes(primary)){const governing=body.governing==='DEX'?machine.DEX:body.governing==='Both'?10+E.marginalSTR(machine.STR)+machine.DEX:body.governing==='Either'?Math.max(10+E.marginalSTR(machine.STR),machine.DEX):10+E.marginalSTR(machine.STR);raw=(body.inherentDamage||0)*({lightweight:.75,standard:1,reinforced:1.5}[g.config.physical||'standard'])+governing+trained('damage');}
   if(body)accuracy=Math.floor((machine.STR+machine.DEX)/20)+trained('accuracy')+machine.accuracyPenalty;
-  if(rootMachine.config.operatedTurn!==tick(c)){const overhead=op.mode==='autonomous'?t.autoCombatMP[Math.min(6,Math.ceil(machine.quality))]:0;extra.machineMP=machine.operatingMP+overhead;mana+=extra.machineMP;}
+  if(rootMachine.config.operatedTurn!==tick(c)){const overhead=op.mode==='autonomous'?autoCombatCost(c,rules,rootMachine.id):0;extra.machineMP=machine.operatingMP+overhead;mana+=extra.machineMP;}
  }
  if(integrated){if(integ.performance===0)errors.push('Below minimum Integration');raw*=integ.performance;defense*=integ.performance;utility*=integ.performance;mana*=integ.multiplier;if(op.mode==='occupied'&&machine)mana*=.5;}
  if(op.mode==='remote'){
@@ -407,7 +404,7 @@ function operateMachine(c,rules,id,{activate=false,move=false,routine=false}={})
  const x=obj(c,id),d=derived(c,rules,id);if(x.kind!=='assembly')throw Error('Choose a machine assembly');if(!x.equipped)throw Error('Equip or deploy the machine first');const errors=validation(c,rules,id);if(errors.length)throw Error(errors.join('; '));
  const mode=x.operator?.mode||'manual',operatorId=x.operator?.id||c.id,mind=operatorId===c.id?null:descendants(c,id).map(v=>v.mind).find(v=>v?.identity===operatorId);if(operatorId!==c.id&&!mind)throw Error('Assigned living mind is not present in the hosting assembly');if(mode==='prismind'&&!mind)throw Error('Assign a present singular living mind');if(mode==='autonomous'&&!has(c,rules,x,'orb'))throw Error('Autonomous control needs Orb');if(!activate&&!x.config.activated)throw Error('Activate machine first');
  const engine=d.entries.find(v=>v.d.category==='propulsion'&&v.x.config.active!==false),r=d.burden,bf=r<=1?Math.max(.5,r):r<=1.25?1.25:r<=1.5?1.5:r<=1.75?1.75:r<=2?2:0;
- let cost=routine?(engine?.s.mana||0)*bf:x.config.operatedTurn===tick(c)?0:d.operatingMP;if(mode==='autonomous'&&cost&&!routine)cost+=catalog(rules).tables.autoCombatMP[Math.min(6,Math.ceil(d.quality))];if(['occupied','remote','prismind'].includes(mode)){const i=integration(mind?(mind.integrationRatio||1)*d.integrationRequirement:getE().calculate(c,rules).attributes.INT,d.integrationRequirement,has(c,rules,x,'assisted-controls'));if(!i.performance)throw Error('Minimum Integration not met');cost*=i.multiplier;if(mode==='occupied')cost*=.5;}
+ let cost=routine?(engine?.s.mana||0)*bf:x.config.operatedTurn===tick(c)?0:d.operatingMP;if(mode==='autonomous'&&cost&&!routine)cost+=autoCombatCost(c,rules,id);if(['occupied','remote','prismind'].includes(mode)){const i=integration(mind?(mind.integrationRatio||1)*d.integrationRequirement:getE().calculate(c,rules).attributes.INT,d.integrationRequirement,has(c,rules,x,'assisted-controls'));if(!i.performance)throw Error('Minimum Integration not met');cost*=i.multiplier;if(mode==='occupied')cost*=.5;}
  const plan=planPayment(c,rules,id,R(cost),'any');spendActions(c,1);const receipt=payment(c,rules,id,plan);x.config.activated=true;x.config.operatedTurn=tick(c);if(c.hero&&['occupied','remote'].includes(mode))linkMachine(c,rules,id);log(c,x.name+': '+(activate?'activated':routine?'30-minute routine travel':'operated')+', '+R(cost)+' MP.');return {receipt,speed:d.speed,flightPossible:d.flightPossible,mode};
 }
 function refill(c,rules,id,amount,color='neutral',supply='recorded stock'){
@@ -449,7 +446,7 @@ function instantiate(c,rules,templateId,{acquisition='owned'}={}){
  for(const original of t.objects){let x;if(original.kind==='component'){x=makeComponent(draft,rules,original.catalogId,original.quality,original.size,original.config,acquisition);x.name=original.name;}else{x=makeContainer(draft,rules,original.kind,original.name,original.size,original.config);if(acquisition==='craft'&&x.config.body)consumeBodyStock(draft,rules,x.config.body,x.config.physical);}
   map[original.id]=x.id;x.operator=clone(original.operator||{mode:'manual',id:c.id});delete x.config.activated;delete x.config.operatedTurn;x.active=false;
  }
- for(const original of t.objects){const x=obj(draft,map[original.id]);x.children=original.children.map(id=>map[id]);if(original.sources)x.sources=Object.fromEntries(Object.entries(original.sources).map(([key,ids])=>[key,ids.map(id=>map[id]).filter(Boolean)]));}
+ for(const original of t.objects){const x=obj(draft,map[original.id]);x.children=original.children.map(id=>map[id]);if(x.config.targetId)x.config.targetId=map[x.config.targetId]||null;if(original.sources)x.sources=Object.fromEntries(Object.entries(original.sources).map(([key,ids])=>[key,ids.map(id=>map[id]).filter(Boolean)]));}
  validateDocument(draft,rules);c.orbcraft=draft.orbcraft;const result=obj(c,map[t.root]);log(c,'Recorded '+acquisition+' template acquisition: '+result.name+'. New parts; empty supplies; no living minds.');return result;
 }
 function consumeBodyStock(c,rules,body,physical='standard'){
@@ -505,7 +502,7 @@ function stability(c,rules,id,{roll,secondRoll=roll,confirmedCritical=false,cros
  const x=obj(c,id),d=derived(c,rules,id),codexes=d.entries.filter(v=>v.d.id==='codex');if(!confirmedCritical&&!crossedHalf||!codexes.length)return {required:false};
  const fill=sum(codexes.map(v=>sum(Object.values(v.x.pool.contents))))/sum(codexes.map(v=>v.s.capacity));if(fill<=.25)return {required:true,automatic:true,success:true};
  if(!Number.isInteger(roll)||roll<1||roll>20||!Number.isInteger(secondRoll)||secondRoll<1||secondRoll>20)throw Error('Supply actual d20 Stability roll(s)');
- const modifier=-4*(codexes.length-1)+2*codexes.filter(v=>v.x.config.chamber).length,total=(fill>=.75?Math.min(roll,secondRoll):roll)+modifier,success=total>=10;
+ const modifier=-4*(codexes.length-1)+2*codexes.filter(v=>effectiveConfig(c,rules,v.x).chamber).length,total=(fill>=.75?Math.min(roll,secondRoll):roll)+modifier,success=total>=10;
  if(!success){x.config.disabledUntil=tick(c)+1;for(const v of codexes)for(const key of Object.keys(v.x.pool.contents))v.x.pool.contents[key]=R(v.x.pool.contents[key]*.5);if(total<=0)damage(c,rules,id,Math.ceil(d.hpMax*.25));}
  return {required:true,success,total,modifier,disadvantage:fill>=.75,severe:total<=0};
 }
@@ -552,5 +549,221 @@ function exportEngineering(c,rules,id){
  for(const x of all.filter(x=>x.kind!=='component'&&x.config.body)){const b=x.config.body,f={standard:1,lightweight:.5,reinforced:1.5}[x.config.physical||'standard'];cs.push({id:'body'+map[x.id],material:b.material||'Boughsteel',quality:b.quality,size:x.size,classification:'weapon_body',finished_weight:R(b.weight*f),stock_consumed:R(b.weight*f),abstract_cost:b.price||0,ratings:[{name:'inherent_damage',value:b.inherentDamage||0}],provenance});}
  return {config_version:1,mode:'numerical',entities:[{id:actor,team:'A',kind:'biological',hero:!!c.hero,controller:{mode:'self',entity:actor},pool_ids:pools.map(p=>p.id)}],components:cs,assemblies:[{id:'build',owner:actor,governing:root.config.form==='weapon'?'handling':'installed',component_ids:cs.map(x=>x.id),composite_component_ids:cs.filter(x=>!['submodule','supply','waste','controller','sensor'].includes(x.classification)).map(x=>x.id),modules:[{id:'root',component_ids:cs.map(x=>x.id),children:[]}],connections:[],context:[{name:'mounts',value:d.mounts},{name:'mount_limit',value:d.mountLimit}],requirements:[{name:'mounts',expression:{op:'le',args:[{ref:'owner.mounts'},{ref:'owner.mount_limit'}]},provenance}]}],pools,transactions:[]};
 }
-module.exports={configure,catalog,def,rank,consumeBodyStock,migrate,objects,obj,descendants,parents,rootOf,ancestors,stat,makeComponent,makeContainer,mount,unmount,remove,compatibleSubmodule,mountCount,mountLimit,derived,validation,integration,equipmentView,applyStats,sourceCandidates,assignSources,planPayment,quote,use,spendActions,advance,refill,transfer,grenadeProfile,loadGrenade,toggleSoftening,damage,repair,salvage,template,instantiate,validateDocument,actions,recordMind,educate,transferMind,fuseMinds,biologicalRepair,fieldStrip,stability,structureCheck,exportEngineering,supportedModes,linkMachine,operateMachine,activeGuardMachine,hardlightArmor,hardlightShieldMax,projectionRate,upkeepProjections,activateProjectors,interceptBarrier,blockHardlight,equippedCybers,cyberneticIssues,activateCybernetic,upkeepCybernetics,serviceCybernetics,mortalReserveDamage,loadAutoinjector,useAutoinjector};
+
+// Presentation helpers use the same live statistics as action/resource accounting.
+function submoduleTargets(c,rules,host,id){
+ const fabricators=['omniwrench','hardlight-screws','arcane-welder','fluxglue','wire-emitter','magne-emitter'];
+ const weapons=['laser','plasma','sonic','vibrodrive','repulsor','tractor','barrier','hardlight','rupture','disruptor','neural-modulator','field-modulator'];
+ const targets={
+  'dual-field-emitter':['barrier'],'armor-softening':['heavy-dermal'],'deflecting-plating':['heavy-dermal'],
+  'strip-calibrator':['omniwrench'],'hydraulic-jaws':['omniwrench'],'inspection-lens':['omniwrench'],
+  'tether-spool':['hardlight-screws'],'screw-driver':['hardlight-screws'],'screw-recycler':['hardlight-screws'],
+  'capacity-rack':['hardlight-screws','wire-emitter'],'freefield-projector':['magne-emitter'],
+  'magnetization-projector':['magne-emitter'],'red-projector':['arcane-welder'],
+  'counterwave':['sonic'],'signal-filter':['neural-modulator'],'recoil-control':['repulsor','tractor'],
+  'holographic-projector':['barrier','hardlight'],'stabilizing-chamber':['codex'],
+ };
+ for(const key of ['offensive-amplifier','defensive-amplifier','utility-amplifier','efficiency-regulator','high-output-regulator','focus-lens','extended-field-lens','magnitude-lens'])targets[key]=fabricators;
+ for(const key of ['amplifier','economizer','collimator','stabilizer','field-shaper'])targets[key]=weapons;
+ for(const key of ['parallel-core','accelerator','memory-bank','logic-core','isolation-core','cipherlock'])targets[key]=['orb'];
+ for(const key of ['expansion-chamber','compression-chamber','quick-cell','containment-seal','exhaust-vent','purge-valve','transfer-pump','weaponized-cell','flux-cell','emergency-containment'])targets[key]=['hex-cell'];
+ return localComponents(c,rules,host).filter(v=>targets[id]?.includes(v.d.id)).map(v=>v.x);
+}
+function effectiveConfig(c,rules,x){
+ const cfg={...(x.config||{})},parent=parents(c)[x.id];if(!parent)return cfg;
+ const host=obj(c,parent),installed=localComponents(c,rules,host).filter(v=>v.d.category==='submodule'&&v.x.hp>0);
+ for(const {x:module,d} of installed){
+  const target=module.config.targetId||submoduleTargets(c,rules,host,d.id).find(v=>v.quality===module.quality)?.id;
+  if(target!==x.id)continue;
+  const flag={'stabilizing-chamber':'chamber','expansion-chamber':'expansion','compression-chamber':'compression','parallel-core':'parallel','accelerator':'accelerator','cipherlock':'cipherlock','capacity-rack':'capacityRack'}[d.id];
+  if(flag)cfg[flag]=true;
+ }
+ return cfg;
+}
+function autoCombatCost(c,rules,id){
+ const root=obj(c,id),orb=childDefs(c,rules,root).find(v=>v.d.id==='orb'&&v.x.hp>0);if(!orb)return catalog(rules).tables.autoCombatMP[1];const s=stat(c,rules,orb.x);return R(catalog(rules).tables.autoCombatMP[s.processing]*(s.computationMultiplier||1));
+}
+function designOptions(rules,x){
+ const category=x.kind==='component'?def(rules,x.catalogId).category:'';
+ const groups={
+  structure:[['standard','Standard','Balanced capacity for steady loads and sudden forces.'],['heavy','Heavy-duty','Carry twice the steady load, but only half the normal sudden-force capacity.'],['dynamic','Dynamic','Withstand twice the sudden force, but only half the steady load.']],
+  frame:[['standard','Standard','Normal durability and frame Weight.'],['reinforced','Reinforced','50% more frame HP for twice the frame Weight.'],['fortress','Fortress','150% more frame HP for four times the frame Weight.']],
+  propulsion:[['standard','Standard','Balanced speed, carrying force and fuel use.'],['racing','Racer','Twice the designed speed; engine Weight, fuel use and steady operating load also double.'],['hauling','Hauler','Twice the carrying force at three-quarters speed; heavier and more fuel hungry.'],['endurance','Endurance','Half the fuel use, but three-quarters speed and carrying force; heavier engine.']],
+  actuator:[['standard','Standard','Balanced mechanical strength, Weight and fuel.'],['force','Force','Twice the strength; three times the Weight, operating load and fuel.'],['lightweight','Lightweight','Half the Weight and three-quarters strength; ordinary fuel use.'],['economical','Economical','Half the fuel and three-quarters strength, but 50% more Weight.']],
+  articulation:[['standard','Standard','Balanced mechanical dexterity, Weight and fuel.'],['force','Force','Twice the dexterity, with three times the Weight, operating load and fuel.'],['lightweight','Lightweight','Half the Weight and three-quarters dexterity.'],['economical','Economical','Half the fuel and three-quarters dexterity, but 50% more Weight.'],['task','Task-specialized','Twice the dexterity for one chosen task, at twice the Weight and fuel. Does not improve general machine DEX.']],
+  codex:[['standard','Standard','Balanced storage, output and refilling.'],['reservoir','Reservoir','Store twice as much mana, release half as much each turn, and refill at three-quarters speed.'],['pulse','Pulse','Release three times as much mana per turn, with three-quarters storage and refilling.'],['rapid','Rapid-cycle','Refill three times as fast, with three-quarters storage and normal output.']],
+ };
+ return (groups[x.catalogId==='codex'?'codex':category]||[]).map(([id,label,description])=>({id,label,description}));
+}
+function configureComponent(c,rules,id,config){
+ const x=obj(c,id);if(x.kind!=='component')throw Error('Choose a component');
+ if(c.combat?.running)throw Error('Rebuild physical construction modes outside combat');
+ const options=designOptions(rules,x);if(options.length&&config.design&&!options.some(v=>v.id===config.design))throw Error('Unsupported construction mode');
+ if(def(rules,x.catalogId).category==='submodule'&&parents(c)[id]){const host=obj(c,parents(c)[id]),targets=submoduleTargets(c,rules,host,x.catalogId);if(!targets.some(v=>v.id===config.targetId&&v.quality===x.quality))throw Error('Choose a compatible target of matching Quality');if(localComponents(c,rules,host).some(v=>v.x.id!==id&&v.d.id===x.catalogId&&v.x.config.targetId===config.targetId))throw Error('Only one submodule of this type per target');}
+ const before=x.config;x.config=clone(config);
+ try{const s=stat(c,rules,x);if(x.pool&&sum(Object.values(x.pool.contents))>(s.capacity||0)+1e-6)throw Error('Transfer or spend excess stored mana before reducing capacity');x.hp=Math.min(x.hp,Math.max(0,s.hp-x.maxHPLoss));}
+ catch(e){x.config=before;throw e;}
+ return x;
+}
+function applyVehicleMode(c,rules,id,mode){
+ const host=obj(c,id);if(host.kind!=='assembly')throw Error('Choose a vehicle assembly');
+ if(!['standard','racing','hauling','endurance'].includes(mode))throw Error('Unsupported vehicle construction mode');
+ if(c.combat?.running)throw Error('Rebuild vehicle construction modes outside combat');
+ for(const {x,d} of localComponents(c,rules,host))if(d.category==='propulsion')configureComponent(c,rules,x.id,{...x.config,design:mode});
+ host.config.vehicleMode=mode;return host;
+}
+function componentPurpose(rules,x){
+ const d=def(rules,x.catalogId),id=d.id;
+ const purpose={
+  structure:'The supporting skeleton that holds the build together. It limits how much installed Weight and mechanical force the build can safely support.',
+  frame:'The damage-bearing body of a vehicle or machine. Its HP determine how much damage the whole machine can survive.',
+  codex:'A reusable mana tank. Storage is how much it holds; discharge is how much can leave in one turn; recharge is how quickly it can be refilled.',
+  capacitor:'A short-lived burst battery. Charge it from actual mana; the stored charge expires after one minute.',
+  leywell:'An adapter for an existing Centaur mana reservoir. It supplies mana without replacing the separate machine controls.',
+  'hex-cell':'A waste tank for captured magical pollution. It fills when the connected equipment spends mana.',
+  'hex-filter':'Directs generated magical waste into a Hex-Cell. A weak filter or full cell lets pollution escape.',
+  orb:'The machine computer that can run supported automatic functions. It is not automatically a living mind.',
+  'manual-controls':'Handles, switches and controls that let a living operator spend their own actions to use the device.',
+  trigger:'A prepared physical or sensed condition can activate an eligible function. It still follows the normal action and power rules.',
+  'assisted-controls':'Makes an integrated machine easier to power, but worsens the output penalty when its operator is underqualified.',
+  biocode:'Restricts operation to the actual people recorded as authorized users.',
+  transceiver:'Carries remote commands and communication. Long-distance control needs an actual clear transmission path.',
+  'magic-mirror':'Gives the machine an optical view of its surroundings, like a camera.',
+  'acoustic-sensor':'Lets the machine hear sound. Required for sound-based sensing and some Sonic/Vibro functions.',
+  'mana-sensor':'Measures accessible stored magical energy. It does not see through walls.',
+  'physical-sensor':'Measures a selected physical property through actual contact or a real sample.',speaker:'Reproduces sound and spoken messages.',
+  omniwrench:'A projected tool for moving, manipulating and taking apart real objects. Its trained living operator provides the intelligence behind the work.',
+  'hardlight-screws':'Deploys a finite supply of force anchors for fastening, restraining, fighting or repairs. Used screws remain occupied until recovered.',
+  'arcane-welder':'Heats and joins real materials. Against equipment, enough welding buildup can spoil or remove the item.',
+  fluxglue:'Projects temporary active adhesive that can catch and restrain things. It hardens after one minute and stops actively catching new passersby.',
+  'wire-emitter':'Lays real conductive wire for mana connections, charged terrain, draining mana and emergency biological patching.',
+  'magne-emitter':'Reshapes connected metal into temporary useful forms. Its creations need the continuing field and connection.',
+  laser:'A focused energy weapon using a real weapon body. Ranged damage weakens with distance; a melee configuration also exists.',
+  plasma:'A very hot contact or ranged weapon. Energy resistance is especially effective against its heat.',
+  sonic:'Uses sound to harm or overwhelm a target. Sound needs a path; a Resonator configuration trades damage for stronger buildup.',
+  vibrodrive:'An attached contact weapon that learns a target through a successful hit, then penetrates that same target more effectively.',
+  repulsor:'Delivers a brief pushing impulse. It can launch something, but does not hold it afterward; collision damage needs a real collision.',
+  tractor:'Grips, pulls, carries or restrains things at a distance. Its rated target size and the support for recoil limit what it can handle.',
+  barrier:'Maintains a protective field that reduces eligible attacks crossing it. It spends mana each turn and for each attack it intercepts.',
+  hardlight:'Maintains a solid projected melee weapon or shield. It needs continuing mana and cannot launch detached projected ammunition.',
+  'hardlight-armor':'Projects a suit of protective armor while powered. It competes with other primary armor rather than adding another full armor layer.',
+  'hardlight-shield':'Projects a shield with its own finite HP, renewed once each fueled turn. Blocking a hit does not add a separate mana charge.',
+  rupture:'Creates a reusable powered blast. Its selected intensity and affected area determine the actual mana bill.',
+  disruptor:'Damages or briefly interferes with eligible magical barriers and fields. It does not erase physical armor or existing injuries.',
+  'neural-modulator':'Transmits a Fear or Anger effect through a real signal path. It causes emotional buildup rather than ordinary damage.',
+  'field-modulator':'The permanent core of an Imperial firearm. Its configuration determines its damage, fuel cost and firing modes.',
+  actuator:'The machine muscles. Supplies physical STR for force and lifting, with a matching burden on Structure and fuel.',
+  articulation:'The machine joints and fine control. Supplies physical DEX without adding the creator’s physical attributes.',
+  'wired-reflexes':'Improves the wearer’s reaction speed and initiative. Eligible powered modes need actual mana upkeep.',
+  'reinforced-skeleton':'Strengthens the wearer’s skeleton and carrying ability. It cannot coexist with a lightweight replacement skeleton.',
+  'lightweight-skeleton':'Reduces skeletal burden and improves handling qualification. It cannot coexist with a reinforced skeleton.',
+  'cerebral-coprocessor':'Augments the wearer’s thinking ability through a real cybernetic interface.',
+  'synthetic-musculature':'Augments physical strength. Its powered mode adds physical damage at an accuracy cost and requires fuel.',
+  'auxiliary-heart':'Supports endurance and can revive a living incapacitated wearer once before qualifying medical service.',
+  'pain-editor':'Adds a limited pain-tolerant reserve to the one shared reserve tracker. It does not make an ordinary mortal a Hero.',
+  autoinjector:'Holds actual inventory potions and consumes one when the programmed medical trigger is met.',
+  'replacement-limb':'A functional replacement for one recorded limb. It occupies that anatomy instead of supplying unlimited extra limbs.',
+  'replacement-organ':'A functional replacement for one recorded organ, with the normal biological interface costs.',
+  'sensory-augment':'Improves a selected real sense through an implanted interface.',
+  'light-dermal':'Adds a smaller, always-installed layer of physical protection that can complement primary armor.',
+  'heavy-dermal':'Provides full primary physical armor inside the wearer, with optional separate energy protection and real Weight.',
+  'prismind-host':'Houses one actual singular living Prismind. Building a host does not create, duplicate or educate a living mind.',
+  'anima-projector':'Allows a qualified hosted Animind to cast its own learned magic using external mana at four times the ordinary mana cost.',
+  'repair-kit':'Prepared spare parts with five tracked repair charges. Repairing damage can sacrifice maximum HP until proper restoration.',
+ };
+ if(purpose[id])return purpose[id];
+ if(d.category==='submodule')return submodulePurpose(id)||d.description;
+ if(d.category==='propulsion')return ({rotary:'Wheels or rotary drive for ground travel.',articulated:'Powered legs for walking.',aquatic:'A drive for moving through water.',rotor:'Rotors for lift and flight.',thrust:'A thrust drive for rapid movement and supported flight.','arcane-propulsion':'Magical propulsion for supported movement and flight.'}[id]||'Moves the machine.')+' Torque is the carrying force; an overloaded machine slows down or cannot fly.';
+ if(d.category==='plating')return d.roles[0]==='nullporcelain'?'A physical protective layer against energy attacks. It adds energy resistance and Weight rather than ordinary physical armor.':'A physical armor plate that reduces eligible incoming physical damage. Its material and thickness determine protection and Weight.';
+ if(d.category==='launcher')return 'Carries and fires real single-use grenades. It changes range and readiness, not the grenade’s own damage or Accuracy.';
+ if(d.category==='grenade')return 'A real single-use '+d.name.replace(' Grenade','').toLowerCase()+' payload. Its own printed Accuracy and effect do not scale from the thrower’s attributes. '+d.description;
+ return d.description;
+}
+function submodulePurpose(id){return {
+ 'offensive-amplifier':'Makes a Fabricator’s offensive output 50% stronger; each use costs 50% more mana.',
+ 'defensive-amplifier':'Makes a Fabricator’s defensive output 50% stronger; each use costs 50% more mana.',
+ 'utility-amplifier':'Makes a Fabricator’s utility work 50% stronger; each use costs 50% more mana.',
+ 'efficiency-regulator':'Saves one-quarter of the mana per use, at the cost of one-tenth of all output strength.',
+ 'high-output-regulator':'Makes all Fabricator outputs 50% stronger and raises mana use by 50%.',
+ 'focus-lens':'Adds 2 to Accuracy, but halves reach.', 'extended-field-lens':'Doubles reach, but reduces all output strength by one-quarter.',
+ 'magnitude-lens':'Raises the rated affected-size limit by one step, up to 5. You still pay for the actual area.',
+ 'strip-calibrator':'Adds 2 to Field Strip Accuracy, but reduces other output strength by one-quarter.',
+ 'hydraulic-jaws':'Gives the Omniwrench a stronger piercing grip for breaching or sundering equipment.',
+ 'inspection-lens':'Lets the operator inspect the affected object’s material without dismantling it; costs one action and half a mana.',
+ 'capacity-rack':'Carries 50% more screws or wire. It does not create replacements for deployed stock.',
+ 'screw-driver':'Makes Screw output 50% stronger, using 50% more mana.',
+ 'screw-recycler':'Saves one-quarter of Screw mana use at the cost of one-tenth of output strength.',
+ 'tether-spool':'Lets occupied screws anchor real Wirecraft wire, up to ten feet per screw.',
+ 'freefield-projector':'Lets Magne-Field work out to thirty feet without a continuous metal path. Ongoing power is still required.',
+ 'magnetization-projector':'Temporarily makes affected matter magnetically responsive. Area costs two extra size steps; the largest two areas are unavailable.',
+ 'red-projector':'Lets a red-powered Welder inflict Burning on a landed attack.',
+ 'dual-field-emitter':'Lets a barrier stop both physical and energy attacks at once. Both upkeep and interception mana costs double.',
+ amplifier:'Raises hardware output and mana use by 50%, with more applicable mechanical strain.',
+ economizer:'Saves one-quarter of the mana per use at the cost of one-tenth of hardware output.',
+ collimator:'Extends reach by 50%. On a barrier it also supports the approved one-way passage behavior.',
+ stabilizer:'Reduces generated mechanical strain by one-quarter.',
+ 'field-shaper':'Allows supported beam, cone or radial output shapes. It does not automatically spare friends inside the area.',
+ 'recoil-control':'Adds a matched opposing emitter to support recoil. Field mana use doubles, and real supporting terrain is still required.',
+ 'stabilizing-chamber':'Improves the selected Codex’s Stability by 2. It becomes 25% heavier and releases 10% less mana each turn.',
+ 'expansion-chamber':'Gives the selected waste cell 50% more storage. Cannot share that cell with Compression.',
+ 'compression-chamber':'Doubles the selected waste cell’s storage and increases its Weight by 50%. Cannot share that cell with Expansion.',
+ 'quick-cell':'Allows a cell exchange in one action instead of two.',
+ 'containment-seal':'Slows stored-waste leakage: half-life sixty days rather than thirty.',
+ 'exhaust-vent':'Directs escaped pollution to the actual vent location. It moves the exposure instead of destroying the waste.',
+ 'purge-valve':'Allows one action to release chosen stored Hex into the actual surroundings.',
+ 'transfer-pump':'Allows one action to transfer up to five times Quality stored Hex into an actually connected cell with free space.',
+ 'weaponized-cell':'Lets an eligible attack deliver stored Hex, paying one mana per five Hex and observing its per-target limits.',
+ 'flux-cell':'Converts actual five-color mana, ten stored Hex and real water/carbon carrier into one Flux unit.',
+ 'emergency-containment':'Temporarily doubles cell storage for five turns after it first exceeds normal capacity; servicing is needed before another use.',
+ 'parallel-core':'Doubles the selected Orb’s parallel bandwidth and Weight. Independent combat computation costs 50% more mana.',
+ accelerator:'Raises the selected Orb’s Processing by one, up to 6. Computation costs 50% more mana.',
+ 'memory-bank':'Stores archives and design templates. It cannot duplicate a living mind.',
+ 'logic-core':'Saves one-quarter of computation mana in one actually selected specialty; it does not give a general weapon Accuracy bonus.',
+ 'isolation-core':'Restricts network exchange. Physical insulation is still needed against nearby infiltration.',
+ cipherlock:'Adds 2 to defensive hacking checks, at the cost of one-quarter of Orb bandwidth.',
+ 'holographic-projector':'Creates nonphysical images within the real field and computer limits, using one mana per minute.',
+ counterwave:'Uses a sensor and Sonic Projector to cancel eligible noise and aid acoustic stealth, using one mana per minute.',
+ 'signal-filter':'Excludes selected friends or foes from Neural signals; it does not make unrelated area attacks selective.',
+ 'armor-softening':'One action switches Heavy Dermal armor into a lighter soft state. Physical armor and Deflecting protection stop; energy protection and interface costs remain.',
+ 'deflecting-plating':'Adds Quality to Agility while its associated dermal armor is the active primary physical armor.',
+ }[id];}
+function describeComponent(c,rules,x){
+ const d=def(rules,x.catalogId),s=stat(c,rules,x),options=designOptions(rules,x),design=options.find(v=>v.id===(x.config.design||'standard'));
+ const details=[`Quality ${x.quality}; ${x.size}; ${R(s.weight)} Weight; ${R(x.hp)} of ${R(Math.max(0,s.hp-x.maxHPLoss))} HP.`];
+ if(design)details.push(`${design.label}: ${design.description}`);
+ if(d.category==='supply')details.push(`Holds ${R(s.capacity)} mana; can release ${R(s.discharge||0)} per turn${s.recharge!=null?` and accept ${R(s.recharge)} per turn`:''}.`);
+ if(d.id==='hex-cell')details.push(`Currently holds ${R(x.storedHex||0)} of ${R(s.capacity)} Hex waste.`);
+ if(d.id==='orb')details.push(`Processing ${s.processing}; bandwidth ${R(s.capacity)}.`);
+ if(d.category==='propulsion')details.push(`Designed speed ${R(s.speed)} feet; carrying force ${R(s.torque)}; base engine use ${R(s.mana)} mana before actual load.`);
+ if(s.STR!=null)details.push(`Supplies ${R(s.STR)} machine STR.`);if(s.DEX!=null)details.push(`Supplies ${R(s.DEX)} machine DEX${x.config.design==='task'?' for the selected task only':''}.`);
+ if(s.armor>0)details.push(`Physical armor ${R(s.armor)}.`);if(s.er>0)details.push(`Energy resistance ${R(s.er)}.`);
+ if(x.pool)details.push(`Actually filled with ${R(sum(Object.values(x.pool.contents)))} mana.`);
+ if(x.deployed!=null)details.push(`${R(x.deployed)} of ${R(s.capacity)} ${d.id==='wire-emitter'?'feet of wire':'screws'} currently deployed.`);
+ if(x.charges!=null)details.push(`${x.charges} repair charges remain.`);
+ if(d.category==='submodule'){const target=x.config.targetId&&objects(c)[x.config.targetId];details.push(target?`Installed for ${target.name} (Quality ${target.quality}).`:'Requires a compatible part of matching Quality; mount it in that part’s gadget or assembly.');}
+ return {name:x.name,purpose:componentPurpose(rules,x),details,rules:d.description,statistics:s,design:design?.label||null};
+}
+function describeConstruction(c,rules,id){
+ const x=obj(c,id),d=derived(c,rules,id),all=descendants(c,id),capabilities=[],limits=[];
+ for(const g of all.filter(v=>v.kind==='gadget')){
+  const gd=derived(c,rules,g.id);if(!gd.primary)continue;const primary=obj(c,gd.primaryId);
+  let text=`${g.name}: ${componentPurpose(rules,primary)}`;
+  try{const modes=supportedModes(gd.primary,gd.submodules),q=quote(c,rules,g.id,{actions:2,mode:modes.includes('utility')?'utility':modes[0],investment:1});const values=[];if(q.range>0)values.push(`${R(q.range)}-foot reach`);if(q.raw>0)values.push(`${q.raw} raw damage`);if(q.status>0)values.push(`${q.status} buildup`);if(q.mana>0)values.push(`${q.mana} actual mana for this full-action preview`);if(values.length)text+=' Preview: '+values.join(', ')+'.';limits.push(...q.errors.map(message=>g.name+': '+message));}catch(e){limits.push(g.name+': '+e.message);}
+  capabilities.push(text);
+ }
+ if(d.speed>0)capabilities.push(`Movement: ${R(d.speed)} feet at its current Weight, from a designed ${R(d.designedSpeed)} feet. ${d.flightPossible?'Its installed drive can currently support flight.':''} Mechanical operating fuel: ${R(d.operatingMP)} mana before operator/control modifiers.`);
+ if(d.STR>0||d.DEX>0)capabilities.push(`Its own physical capabilities are STR ${R(d.STR)} and DEX ${R(d.DEX)}. The creator’s physical attributes are not added.`);
+ if(d.armor>0||d.er>0)capabilities.push(`Protection: physical armor ${R(d.armor)}, energy resistance ${R(d.er)}. These apply to eligible damage through their ordinary rules.`);
+ const support=all.filter(v=>v.kind==='component'&&['cybernetic','sensor','controller'].includes(def(rules,v.catalogId).category));
+ for(const part of support){const s=stat(c,rules,part),definition=def(rules,part.catalogId);capabilities.push(`${part.name}: ${componentPurpose(rules,part)}${definition.attribute?` This part supplies +${s.attributeBonus} ${definition.attribute}.`:''}${s.armor>0?` Rated physical armor: ${R(s.armor)}, subject to its active layering rules.`:''}${s.er>0?` Rated energy resistance: ${R(s.er)}.`:''}${part.hp<=0?' This part is currently destroyed and cannot supply its function.':''}`);}
+ if(x.kind==='assembly')capabilities.push(`Machine durability: ${R(d.hp)} of ${d.hpMax} HP. The supporting Structure carries ${R(d.loadS)} steady load against ${R(d.capacityS)} capacity, and ${R(d.loadB)} sudden load against ${R(d.capacityB)} capacity.`);
+ if(d.pools.length)capabilities.push(`Connected storage: ${R(sum(d.pools.map(p=>p.current)))} actual mana out of ${R(sum(d.pools.map(p=>p.capacity)))} capacity across ${d.pools.length} separate source(s). Each keeps its own color and per-turn output limit.`);
+ const subs=all.filter(v=>v.kind==='component'&&def(rules,v.catalogId).category==='submodule');for(const s of subs)capabilities.push(`${s.name}: ${componentPurpose(rules,s)}`);
+ limits.push(...validation(c,rules,id));
+ if(!x.equipped&&!parents(c)[x.id])limits.push('This construction is in inventory. Equip or deploy it before using its actions.');
+ limits.push('Action previews use the current operator, installed parts and actual resources. Target size, paths, anchoring and hit results still need their real conditions.');
+ return {title:x.name,intro:`${x.kind==='assembly'?'A combined machine':'A single-function gadget'} with ${all.filter(v=>v.kind==='component').length} individually tracked parts, weighing ${R(d.weight)}.`,capabilities,limits:[...new Set(limits)]};
+}
+
+module.exports={autoCombatCost,unlocked,submoduleTargets,effectiveConfig,designOptions,configureComponent,applyVehicleMode,componentPurpose,describeComponent,describeConstruction,configure,catalog,def,rank,consumeBodyStock,migrate,objects,obj,descendants,parents,rootOf,ancestors,stat,makeComponent,makeContainer,mount,unmount,remove,compatibleSubmodule,mountCount,mountLimit,derived,validation,integration,equipmentView,applyStats,sourceCandidates,assignSources,planPayment,quote,use,spendActions,advance,refill,transfer,grenadeProfile,loadGrenade,toggleSoftening,damage,repair,salvage,template,instantiate,validateDocument,actions,recordMind,educate,transferMind,fuseMinds,biologicalRepair,fieldStrip,stability,structureCheck,exportEngineering,supportedModes,linkMachine,operateMachine,activeGuardMachine,hardlightArmor,hardlightShieldMax,projectionRate,upkeepProjections,activateProjectors,interceptBarrier,blockHardlight,equippedCybers,cyberneticIssues,activateCybernetic,upkeepCybernetics,serviceCybernetics,mortalReserveDamage,loadAutoinjector,useAutoinjector};
 

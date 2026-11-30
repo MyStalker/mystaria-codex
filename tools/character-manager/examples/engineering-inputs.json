@@ -3876,7 +3876,7 @@
   },
   {
     "name": "Autonomous drone operator",
-    "expectedPaid": 30,
+    "expectedPaid": 28,
     "expectedWeight": 115.8,
     "configuration": {
       "config_version": 1,
@@ -4521,12 +4521,12 @@
               "kind": "consume",
               "pool": "po13",
               "color": "neutral",
-              "amount": 6,
+              "amount": 4,
               "waste": [
                 {
                   "pool": "po5",
                   "color": "neutral",
-                  "amount": 6
+                  "amount": 4
                 }
               ]
             }
