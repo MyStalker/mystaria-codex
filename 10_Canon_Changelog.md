@@ -5116,4 +5116,3 @@ Hybrid physical geography/mana ecology, directional natural cycling and finite e
 
 Author approves the directional hybrid industrial-discharge impact scale: native 1×, immediate predecessor (feeds native) 2×, immediate successor (native feeds it) 4×, either nonadjacent color 6×, unmanaged Hex 8×. Cycle red → blue → green → black → white → red. This supersedes symmetric 1/2/4/8 and all earlier alternatives. In blue environments blue 1×, red 2×, green 4×, black/white 6×, Hex 8×. These are relative ecological burden weights for comparable concentrated depleted-mana discharge, not ordinary coexistence, chemical annihilation, absolute safety thresholds, combat rules or a conversion between MP and Hex. Natural circulation remains directional and finite ecosystem capacity matters.
  See [industrial economy](39_Canopy_Kingdoms_and_Mana_Economy.md). Next economic study: ore extraction, concentration, freight and metal refining; no new prices approved.
-

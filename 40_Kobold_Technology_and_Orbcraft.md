@@ -972,4 +972,3 @@ Orbs are computational hardware, Magic Mirrors encode/decode pictures, Cipherlig
 
 ## Industrial applications and infrastructure
 Kobolds favor operator-extending vehicles (including small-scale gyrocopters), Centaurs favor labor-performing golems; neither preference is exclusive. Imperial applications include geological scanners, excavators, precision manufacturing, automated farms, diagnostics, surgery, construction, navigation, transport, inventory, energy management, sorting/recycling and scientific instruments. These are examples, not guaranteed universal availability. Worldspindles remain ancient irreplaceable ley-line-bound installations under existing limits, though Kobolds are approaching reproducibility. Other lost-knowledge miracles exist, generally of regional rather than empire-wide significance. No newly reproducible Worldspindle, free energy or named miracle established.
-
