@@ -32582,6 +32582,59 @@
       "source": "40_Kobold_Technology_and_Orbcraft.md; November 29 implementation brief"
     }
   ],
+  "constructionMaterials": [
+    {
+      "id": "Boughsteel",
+      "name": "Boughsteel",
+      "frameHP": 1,
+      "weight": 1,
+      "sustained": 1,
+      "burst": 1,
+      "description": "Balanced standard construction."
+    },
+    {
+      "id": "Springsteel",
+      "name": "Springsteel",
+      "frameHP": 0.8,
+      "weight": 0.8,
+      "sustained": 1,
+      "burst": 2,
+      "description": "Lighter and less durable; strong tolerance for sudden structural forces."
+    },
+    {
+      "id": "Adamantite",
+      "name": "Adamantite",
+      "frameHP": 2,
+      "weight": 2.5,
+      "sustained": 2,
+      "burst": 2,
+      "description": "Twice the frame durability and structural capacity, at two-and-a-half times the material Weight.",
+      "frameDescription": "Twice the Frame HP for 2.5 times its physical Weight. Changing the Frame alone does not add Structure capacity.",
+      "structureDescription": "Twice the steady and sudden-force capacity for 2.5 times the Structure Weight."
+    },
+    {
+      "id": "Reprise Bronze",
+      "name": "Reprise Bronze",
+      "frameHP": 0.75,
+      "weight": 1,
+      "sustained": 0.75,
+      "burst": 0.75,
+      "description": "Flexible construction with reduced durability/capacity. Purpose-built collapsing machinery is a separate design requirement."
+    },
+    {
+      "id": "Skyvein",
+      "name": "Skyvein",
+      "frameHP": 0.6,
+      "weight": 1,
+      "sustained": 0.75,
+      "burst": 0.75,
+      "gravity": -0.5,
+      "provisional": true,
+      "description": "Retains physical mass and inertia. Nourished material supplies negative gravitational Weight. Physical mass x1 and net gravity x-0.5 are provisional calibration; HP/capacity follow the approved material factors.",
+      "frameDescription": "60% of reference Frame HP. Nourished material reduces gravitational burden, while physical inertia remains. Physical mass x1 and net gravity x-0.5 are explicitly provisional.",
+      "structureDescription": "75% of reference steady and sudden-force capacity; nourished uplift does not erase inertia or supply automatic flight. Uplift calibration remains provisional."
+    }
+  ],
   "tables": {
     "mounts": [
       0,

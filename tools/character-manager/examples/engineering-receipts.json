@@ -8418,7 +8418,7 @@
             "size": "vehicle",
             "classification": "structure",
             "finished_weight": 40,
-            "stock_consumed": 40,
+            "stock_consumed": 100,
             "abstract_cost": 1000,
             "ratings": [
               {
@@ -9046,7 +9046,7 @@
           }
         ]
       },
-      "configuration_sha256": "f1ae17a56157d76a720d367e6ed54bb9d671e5b3ed773b1e9b88f85374507f8b",
+      "configuration_sha256": "6a7f58152824557954e97ba1da294832690675cb062c09cb139db3f97eb148d5",
       "provenance": {
         "source_commit": null,
         "source_commit_scope": "checkout ref, possibly with local edits; source SHA256 identifies executed code",
@@ -9060,7 +9060,7 @@
             "owner": "operator",
             "governing": "installed",
             "finished_weight": 115.8,
-            "stock_consumed": 759.0,
+            "stock_consumed": 819.0,
             "abstract_cost": 79500,
             "shared_weight_charge": 0,
             "handling_requirement": 0,
@@ -9153,7 +9153,7 @@
             "size": "vehicle",
             "classification": "structure",
             "finished_weight": 40,
-            "stock_consumed": 40,
+            "stock_consumed": 100,
             "abstract_cost": 1000,
             "ratings": [
               {
@@ -9581,7 +9581,7 @@
         ],
         "unique_component_count": 15,
         "physical_weight": 115.8,
-        "stock_consumed": 759.0,
+        "stock_consumed": 819.0,
         "abstract_cost": 79500,
         "cost_unit": "abstract experimental budget units; no silver/Gem conversion",
         "feasible": true,
@@ -9819,7 +9819,7 @@
             "size": "personal",
             "classification": "structure",
             "finished_weight": 10,
-            "stock_consumed": 20,
+            "stock_consumed": 50,
             "abstract_cost": 500,
             "ratings": [
               {
@@ -10326,7 +10326,7 @@
           }
         ]
       },
-      "configuration_sha256": "f47f1e9034183805a290dcf287b01ba36c8c309d5f1ef3d7e80ea08d06b3a630",
+      "configuration_sha256": "f11b764a2b874dd5d5db738b7c26e5378f3f6d4a8bcfea41f0f2ff11517c4b74",
       "provenance": {
         "source_commit": null,
         "source_commit_scope": "checkout ref, possibly with local edits; source SHA256 identifies executed code",
@@ -10340,7 +10340,7 @@
             "owner": "operator",
             "governing": "installed",
             "finished_weight": 40.4,
-            "stock_consumed": 274.5,
+            "stock_consumed": 304.5,
             "abstract_cost": 18500,
             "shared_weight_charge": 0,
             "handling_requirement": 0,
@@ -10427,7 +10427,7 @@
             "size": "personal",
             "classification": "structure",
             "finished_weight": 10,
-            "stock_consumed": 20,
+            "stock_consumed": 50,
             "abstract_cost": 500,
             "ratings": [
               {
@@ -10779,7 +10779,7 @@
         ],
         "unique_component_count": 12,
         "physical_weight": 40.4,
-        "stock_consumed": 274.5,
+        "stock_consumed": 304.5,
         "abstract_cost": 18500,
         "cost_unit": "abstract experimental budget units; no silver/Gem conversion",
         "feasible": true,
@@ -10965,7 +10965,7 @@
             "size": "vehicle",
             "classification": "structure",
             "finished_weight": 40,
-            "stock_consumed": 120,
+            "stock_consumed": 300,
             "abstract_cost": 8000,
             "ratings": [
               {
@@ -11472,7 +11472,7 @@
           }
         ]
       },
-      "configuration_sha256": "cd7703a0add6a805b840d23b9cf135fec384afe3af055cc7279793d5f806e48c",
+      "configuration_sha256": "4dd540c47d6501df8b344667690521c774f110a227bc74091c9760861eeb81d5",
       "provenance": {
         "source_commit": null,
         "source_commit_scope": "checkout ref, possibly with local edits; source SHA256 identifies executed code",
@@ -11486,7 +11486,7 @@
             "owner": "operator",
             "governing": "installed",
             "finished_weight": 131.375,
-            "stock_consumed": 1594.5,
+            "stock_consumed": 1774.5,
             "abstract_cost": 286000,
             "shared_weight_charge": 0,
             "handling_requirement": 0,
@@ -11573,7 +11573,7 @@
             "size": "vehicle",
             "classification": "structure",
             "finished_weight": 40,
-            "stock_consumed": 120,
+            "stock_consumed": 300,
             "abstract_cost": 8000,
             "ratings": [
               {
@@ -11925,7 +11925,7 @@
         ],
         "unique_component_count": 12,
         "physical_weight": 131.375,
-        "stock_consumed": 1594.5,
+        "stock_consumed": 1774.5,
         "abstract_cost": 286000,
         "cost_unit": "abstract experimental budget units; no silver/Gem conversion",
         "feasible": true,
@@ -12111,7 +12111,7 @@
             "size": "vehicle",
             "classification": "structure",
             "finished_weight": 40,
-            "stock_consumed": 360,
+            "stock_consumed": 900,
             "abstract_cost": 25000,
             "ratings": [
               {
@@ -12708,7 +12708,7 @@
           }
         ]
       },
-      "configuration_sha256": "8f746ce387b11585d467b4e6cbf46f376672c9a5f7086ec028c92739fda95980",
+      "configuration_sha256": "e98f7683aa1245148b5868d2c80a4e038c8e3bfc09d23f27ed6d9aff0a0254ca",
       "provenance": {
         "source_commit": null,
         "source_commit_scope": "checkout ref, possibly with local edits; source SHA256 identifies executed code",
@@ -12722,7 +12722,7 @@
             "owner": "operator",
             "governing": "installed",
             "finished_weight": 153.7,
-            "stock_consumed": 4851.0,
+            "stock_consumed": 5391.0,
             "abstract_cost": 937500,
             "shared_weight_charge": 0,
             "handling_requirement": 0,
@@ -12815,7 +12815,7 @@
             "size": "vehicle",
             "classification": "structure",
             "finished_weight": 40,
-            "stock_consumed": 360,
+            "stock_consumed": 900,
             "abstract_cost": 25000,
             "ratings": [
               {
@@ -13251,7 +13251,7 @@
         ],
         "unique_component_count": 15,
         "physical_weight": 153.7,
-        "stock_consumed": 4851.0,
+        "stock_consumed": 5391.0,
         "abstract_cost": 937500,
         "cost_unit": "abstract experimental budget units; no silver/Gem conversion",
         "feasible": true,
@@ -13438,7 +13438,7 @@
             "size": "vehicle",
             "classification": "structure",
             "finished_weight": 40,
-            "stock_consumed": 40,
+            "stock_consumed": 100,
             "abstract_cost": 1000,
             "ratings": [
               {
@@ -14049,7 +14049,7 @@
           }
         ]
       },
-      "configuration_sha256": "2c4f6e529f8c5fc98889310d7a168b44816acc76bb7b19b0c0c519690db72be9",
+      "configuration_sha256": "a59eb61f8c839418ccabcb5d614df81c8b10e3a14a01e3e6c8b46b056a518a06",
       "provenance": {
         "source_commit": null,
         "source_commit_scope": "checkout ref, possibly with local edits; source SHA256 identifies executed code",
@@ -14063,7 +14063,7 @@
             "owner": "operator",
             "governing": "installed",
             "finished_weight": 102.3,
-            "stock_consumed": 306.5,
+            "stock_consumed": 366.5,
             "abstract_cost": 26250,
             "shared_weight_charge": 0,
             "handling_requirement": 0,
@@ -14154,7 +14154,7 @@
             "size": "vehicle",
             "classification": "structure",
             "finished_weight": 40,
-            "stock_consumed": 40,
+            "stock_consumed": 100,
             "abstract_cost": 1000,
             "ratings": [
               {
@@ -14578,7 +14578,7 @@
         ],
         "unique_component_count": 14,
         "physical_weight": 102.3,
-        "stock_consumed": 306.5,
+        "stock_consumed": 366.5,
         "abstract_cost": 26250,
         "cost_unit": "abstract experimental budget units; no silver/Gem conversion",
         "feasible": true,

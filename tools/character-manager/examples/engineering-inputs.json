@@ -3906,7 +3906,7 @@
           "size": "vehicle",
           "classification": "structure",
           "finished_weight": 40,
-          "stock_consumed": 40,
+          "stock_consumed": 100,
           "abstract_cost": 1000,
           "ratings": [
             {
@@ -4566,7 +4566,7 @@
           "size": "personal",
           "classification": "structure",
           "finished_weight": 10,
-          "stock_consumed": 20,
+          "stock_consumed": 50,
           "abstract_cost": 500,
           "ratings": [
             {
@@ -5105,7 +5105,7 @@
           "size": "vehicle",
           "classification": "structure",
           "finished_weight": 40,
-          "stock_consumed": 120,
+          "stock_consumed": 300,
           "abstract_cost": 8000,
           "ratings": [
             {
@@ -5644,7 +5644,7 @@
           "size": "vehicle",
           "classification": "structure",
           "finished_weight": 40,
-          "stock_consumed": 360,
+          "stock_consumed": 900,
           "abstract_cost": 25000,
           "ratings": [
             {
@@ -6274,7 +6274,7 @@
           "size": "vehicle",
           "classification": "structure",
           "finished_weight": 40,
-          "stock_consumed": 40,
+          "stock_consumed": 100,
           "abstract_cost": 1000,
           "ratings": [
             {

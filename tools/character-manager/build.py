@@ -10,7 +10,7 @@ html=BASE.read_text(encoding='utf-8')
 script=re.findall(r'<script[^>]*>([\s\S]*?)</script>',html)[0]
 bundle=json.loads(script.split('\nconst __modules')[0].removeprefix('window.MYSTARIA_BUNDLED=').rstrip(';\n'))
 rules=bundle['rules'];rules['orbcraft']=json.loads((ROOT/'rules/orbcraft/catalog.json').read_text(encoding='utf-8'))
-bundle['orbcraftUIRevision']='2026-11-29.crafting.3'
+bundle['orbcraftUIRevision']='2026-11-29.graph.4'
 rules['version']=rules['orbcraft']['version']
 rules['trainingLabels']['accuracy']='Universal Accuracy'
 examples=HERE/'examples/characters.json'
@@ -42,11 +42,13 @@ start=script.index('function validation(c,rules){');end=script.index('function s
 segment=script[start:end].replace('return issues;', "if(c.orbcraft)issues.push(...__require('orbcraft').validation(c,rules).map((text,i)=>({id:'orbcraft-'+i,severity:'error',text})));return issues;")
 script=script[:start]+segment+script[end:]
 orb=(HERE/'src/orbcraft.js').read_text(encoding='utf-8')
-wrapper="\n__modules['orbcraft']=()=>{\nconst module={exports:{}};\n"+orb+"\nreturn module.exports;\n};\n"
+graph=(HERE/'src/orbcraft-graph.js').read_text(encoding='utf-8')
+wrapper="\n__modules['orbcraft-graph']=()=>{const module={exports:{}};\n"+graph+"\nreturn module.exports;};\n__modules['orbcraft']=()=>{\nconst module={exports:{}};\n"+orb+"\nreturn module.exports;\n};\n"
 boundary=script.index('\nconst {ATTRS',script.index("__modules['portraits']"))
 script=script[:boundary]+wrapper+script[boundary:]
 ui=(HERE/'src/orbcraft-ui.js').read_text(encoding='utf-8')
 ui+='\n'+(HERE/'src/orbcraft-workshop.js').read_text(encoding='utf-8')
+ui+='\n'+(HERE/'src/orbcraft-graph-ui.js').read_text(encoding='utf-8')
 replace("const $=s=>document.querySelector(s)", "const O=__require('orbcraft');\nconst $=s=>document.querySelector(s)")
 replace("const nav=[...", "const nav=[['crafting','⚒','Crafting'],...")
 replace("${tab==='jester'?jesterPage(d):", "${['crafting','orbcraft'].includes(tab)?orbcraftPage(d):tab==='jester'?jesterPage(d):")
@@ -65,7 +67,7 @@ script=script[:start]+"function craftPanel(d){return orbCraftPanel(d);}\n"+scrip
 # let/const helpers placed after await boot() are still uninitialized then.
 replace('await boot();',ui+'\nawait boot();')
 html=re.sub(r'(<script[^>]*>)[\s\S]*?(</script>)',lambda m:m[1]+script+m[2],html,count=1)
-css=(HERE/'src/orbcraft.css').read_text(encoding='utf-8') if (HERE/'src/orbcraft.css').exists() else ''
+css=(HERE/'src/orbcraft.css').read_text(encoding='utf-8')+'\n'+(HERE/'src/orbcraft-graph.css').read_text(encoding='utf-8')
 html=html.replace('</style>',css+'\n</style>',1)
 OUT=HERE/'dist';OUT.mkdir(exist_ok=True)
 (OUT/'Mystaria-Character-Manager-Orbcraft.html').write_text(html,encoding='utf-8')

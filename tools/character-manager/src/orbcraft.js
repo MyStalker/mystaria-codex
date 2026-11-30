@@ -37,7 +37,7 @@ function stat(c,rules,x){
  const d=def(rules,x.catalogId),q=x.quality,s=catalog(rules),t=s.tables,si=s.sizes.indexOf(x.size),sc=s.sizeScale[si],f=s.qualityFactor[q],cfg=effectiveConfig(c,rules,x),r=clone(d.rows[q]);
  if(!r)throw Error('Unavailable Quality for '+d.name);const ordinaryScale=sc/.25;
  for(const k of ['weight','stockKg','gemPrice','silverPrice','hours'])r[k]=R(r[k]*ordinaryScale);
- const mat=cfg.material||'Boughsteel',mi={Boughsteel:[1,1,1],Springsteel:[.8,1,2],Adamantite:[2.5,2,2],'Reprise Bronze':[1,.75,.75]}[mat];
+ const mat=cfg.material||'Boughsteel',material=s.constructionMaterials.find(v=>v.id===mat),mi=material?[material.weight,material.sustained,material.burst]:null;
  if(d.category==='structure'){
   if(!mi)throw Error('Unsupported Structure material');const dm={standard:[1,1],heavy:[2,.5],dynamic:[.5,2]}[cfg.design||'standard'];if(!dm)throw Error('Unknown Structure design');
   r.weight=t.structureWeight[si]*mi[0];r.sustained=t.structureLoad[si]*f*mi[1]*dm[0];r.burst=t.structureLoad[si]*f*mi[2]*dm[1];r.hp=Math.max(1,Math.floor(25*f*sc));
@@ -45,9 +45,10 @@ function stat(c,rules,x){
   if(cfg.sharedBody){r.weight=Math.max(0,r.weight-t.structureWeight[si]*mi[0]);if(spine===1){r.gemPrice=0;r.silverPrice=0;r.stockKg=0;r.hours=0;}}
  }
  if(d.category==='frame'){
-  const m={Boughsteel:[1,1],Springsteel:[.8,.8],Adamantite:[2,2.5],'Reprise Bronze':[.75,1]}[mat],dm={standard:[1,1],reinforced:[1.5,2],fortress:[2.5,4]}[cfg.design||'standard'];
+  const m=material?[material.frameHP,material.weight]:null,dm={standard:[1,1],reinforced:[1.5,2],fortress:[2.5,4]}[cfg.design||'standard'];
   if(!m||!dm)throw Error('Unknown Frame material/design');r.hp=Math.floor(t.frameHP[q]*t.frameSizeHP[si]*m[0]*dm[0]);r.weight=.5*t.structureWeight[si]*f*m[1]*dm[1];
  }
+ if(['structure','frame'].includes(d.category)&&material){r.stockKg*=material.weight;if(mat==='Skyvein'){r.inertialWeight=r.weight;r.gravityWeight=cfg.skyveinFed?r.weight*material.gravity:r.weight;}}
  if(d.category==='supply'||d.id==='hex-cell'){
   for(const k of ['capacity','discharge','recharge'])if(r[k]!=null)r[k]*=ordinaryScale;
   if(d.id==='codex'){
@@ -103,7 +104,7 @@ function makeComponent(c,rules,id,quality=1,size='handheld',config={},acquisitio
   if(quality===6&&!config.anvilcantMaster)throw Error('Mastercraft VI requires actual matching Anvilcant V collaborator');
   if(id==='leywell')throw Error('Leywell manufacture belongs to qualified Centaur engineering; acquire reservoir separately');
  }
- const x={id:uid(),kind:'component',catalogId:id,quality,size,name:d.name,config:clone(config),hp:1,maxHPLoss:0,children:[],equipped:false,acquisition,materials:clone(d.materials)};
+ const x={id:uid(),kind:'component',catalogId:id,quality,size,name:d.name,config:clone(config),hp:1,maxHPLoss:0,children:[],equipped:false,acquisition,materials:clone(['structure','frame'].includes(d.category)?{[config.material||'Boughsteel']:1}:d.materials)};
  const r=stat(c,rules,x);x.hp=r.hp;
  if(['codex','leywell','capacitor'].includes(id))x.pool={contents:{},spent:0,received:0,turn:0,expiresAt:null};
  if(id==='hex-cell')x.storedHex=0;
@@ -113,7 +114,7 @@ function makeComponent(c,rules,id,quality=1,size='handheld',config={},acquisitio
  if(id==='autoinjector')x.loaded=[];
  if(id==='repair-kit')x.charges=5;
  if(acquisition==='craft'){
-  const recipe=Object.fromEntries(Object.entries(d.materials).map(([k,v])=>[k,R(v*r.stockKg)]));
+  const recipe=Object.fromEntries(Object.entries(x.materials).map(([k,v])=>[k,R(v*r.stockKg)]));
   for(const [key,n] of Object.entries(recipe))if((c.orbcraft.stock[key]||0)+1e-6<n)throw Error('Need '+n+' kg prepared '+key);
   for(const [key,n] of Object.entries(recipe))c.orbcraft.stock[key]=R(c.orbcraft.stock[key]-n);x.constructionHours=r.hours;
  }
@@ -140,7 +141,7 @@ function mount(c,rules,childId,parentId){
  const mounts=mountCount(c,rules,parent),cap=mountLimit(c,parent);if(mounts>cap){parent.children.pop();throw Error('Assembly functional Mount limit '+cap+' exceeded');}
  return parent;
 }
-function unmount(c,id){const p=parents(c)[id];if(p){const parent=obj(c,p);parent.children=parent.children.filter(x=>x!==id);}for(const x of Object.values(objects(c)))if(x.sources)for(const [key,ids] of Object.entries(x.sources))x.sources[key]=ids.filter(v=>v!==id);return obj(c,id);}
+function unmount(c,id){const p=parents(c)[id];if(p){const parent=obj(c,p);parent.children=parent.children.filter(x=>x!==id);}for(const x of Object.values(objects(c)))if(x.sources)for(const [key,ids] of Object.entries(x.sources))x.sources[key]=ids.filter(v=>v!==id);module.exports.pruneNetworks?.(c);return obj(c,id);}
 function remove(c,id){if(parents(c)[id])throw Error('Unmount first');if(obj(c,id).children?.length)throw Error('Dismantle or unmount installed parts first');delete c.orbcraft.objects[id];}
 function compatibleSubmodule(c,rules,x,id){
  return submoduleTargets(c,rules,x,id).length>0;
@@ -148,10 +149,10 @@ function compatibleSubmodule(c,rules,x,id){
 function isFunctional(d){return ['weapon','field','fabricator','launcher','implement'].includes(d.category);}
 function mountCount(c,rules,x){return childDefs(c,rules,x).filter(v=>isFunctional(v.d)).length;}
 function mountLimit(c,x){const rankN=x.config.fabricationRank??rank(c,'fabrication'),general=[0,1,2,4,8,16][Math.min(5,rankN)]||0,cap=x.size==='miniature'?2:x.config.form==='weapon'?4:x.config.form==='suit'?8:16;return Math.min(general,cap);}
-function derived(c,rules,id){
+function derived(c,rules,id,selectedPrimary=null){
  const x=obj(c,id);if(x.kind==='component'){const s=stat(c,rules,x);return {...s,hpMax:Math.max(0,s.hp-x.maxHPLoss),weight:s.weight,quality:x.quality};}
  const s=catalog(rules),t=s.tables,entries=childDefs(c,rules,x).map(v=>({...v,s:stat(c,rules,v.x)})),local=localComponents(c,rules,x).map(v=>({...v,s:stat(c,rules,v.x)}));
- const own=local.filter(v=>v.d.category==='structure'),fr=local.find(v=>v.d.category==='frame'),pr=local.find(v=>isFunctional(v.d)),ids=new Set(local.filter(v=>v.x.hp>0).map(v=>v.d.id));
+ const own=local.filter(v=>v.d.category==='structure'),fr=local.find(v=>v.d.category==='frame'),pr=local.find(v=>isFunctional(v.d)&&(!selectedPrimary||v.x.id===selectedPrimary)),ids=new Set(local.filter(v=>v.x.hp>0&&(!selectedPrimary||v.d.category!=='submodule'||!v.x.config.targetId||v.x.config.targetId===selectedPrimary||!local.some(p=>p.x.id===v.x.config.targetId&&isFunctional(p.d)))).map(v=>v.d.id));if(selectedPrimary&&!pr)throw Error('Selected functional component is not installed here');
  let weight=sum(entries.map(v=>v.s.weight)),hp=fr?.s.hp??Math.max(1,Math.floor(25*(pr?s.qualityFactor[pr.x.quality]:1))),offense=pr?.s.offense??0,defense=pr?.s.defense??0,utility=pr?.s.utility??0,range=pr?.s.range??0,accuracy=pr?.s.accuracy??0,mana=pr?.s.mana??0,magnitude=pr?.s.magnitude??0;
  const bodyHousings=descendants(c,x.id).filter(v=>v.kind!=='component'&&v.config.body&&!localComponents(c,rules,v).some(z=>z.d.id==='hardlight'));let bodyPrice=0;
  for(const housing of bodyHousings){const b=housing.config.body,physical=housing.config.physical||'standard',f={standard:[1,1],lightweight:[.75,.5],reinforced:[1.5,1.5]}[physical];weight+=(b.weight||0)*f[1];bodyPrice+=(b.price||0);}
@@ -170,12 +171,12 @@ function derived(c,rules,id){
  const engines=entries.filter(v=>v.d.category==='propulsion'),engine=engines.find(v=>v.x.config.active!==false),torque=engine?.s.torque??0,speed=engine?.s.speed??0,burden=torque?weight/torque:0;
  const br=burden<=1?[1,Math.max(.5,burden),0,0]:burden<=1.25?[.8,1.25,-2,0]:burden<=1.5?[.65,1.5,-3,0]:burden<=1.75?[.55,1.75,-4,-2]:burden<=2?[.5,2,-6,-3]:[0,0,-8,-4];
  const mechanics=entries.filter(v=>['actuator','articulation'].includes(v.d.category)).concat(engine?[engine]:[]),sustained=sum(mechanics.map(v=>v.s.sustained)),burst=sum(mechanics.map(v=>Math.max(v.s.sustained,v.s.burst)));
- const supported=x.config.form==='cybernetic'?sum(entries.filter(v=>!['structure','cybernetic'].includes(v.d.category)).map(v=>v.s.weight)):x.kind==='gadget'&&(x.config.body||pr?.d.category==='launcher')?sum(entries.filter(v=>v.d.category!=='structure'&&!(pr?.d.category==='launcher'&&v.x.id===pr.x.id)).map(v=>v.s.weight)):weight;
- const loadS=supported+sustained,loadB=supported+burst,capacityS=own[0]?.s.sustained??0,capacityB=own[0]?.s.burst??0;
+ const supported=x.config.form==='cybernetic'?sum(entries.filter(v=>!['structure','cybernetic'].includes(v.d.category)).map(v=>v.s.weight)):(x.kind==='gadget'||x.config.form==='weapon')&&(x.config.body||pr?.d.category==='launcher')?sum(entries.filter(v=>v.d.category!=='structure'&&!(pr?.d.category==='launcher'&&v.x.id===pr.x.id)).map(v=>v.s.weight)):weight;
+ const gravityDelta=sum(entries.map(v=>(v.s.gravityWeight??v.s.weight)-v.s.weight)),gravityWeight=Math.max(0,weight+gravityDelta),loadS=Math.max(0,supported+gravityDelta)+sustained,loadB=supported+burst,capacityS=own[0]?.s.sustained??0,capacityB=own[0]?.s.burst??0;
  const supply=entries.filter(v=>['codex','capacitor','leywell'].includes(v.d.id)),pools=supply.map(v=>({id:v.x.id,name:v.x.name,capacity:v.s.capacity,current:sum(Object.values(v.x.pool?.contents||{})),discharge:v.s.discharge,recharge:v.s.recharge,kind:v.d.id}));
  const quality=entries.length?sum(entries.filter(v=>v.d.category!=='submodule').map(v=>v.x.quality))/Math.max(1,entries.filter(v=>v.d.category!=='submodule').length):1;
  const hpMax=Math.max(0,hp-(fr?.x.maxHPLoss||0)-x.maxHPLoss),maxHP=fr?fr.x.hp:x.hp==null?hpMax:x.hp;
- return {id:x.id,name:x.name,weight:R(weight),hpMax:Math.floor(hpMax),hp:Math.min(maxHP,hpMax),quality:R(quality),offense:R(offense),defense:R(defense),utility:R(utility),range:R(range),accuracy:R(accuracy),mana:R(mana),magnitude,armor,er,STR,DEX,torque,speed:speed*br[0],designedSpeed:speed,burden,evasion:Math.min(10,Math.floor(DEX/20)+Math.min(5,Math.floor(speed/20)))+br[2],accuracyPenalty:br[3],flightPossible:!!engine&&['rotor','thrust','arcane-propulsion'].includes(engine.d.id)&&burden<=1.5,operatingMP:R(sum(mechanics.map(v=>v.s.mana*(v===engine?br[1]:1)))),capacityS,capacityB,loadS:R(loadS),loadB:R(loadB),structureDC:S=>S<=1?null:S<=1.5?10:S<=2?15:Infinity,mounts:mountCount(c,rules,x),mountLimit:mountLimit(c,x),pools,entries,primary:pr?.d.id,primaryId:pr?.x.id,submodules:[...ids],factors,costGem:R(sum(entries.map(v=>v.s.gemPrice))+bodyPrice),costSilver:R(sum(entries.map(v=>v.s.silverPrice))+bodyPrice),stockKg:R(sum(entries.map(v=>v.s.stockKg))),hours:R(sum(entries.map(v=>v.s.hours))),integrationRequirement:t.integrationINT[Math.max(1,Math.min(5,Math.ceil(quality)))]};
+ return {id:x.id,name:x.name,weight:R(weight),gravityWeight:R(gravityWeight),inertialWeight:R(weight),hpMax:Math.floor(hpMax),hp:Math.min(maxHP,hpMax),quality:R(quality),offense:R(offense),defense:R(defense),utility:R(utility),range:R(range),accuracy:R(accuracy),mana:R(mana),magnitude,armor,er,STR,DEX,torque,speed:speed*br[0],designedSpeed:speed,burden,evasion:Math.min(10,Math.floor(DEX/20)+Math.min(5,Math.floor(speed/20)))+br[2],accuracyPenalty:br[3],flightPossible:!!engine&&['rotor','thrust','arcane-propulsion'].includes(engine.d.id)&&Math.max(0,gravityWeight)/(torque||1)<=1.5,operatingMP:R(sum(mechanics.map(v=>v.s.mana*(v===engine?br[1]:1)))),capacityS,capacityB,loadS:R(loadS),loadB:R(loadB),structureDC:S=>S<=1?null:S<=1.5?10:S<=2?15:Infinity,mounts:mountCount(c,rules,x),mountLimit:mountLimit(c,x),pools,entries,primary:pr?.d.id,primaryId:pr?.x.id,submodules:[...ids],factors,costGem:R(sum(entries.map(v=>v.s.gemPrice))+bodyPrice),costSilver:R(sum(entries.map(v=>v.s.silverPrice))+bodyPrice),stockKg:R(sum(entries.map(v=>v.s.stockKg))),hours:R(sum(entries.map(v=>v.s.hours))),integrationRequirement:t.integrationINT[Math.max(1,Math.min(5,Math.ceil(quality)))]};
 }
 function validation(c,rules,id=null){
  const errors=[];try{parents(c);for(const x of Object.values(objects(c)))if(!parents(c)[x.id])descendants(c,x.id);}catch(e){return [e.message];}
@@ -206,7 +207,7 @@ function integration(capability,required,assisted=false){const i=required?capabi
 function equipmentView(c,rules){
  if(!c.orbcraft)return c;const view=clone(c),o=objects(c),p=parents(c),active=Object.values(o).filter(x=>x.equipped&&!p[x.id]);
  for(const x of active){
-  const d=derived(c,rules,x.id);let weight=d.weight;
+  const d=derived(c,rules,x.id);let weight=d.gravityWeight??d.weight;
   if(x.kind==='component')continue;
   const entries=d.entries,cyber=entries.filter(v=>v.d.category==='cybernetic'&&v.x.hp>0),soft=x.config.softened&&d.submodules.includes('armor-softening');
   if(soft)weight-=sum(cyber.filter(v=>v.d.id==='heavy-dermal').map(v=>v.s.weight*.75));
@@ -223,7 +224,8 @@ function applyStats(c,rules,d){
  const bonusEND=sum(cyber.filter(v=>v.d.attribute==='END').map(v=>v.s.attributeBonus));if(bonusEND){const marginal=getE().naturalHP(d.attributes.END)-getE().naturalHP(Math.max(1,d.attributes.END-bonusEND));d.hp=Math.max(1,d.hp-marginal);d.shimmer=c.hero?d.hp:0;}
  const light=Math.max(0,...cyber.filter(v=>v.d.id==='light-dermal').map(v=>v.s.armor||0)),heavy=cyber.filter(v=>v.d.id==='heavy-dermal').map(v=>({...v,soft:v.host.config.softened&&has(c,rules,v.host,'armor-softening')})),heavyAR=Math.max(0,...heavy.filter(v=>!v.soft).map(v=>v.s.armor||0)),worn=sum(Object.values(c.equipment).filter(v=>v.equipped&&v.category==='armor').map(v=>(v.modifiers?.armor||0)+(v.profileModifiers?.armor||0)));
  d.stats.armor+=Math.max(0,heavyAR-worn)+light;d.stats.er+=Math.max(0,...cyber.map(v=>v.s.er||0));
- const projectionArmor=Math.max(0,...Object.values(objects(c)).filter(x=>x.kind==='gadget'&&obj(c,rootOf(c,x.id)).equipped&&localComponents(c,rules,x).some(v=>v.d.id==='hardlight-armor'&&v.x.active)).map(g=>hardlightArmor(c,rules,g)));d.stats.armor+=Math.max(0,projectionArmor-Math.max(worn,heavyAR));
+ const projectionArmor=Math.max(0,...Object.values(objects(c)).filter(x=>x.kind!=='component'&&obj(c,rootOf(c,x.id)).equipped).flatMap(g=>localComponents(c,rules,g).filter(v=>v.d.id==='hardlight-armor'&&v.x.active).map(v=>hardlightArmor(c,rules,g,v.x.id))));d.stats.armor+=Math.max(0,projectionArmor-Math.max(worn,heavyAR));
+
  const chosen=heavy.find(v=>!v.soft&&v.s.armor>=worn&&(v.s.armor>worn||v.host.config.activePrimary==='dermal')&&v.s.armor===heavyAR);
  if(chosen&&has(c,rules,chosen.host,'deflecting-plating'))d.stats.evasion+=chosen.x.quality;
  d.capacity+=sum(cyber.filter(v=>v.d.id==='reinforced-skeleton').map(v=>v.s.attributeBonus));d.handlingBonus=sum(cyber.filter(v=>v.d.id==='lightweight-skeleton').map(v=>v.s.attributeBonus));
@@ -239,10 +241,10 @@ function sourceCandidates(c,rules,gadget){
 function assignSources(c,rules,gadget,ids){const g=obj(c,gadget),allowed=sourceCandidates(c,rules,gadget).map(x=>x.id);if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(id=>!allowed.includes(id)))throw Error('Choose unique connected dedicated/shared sources');g.sources.default=[...ids];}
 function tick(c){return c.orbcraft?.tick??c.combat?.turn??0;}
 function poolAvailable(c,rules,x,color){const s=stat(c,rules,x),p=x.pool;if(!p)return 0;if(p.expiresAt!=null&&c.orbcraft.tick>=p.expiresAt)return 0;return Math.min(p.contents[color]||0,Math.max(0,(s.discharge||0)-(p.turn===tick(c)?p.spent:0)));}
-function planPayment(c,rules,gadget,amount,color='neutral'){
+function planPayment(c,rules,gadget,amount,color='neutral',componentId=null){
  nonneg(amount,'MP');const g=obj(c,gadget);
  if(g.config.directFeed){if(['moontouched','thornguard'].includes(c.race))throw Error('This race cannot directly spend natural body mana');const plan=[];let left=amount;for(const pool of Object.values(c.resources.mana).filter(p=>p.location==='body'&&(color==='any'||poolColor(p)===color))){const n=Math.min(left,pool.current);if(n>0){const problem=typeof __require==='function'?__require('jester').manaProblem(c,rules,pool.id,n):'';if(problem)throw Error(problem);plan.push({id:pool.id,color:poolColor(pool),amount:R(n),personal:true});left=R(left-n);}if(left<=1e-6)break;}if(left>1e-6)throw Error('Insufficient compatible personal mana');return plan;}
- const candidates=sourceCandidates(c,rules,gadget),assigned=g.sources?.default,srcs=assigned?.length?assigned.map(id=>candidates.find(x=>x.id===id)).filter(Boolean):candidates;let left=R(amount);const plan=[];
+ const linked=module.exports.networkSources(c,rules,gadget,componentId),candidates=linked===undefined?sourceCandidates(c,rules,gadget):linked.map(key=>objects(c)[key]).filter(x=>x?.pool&&x.hp>0),assigned=g.sources?.[componentId]||g.sources?.default,srcs=linked!==undefined?candidates:assigned?.length?assigned.map(id=>candidates.find(x=>x.id===id)).filter(Boolean):candidates;let left=R(amount);const plan=[];
  for(const s of srcs){const colors=color==='any'?Object.keys(s.pool.contents):[color];for(const col of colors){const totalUsed=sum(plan.filter(p=>p.id===s.id).map(p=>p.amount)),remainingDischarge=Math.max(0,(stat(c,rules,s).discharge||0)-(s.pool.turn===tick(c)?s.pool.spent:0)-totalUsed),n=R(Math.min(left,s.pool.contents[col]||0,remainingDischarge,poolAvailable(c,rules,s,col)));if(n>0){plan.push({id:s.id,color:col,amount:n});left=R(left-n);}if(left<=1e-6)break;}if(left<=1e-6)break;}
  if(left>1e-6)throw Error('Insufficient compatible mana or source discharge ('+R(left)+' MP short)');return plan;
 }
@@ -271,7 +273,7 @@ function supportedModes(primary,submodules=[]){
  };return modes[primary]||['use'];
 }
 function quote(c,rules,id,options={}){
- const g=obj(c,id),d=derived(c,rules,id),s=catalog(rules),t=s.tables,E=getE(),ch=E.calculate(c,rules),actions=options.actions??1,investment=options.investment??1,mag=options.magnitude??0,mode=options.mode||'use',primary=d.primary,color=options.color||g.config.affinity||'neutral',offensive=!['inspect','repair','transfer','retrieve','utility','magnetize','sustain','charge','activate-machine'].includes(mode),errors=[];
+ const g=obj(c,id),d=derived(c,rules,id,options.componentId),s=catalog(rules),t=s.tables,E=getE(),ch=E.calculate(c,rules),actions=options.actions??1,investment=options.investment??1,mag=options.magnitude??0,mode=options.mode||'use',primary=d.primary,color=options.color||g.config.affinity||'neutral',offensive=!['inspect','repair','transfer','retrieve','utility','magnetize','sustain','charge','activate-machine'].includes(mode),errors=[];
  if(![1,2].includes(actions))errors.push('Choose one or two actions');if(!Number.isInteger(mag)||mag<0||mag>d.magnitude)errors.push('Magnitude exceeds hardware');
  let mana=d.mana,raw=d.offense,defense=d.defense,utility=d.utility,accuracy=d.accuracy,range=d.range,ammo=0,wire=0,status=0,ap=0,kind='energy',extra={};
  const primaryObj=d.primaryId?obj(c,d.primaryId):null,pr=primaryObj?def(rules,primaryObj.catalogId):null,q=primaryObj?.quality||1;
@@ -327,7 +329,7 @@ function quote(c,rules,id,options={}){
  if(primary==='disruptor'){raw=mode==='interference'?0:1.5*d.offense;extra.barrierOnly=true;}
  if(primary==='neural-modulator'){raw=0;status=1.5*d.offense;extra.status=g.config.emotion||'fear';}
  if(primary==='barrier'){raw=0;status=0;extra.BR=d.defense;extra.mode=g.config.barrierMode||'kinetic';extra.noShieldHP=true;extra.oneWay=d.submodules.includes('collimator');if(d.submodules.includes('dual-field-emitter')){mana*=2;extra.mode='dual';}if(mode==='use'){accuracy=Math.floor((ch.attributes.INT+ch.attributes.DEX)/20)+trained('accuracy');extra.hostileAnchor='target rolls two d20, lower + Agility against 10 + actual Attack';}}
- if(isHardlight(primary)){mana*=({light:.75,medium:1,heavy:1.5}[g.config.projectionClass||'medium']);if(primaryObj.paidTurn===tick(c))mana=0;if(mode==='use'&&!primaryObj.active)errors.push('Activate the Hardlight projector set first');if(primary==='hardlight-shield')extra.shieldMaximum=hardlightShieldMax(c,rules,g);if(primary==='hardlight-armor')extra.armor=hardlightArmor(c,rules,g);}
+ if(isHardlight(primary)){mana*=({light:.75,medium:1,heavy:1.5}[g.config.projectionClass||'medium']);if(primaryObj.paidTurn===tick(c))mana=0;if(mode==='use'&&!primaryObj.active)errors.push('Activate the Hardlight projector set first');if(primary==='hardlight-shield')extra.shieldMaximum=hardlightShieldMax(c,rules,g,primaryObj.id);if(primary==='hardlight-armor')extra.armor=hardlightArmor(c,rules,g,primaryObj.id);}
  if(primary==='anima-projector'){
   const mind=d.entries.find(v=>v.d.id==='prismind-host')?.x.mind;if(!mind||mind.kind!=='animind')errors.push('Living Animind required');if(!investment)errors.push('Animinds cannot cantrip');if(!mind?.skills?.[options.spell||'spell'])errors.push('Animind must learn the chosen spell');
   raw=(10+E.marginalSTR(mind?.conventional?.INT||10)+t.fabricatorImplement[q])*(t.investment[Math.max(0,t.fabricationMP.indexOf(investment))]||1);mana=4*(investment+(mag?t.magnitudeMP[mag]:0));accuracy=Math.floor((mind?.conventional?.INT||10)/20)+(mind?.skills?.accuracy||0);
@@ -344,7 +346,7 @@ function quote(c,rules,id,options={}){
   if(g.config.directFeed)mana-=ext*.75;
   if(options.payload==='red')raw+=intrinsic*.25*mult;else if(options.payload==='blue')accuracy+=2*mult;else if(options.payload==='white')range*=1+.5*mult;else if(options.payload==='black'){raw+=intrinsic*.5*mult;extra.hexMultiplier=2;}else if(options.payload==='green'){extra.strainMultiplier=Math.max(0,1-.5*mult);}else if(options.payload==='healing'){raw=0;status=0;extra.healing=t.healing[q];mana=g.config.directFeed?2:8;}else errors.push('Unsupported ammunition payload');
  }
- const rootMachine=obj(c,rootOf(c,id)),machine=rootMachine.kind==='assembly'?derived(c,rules,rootMachine.id):null;
+ const rootMachine=obj(c,rootOf(c,id)),machine=rootMachine.kind==='assembly'&&rootMachine.config.form!=='weapon'?derived(c,rules,rootMachine.id):null;
  const op=machine?rootMachine.operator||{mode:'manual'}:g.operator||{mode:'manual'},integrated=['occupied','remote','prismind'].includes(op.mode);let integ=integration(mind?(mind.integrationRatio||1)*(machine?.integrationRequirement||d.integrationRequirement):ch.attributes.INT,machine?.integrationRequirement||d.integrationRequirement,d.submodules.includes('assisted-controls')||machine?.submodules.includes('assisted-controls'));
  if(machine){
   if(body&&['vibrodrive','hardlight'].includes(primary)){const governing=body.governing==='DEX'?machine.DEX:body.governing==='Both'?10+E.marginalSTR(machine.STR)+machine.DEX:body.governing==='Either'?Math.max(10+E.marginalSTR(machine.STR),machine.DEX):10+E.marginalSTR(machine.STR);raw=(body.inherentDamage||0)*({lightweight:.75,standard:1,reinforced:1.5}[g.config.physical||'standard'])+governing+trained('damage');}
@@ -366,16 +368,15 @@ function quote(c,rules,id,options={}){
  try{authorize(c,rules,g);const rootId=rootOf(c,id),legal=validation(c,rules,id).concat(rootId!==id?validation(c,rules,rootId):[]);errors.push(...legal.filter(e=>!options.override||!e.includes('safety limiter')));
   if(options.override){const load=machine||d,ratio=Math.max(load.capacityS?load.loadS/load.capacityS:0,load.capacityB?load.loadB/load.capacityB:0),dc=ratio<=1?null:ratio<=1.5?10:ratio<=2?15:Infinity;if(dc!=null){if(!Number.isInteger(options.structureRoll)||options.structureRoll<1||options.structureRoll>20)errors.push('Supply actual flat Structure d20 for deliberate overload');else extra.structure={dc,roll:options.structureRoll,success:options.structureRoll>=dc};}}
  }catch(e){errors.push(e.message);}
- let payment=[];try{const payColor=options.payload?(options.payload==='healing'?'green':options.payload):color;payment=planPayment(c,rules,id,R(mana),payColor==='neutral'?'any':payColor);}catch(e){errors.push(e.message);}
+ let payment=[];try{const payColor=options.payload?(options.payload==='healing'?'green':options.payload):color;payment=planPayment(c,rules,id,R(mana),payColor==='neutral'?'any':payColor,d.primaryId);}catch(e){errors.push(e.message);}
  return {id,options:{...options,actions,investment,magnitude:mag,mode,color},actions,offensive,mana:R(mana),raw:Math.floor(raw),defense:Math.floor(defense),utility:Math.floor(utility),accuracy:R(accuracy),range,ap,kind,status:Math.floor(status),ammo,wire,extra,integration:integ,payment,errors:[...new Set(errors)],legal:!errors.length};
 }
 function payment(c,rules,gadget,plan,multiplier=1){
  const amount=R(sum(plan.map(x=>x.amount)));for(const p of plan){if(p.personal){if(typeof __require==='function')__require('jester').pay(c,p.id,p.amount,rules);else c.resources.mana[p.id].current=R(c.resources.mana[p.id].current-p.amount);continue;}const x=obj(c,p.id);if(x.pool.turn!==tick(c)){x.pool.turn=tick(c);x.pool.spent=0;x.pool.received=0;}x.pool.contents[p.color]=R(x.pool.contents[p.color]-p.amount);x.pool.spent=R(x.pool.spent+p.amount);}
- const root=obj(c,rootOf(c,gadget)),all=childDefs(c,rules,root),filter=all.filter(v=>v.d.id==='hex-filter'&&v.x.hp>0).sort((a,b)=>b.x.quality-a.x.quality)[0],cell=all.find(v=>v.d.id==='hex-cell'&&v.x.hp>0),sourceQ=Math.max(1,...plan.map(p=>p.personal?Math.ceil(derived(c,rules,gadget).quality):obj(c,p.id).quality)),fraction=filter?Math.min(1,Math.max(0,1-(sourceQ-filter.x.quality)/3)):0,total=amount*multiplier,captured=Math.min(total*fraction,cell?Math.max(0,stat(c,rules,cell.x).capacity-(cell.x.storedHex||0)):0),escaped=Math.max(0,Math.ceil(total-captured-1e-9));
- if(cell)cell.x.storedHex=R((cell.x.storedHex||0)+captured);c.orbcraft.environmentalHex=R((c.orbcraft.environmentalHex||0)+escaped);return {paid:amount,captured:R(captured),escaped};
+ const waste=module.exports.routeHex(c,rules,gadget,plan,multiplier);return {paid:amount,...waste};
 }
 function use(c,rules,id,options={}){
- const q=quote(c,rules,id,options);if(!q.legal)throw Error(q.errors.join('; '));const g=obj(c,id),d=derived(c,rules,id),primary=d.primaryId?obj(c,d.primaryId):null;
+ const q=quote(c,rules,id,options);if(!q.legal)throw Error(q.errors.join('; '));const g=obj(c,id),d=derived(c,rules,id,options.componentId),primary=d.primaryId?obj(c,d.primaryId):null;
  const receipt=payment(c,rules,id,q.payment,q.extra.hexMultiplier||1);if(q.extra.machineMP)obj(c,rootOf(c,id)).config.operatedTurn=tick(c);
  if(d.primary==='repulsor'){if(q.options.mode==='charge')primary.chargedUntil=tick(c)+1;else if(q.options.mode==='use'&&primary.chargedUntil>=tick(c)){q.extra.knockdown=true;q.extra.knockdownDefense='d20 + applicable physical-control defense vs 10 + actual Attack, after successful displacement';delete primary.chargedUntil;}}
  if(q.extra.structure&&!q.extra.structure.success){const target=rootOf(c,id),sd=derived(c,rules,target);damage(c,rules,target,Math.ceil(sd.hpMax*.25));spendActions(c,q.actions,q.offensive);log(c,'Overload failed; action and MP spent, 25% intact frame HP lost.');return {...q,receipt,failed:true};}
@@ -446,7 +447,7 @@ function instantiate(c,rules,templateId,{acquisition='owned'}={}){
  for(const original of t.objects){let x;if(original.kind==='component'){x=makeComponent(draft,rules,original.catalogId,original.quality,original.size,original.config,acquisition);x.name=original.name;}else{x=makeContainer(draft,rules,original.kind,original.name,original.size,original.config);if(acquisition==='craft'&&x.config.body)consumeBodyStock(draft,rules,x.config.body,x.config.physical);}
   map[original.id]=x.id;x.operator=clone(original.operator||{mode:'manual',id:c.id});delete x.config.activated;delete x.config.operatedTurn;x.active=false;
  }
- for(const original of t.objects){const x=obj(draft,map[original.id]);x.children=original.children.map(id=>map[id]);if(x.config.targetId)x.config.targetId=map[x.config.targetId]||null;if(original.sources)x.sources=Object.fromEntries(Object.entries(original.sources).map(([key,ids])=>[key,ids.map(id=>map[id]).filter(Boolean)]));}
+ for(const original of t.objects){const x=obj(draft,map[original.id]);x.children=original.children.map(id=>map[id]);if(x.config.targetId)x.config.targetId=map[x.config.targetId]||null;if(original.connections)x.connections=original.connections.map(e=>({...e,from:map[e.from],to:map[e.to]})).filter(e=>e.from&&e.to);if(original.sources)x.sources=Object.fromEntries(Object.entries(original.sources).map(([key,ids])=>[key,ids.map(id=>map[id]).filter(Boolean)]));}
  validateDocument(draft,rules);c.orbcraft=draft.orbcraft;const result=obj(c,map[t.root]);log(c,'Recorded '+acquisition+' template acquisition: '+result.name+'. New parts; empty supplies; no living minds.');return result;
 }
 function consumeBodyStock(c,rules,body,physical='standard'){
@@ -456,9 +457,10 @@ function validateDocument(c,rules){
  if(!c.orbcraft)return c;const o=c.orbcraft;if(o.version!==1||typeof o.objects!=='object'||Array.isArray(o.objects)||Object.keys(o.objects).length>512)throw Error('Invalid Orbcraft inventory');parents(c);const p=parents(c);for(const [id,x] of Object.entries(o.objects)){if(x.id!==id||!['component','gadget','assembly'].includes(x.kind)||typeof x.name!=='string'||!Array.isArray(x.children)||new Set(x.children).size!==x.children.length)throw Error('Invalid equipment graph');if(x.children.some(id=>!o.objects[id]))throw Error('Missing mounted equipment identity');if(x.hp!=null)nonneg(x.hp,'equipment HP');nonneg(x.maxHPLoss,'maximum HP loss');if(!p[id])descendants(c,id);if(x.kind==='component'){const r=stat(c,rules,x);if(x.hp>Math.max(0,r.hp-x.maxHPLoss)+1e-6)throw Error('HP exceeds intact maximum');if(x.pool){if(typeof x.pool.contents!=='object')throw Error('Invalid pool');for(const v of Object.values(x.pool.contents))nonneg(v,'pool');if(sum(Object.values(x.pool.contents))>r.capacity+1e-6)throw Error('Pool capacity exceeded');}}}
  // A graph made entirely of cycles has no roots: explicitly walk every object.
  const minds=new Set();for(const id of Object.keys(o.objects)){descendants(c,id);const x=o.objects[id];if(x.mind){if(minds.has(x.mind.identity)||!Number.isInteger(x.mind.intellect)||x.mind.intellect<1||x.mind.intellect>5||!['prismind','animind'].includes(x.mind.kind))throw Error('Invalid or duplicated singular mind');minds.add(x.mind.identity);}if(x.storedHex!=null)nonneg(x.storedHex,'stored Hex');if(x.deployed!=null)nonneg(x.deployed,'deployed hardware');if(x.charges!=null&&!Number.isInteger(x.charges)||x.charges<0)throw Error('Invalid repair kit charges');}
- nonneg(o.bioMaxLoss,'biological HP loss');nonneg(o.bodilyHex,'bodily Hex');return c;
+ nonneg(o.bioMaxLoss,'biological HP loss');nonneg(o.bodilyHex,'bodily Hex');module.exports.validateNetworks(c,rules);return c;
 }
-function actions(c,rules){const p=parents(c),out=[];for(const x of Object.values(objects(c)))if(x.kind!=='component'&&obj(c,rootOf(c,x.id)).equipped){const d=derived(c,rules,x.id);if(d.primary){const q=quote(c,rules,x.id,{investment:d.primary==='rupture'?2:1,mode:supportedModes(d.primary,d.submodules)[0],anchored:true,connectedMetal:true});if(q.legal)out.push({id:x.id,name:x.name,primary:d.primary,quote:q});}}return out;}
+function actions(c,rules){const out=[];for(const host of Object.values(objects(c)).filter(x=>x.kind!=='component'&&obj(c,rootOf(c,x.id)).equipped)){for(const {x:part,d:definition} of localComponents(c,rules,host).filter(v=>isFunctional(v.d))){const d=derived(c,rules,host.id,part.id),q=quote(c,rules,host.id,{componentId:part.id,investment:d.primary==='rupture'?2:1,mode:supportedModes(d.primary,d.submodules)[0],anchored:true,connectedMetal:true});if(q.legal)out.push({id:host.id,componentId:part.id,name:host.name+' / '+part.name,primary:d.primary,quote:q});}}return out;}
+
 function educate(c,rules,hostId,{intellect,teacher,method='ordinary',skills={},template=null}){
  const host=obj(c,hostId),mind=host.mind;if(!mind)throw Error('A living mind must be born or transferred, not copied from a template');
  if(!Number.isInteger(intellect)||intellect<1||intellect>5)throw Error('Intellect is 1–5');
@@ -511,25 +513,30 @@ function structureCheck(c,rules,id,{kind='sustained',roll,override=false}={}){
  if(dc==null)return {required:false,success:true};if(!override)throw Error('Safety limiter prevents overload; deliberate override required');if(!Number.isInteger(roll)||roll<1||roll>20)throw Error('Flat d20 roll required');const success=roll>=dc;if(!success)damage(c,rules,id,Math.ceil(d.hpMax*.25));return {required:true,success,dc,roll};
 }
 function isHardlight(id){return ['hardlight','hardlight-armor','hardlight-shield'].includes(id);}
-function hardlightArmor(c,rules,g){const p=localComponents(c,rules,g).find(v=>v.d.id==='hardlight-armor');if(!p)return 0;const cl=g.config.projectionClass||'medium',shape=rules.equipmentCatalogue.find(x=>x.category==='armor'&&x.material==='Boughsteel'&&x.handling?.toLowerCase()===cl);return shape?.armor[Math.min(5,p.x.quality)-1]??catalog(rules).tables.plating.boughsteel[cl][p.x.quality];}
-function hardlightShieldMax(c,rules,g){const p=localComponents(c,rules,g).find(v=>v.d.id==='hardlight-shield'||v.d.id==='hardlight');if(!p)return 0;return Math.floor(catalog(rules).tables.frameHP[p.x.quality]/((g.config.projectionClass||'medium')==='heavy'?3:6));}
-function projectionRate(c,rules,g){const d=derived(c,rules,g.id);let rate=d.mana;if(isHardlight(d.primary))rate*=({light:.75,medium:1,heavy:1.5}[g.config.projectionClass||'medium']);if(d.primary==='barrier'&&d.submodules.includes('dual-field-emitter'))rate*=2;return R(rate);}
+function hardlightArmor(c,rules,g,componentId=null){const p=localComponents(c,rules,g).find(v=>v.d.id==='hardlight-armor'&&(!componentId||v.x.id===componentId));if(!p)return 0;const cl=g.config.projectionClass||'medium',shape=rules.equipmentCatalogue.find(x=>x.category==='armor'&&x.material==='Boughsteel'&&x.handling?.toLowerCase()===cl);return shape?.armor[Math.min(5,p.x.quality)-1]??catalog(rules).tables.plating.boughsteel[cl][p.x.quality];}
+
+function hardlightShieldMax(c,rules,g,componentId=null){const p=localComponents(c,rules,g).find(v=>(v.d.id==='hardlight-shield'||v.d.id==='hardlight')&&(!componentId||v.x.id===componentId));if(!p)return 0;return Math.floor(catalog(rules).tables.frameHP[p.x.quality]/((g.config.projectionClass||'medium')==='heavy'?3:6));}
+
+function projectionRate(c,rules,g,componentId=null){const d=derived(c,rules,g.id,componentId);let rate=d.mana;if(isHardlight(d.primary))rate*=({light:.75,medium:1,heavy:1.5}[g.config.projectionClass||'medium']);if(d.primary==='barrier'&&d.submodules.includes('dual-field-emitter'))rate*=2;return R(rate);}
+
 function upkeepProjections(c,rules,onlyId=null){
- const receipts=[];for(const g of Object.values(objects(c)).filter(x=>x.kind==='gadget'&&(!onlyId||x.id===onlyId))){const d=derived(c,rules,g.id);if(!(d.primary==='barrier'||isHardlight(d.primary)))continue;const p=obj(c,d.primaryId);if(!p.active||!obj(c,rootOf(c,g.id)).equipped)continue;
-  try{if(g.config.connection===false)throw Error('Projection path broken');if(p.paidTurn!==tick(c)){const plan=planPayment(c,rules,g.id,projectionRate(c,rules,g),'any');receipts.push(payment(c,rules,g.id,plan));p.paidTurn=tick(c);}if((d.primary==='hardlight-shield'||d.primary==='hardlight'&&g.config.shieldMode)&&p.renewedTurn!==tick(c)){p.projectedHP=hardlightShieldMax(c,rules,g);p.renewedTurn=tick(c);}}
-  catch(e){p.active=false;log(c,g.name+' ended: '+e.message);}
+ const receipts=[];for(const g of Object.values(objects(c)).filter(x=>x.kind!=='component'&&(!onlyId||x.id===onlyId)))for(const {x:p,d:definition} of localComponents(c,rules,g).filter(v=>v.d.id==='barrier'||isHardlight(v.d.id))){if(!p.active||!obj(c,rootOf(c,g.id)).equipped)continue;
+  try{if(g.config.connection===false)throw Error('Projection path broken');if(p.paidTurn!==tick(c)){const plan=planPayment(c,rules,g.id,projectionRate(c,rules,g,p.id),'any',p.id);receipts.push(payment(c,rules,g.id,plan));p.paidTurn=tick(c);}if((p.catalogId==='hardlight-shield'||p.catalogId==='hardlight'&&g.config.shieldMode)&&p.renewedTurn!==tick(c)){p.projectedHP=hardlightShieldMax(c,rules,g,p.id);p.renewedTurn=tick(c);}}
+  catch(e){p.active=false;log(c,g.name+' / '+p.name+' ended: '+e.message);}
  }return receipts;
 }
+
 function activateProjectors(c,rules,id,{deactivate=false}={}){
- const draft=clone(c),root=obj(draft,id),gs=descendants(draft,id).filter(x=>x.kind==='gadget'&&isHardlight(derived(draft,rules,x.id).primary));if(!gs.length)throw Error('No installed Hardlight projectors');spendActions(draft,1);
- for(const g of gs){const d=derived(draft,rules,g.id),p=obj(draft,d.primaryId);if(deactivate){p.active=false;continue;}const plan=p.paidTurn===tick(draft)?[]:planPayment(draft,rules,g.id,projectionRate(draft,rules,g),'any');payment(draft,rules,g.id,plan);p.active=true;p.paidTurn=tick(draft);if((d.primary==='hardlight-shield'||g.config.shieldMode)&&p.renewedTurn!==tick(draft)){p.projectedHP=hardlightShieldMax(draft,rules,g);p.renewedTurn=tick(draft);}}
- Object.assign(c,draft);return gs.map(g=>g.id);
+ const draft=clone(c),contexts=[];for(const g of descendants(draft,id).filter(x=>x.kind!=='component'))for(const {x:p,d} of localComponents(draft,rules,g))if(isHardlight(d.id))contexts.push({g,p});if(!contexts.length)throw Error('No installed Hardlight projectors');spendActions(draft,1);
+ for(const {g,p} of contexts){if(deactivate){p.active=false;continue;}const plan=p.paidTurn===tick(draft)?[]:planPayment(draft,rules,g.id,projectionRate(draft,rules,g,p.id),'any',p.id);payment(draft,rules,g.id,plan);p.active=true;p.paidTurn=tick(draft);if((p.catalogId==='hardlight-shield'||g.config.shieldMode)&&p.renewedTurn!==tick(draft)){p.projectedHP=hardlightShieldMax(draft,rules,g,p.id);p.renewedTurn=tick(draft);}}
+ c.orbcraft=draft.orbcraft;c.combat=draft.combat;c.resources=draft.resources;return {activated:contexts.length,deactivate};
 }
-function interceptBarrier(c,rules,id,{damage:raw=0,buildup=0,type='physical',crosses=true}={}){
- nonneg(raw,'incoming damage');nonneg(buildup,'incoming buildup');const g=obj(c,id),d=derived(c,rules,id),p=obj(c,d.primaryId);if(d.primary!=='barrier'||!p.active||!crosses)return {damage:raw,buildup,intercepted:false};const mode=d.submodules.includes('dual-field-emitter')?'dual':g.config.barrierMode||'kinetic';if(mode!=='dual'&&(mode==='kinetic')!==(type==='physical'))return {damage:raw,buildup,intercepted:false};
- try{const plan=planPayment(c,rules,id,projectionRate(c,rules,g),'any'),receipt=payment(c,rules,id,plan);return {damage:Math.max(0,raw-d.defense),buildup:Math.max(0,buildup-d.defense),BR:d.defense,receipt,intercepted:true};}catch(e){return {damage:raw,buildup,intercepted:false,reason:e.message};}
+
+function interceptBarrier(c,rules,id,{damage:raw=0,buildup=0,type='physical',crosses=true,componentId=null}={}){
+ nonneg(raw,'incoming damage');nonneg(buildup,'incoming buildup');const g=obj(c,id),d=derived(c,rules,id,componentId),p=obj(c,d.primaryId);if(d.primary!=='barrier'||!p.active||!crosses)return {damage:raw,buildup,intercepted:false};const mode=d.submodules.includes('dual-field-emitter')?'dual':g.config.barrierMode||'kinetic';if(mode!=='dual'&&(mode==='kinetic')!==(type==='physical'))return {damage:raw,buildup,intercepted:false};
+ try{const plan=planPayment(c,rules,id,projectionRate(c,rules,g,componentId),'any',componentId),receipt=payment(c,rules,id,plan);return {damage:Math.max(0,raw-d.defense),buildup:Math.max(0,buildup-d.defense),BR:d.defense,receipt,intercepted:true};}catch(e){return {damage:raw,buildup,intercepted:false,reason:e.message};}
 }
-function blockHardlight(c,rules,id,amount){nonneg(amount,'blocked damage');const g=obj(c,id),d=derived(c,rules,id),p=obj(c,d.primaryId);if(!p.active||!(d.primary==='hardlight-shield'||d.primary==='hardlight'&&g.config.shieldMode))throw Error('Active Hardlight shield required');const blocked=Math.min(amount,p.projectedHP||0);p.projectedHP-=blocked;return {blocked,overflow:amount-blocked,remaining:p.projectedHP};}
+function blockHardlight(c,rules,id,amount,componentId=null){nonneg(amount,'blocked damage');const g=obj(c,id),d=derived(c,rules,id,componentId),p=obj(c,d.primaryId);if(!p.active||!(d.primary==='hardlight-shield'||d.primary==='hardlight'&&g.config.shieldMode))throw Error('Active Hardlight shield required');const blocked=Math.min(amount,p.projectedHP||0);p.projectedHP-=blocked;return {blocked,overflow:amount-blocked,remaining:p.projectedHP};}
 function equippedCybers(c,rules){return Object.values(objects(c)).filter(x=>x.kind!=='component'&&x.equipped&&!parents(c)[x.id]).flatMap(g=>childDefs(c,rules,g).filter(v=>v.d.category==='cybernetic'&&v.x.hp>0).map(v=>({...v,host:g})));}
 function cyberneticIssues(c,rules){const cs=equippedCybers(c,rules),seen=new Set(),issues=[];for(const {x,d} of cs){const key=d.id+(['replacement-limb','replacement-organ','sensory-augment'].includes(d.id)?':'+(x.config.anatomy||'unspecified'):'');if(seen.has(key))issues.push('Duplicate cybernetic anatomy: '+d.name);seen.add(key);}if(seen.has('reinforced-skeleton')&&seen.has('lightweight-skeleton'))issues.push('Reinforced and lightweight skeletons are anatomically exclusive');return issues;}
 function activateCybernetic(c,rules,id,{active=true}={}){const x=obj(c,id),host=obj(c,parents(c)[id]);if(!['wired-reflexes','synthetic-musculature'].includes(x.catalogId)||x.catalogId==='wired-reflexes'&&x.quality<3)throw Error('This implant has no eligible powered mode');if(active){const plan=planPayment(c,rules,host.id,1,'any');spendActions(c,1);payment(c,rules,host.id,plan);}else spendActions(c,1);x.active=active;x.paidTurn=tick(c);return active;}
@@ -601,7 +608,7 @@ function configureComponent(c,rules,id,config){
  const options=designOptions(rules,x);if(options.length&&config.design&&!options.some(v=>v.id===config.design))throw Error('Unsupported construction mode');
  if(def(rules,x.catalogId).category==='submodule'&&parents(c)[id]){const host=obj(c,parents(c)[id]),targets=submoduleTargets(c,rules,host,x.catalogId);if(!targets.some(v=>v.id===config.targetId&&v.quality===x.quality))throw Error('Choose a compatible target of matching Quality');if(localComponents(c,rules,host).some(v=>v.x.id!==id&&v.d.id===x.catalogId&&v.x.config.targetId===config.targetId))throw Error('Only one submodule of this type per target');}
  const before=x.config;x.config=clone(config);
- try{const s=stat(c,rules,x);if(x.pool&&sum(Object.values(x.pool.contents))>(s.capacity||0)+1e-6)throw Error('Transfer or spend excess stored mana before reducing capacity');x.hp=Math.min(x.hp,Math.max(0,s.hp-x.maxHPLoss));}
+ try{const s=stat(c,rules,x);if(x.pool&&sum(Object.values(x.pool.contents))>(s.capacity||0)+1e-6)throw Error('Transfer or spend excess stored mana before reducing capacity');x.hp=Math.min(x.hp,Math.max(0,s.hp-x.maxHPLoss));if(['frame','structure'].includes(def(rules,x.catalogId).category))x.materials={[config.material||'Boughsteel']:1};}
  catch(e){x.config=before;throw e;}
  return x;
 }
@@ -767,3 +774,5 @@ function describeConstruction(c,rules,id){
 
 module.exports={autoCombatCost,unlocked,submoduleTargets,effectiveConfig,designOptions,configureComponent,applyVehicleMode,componentPurpose,describeComponent,describeConstruction,configure,catalog,def,rank,consumeBodyStock,migrate,objects,obj,descendants,parents,rootOf,ancestors,stat,makeComponent,makeContainer,mount,unmount,remove,compatibleSubmodule,mountCount,mountLimit,derived,validation,integration,equipmentView,applyStats,sourceCandidates,assignSources,planPayment,quote,use,spendActions,advance,refill,transfer,grenadeProfile,loadGrenade,toggleSoftening,damage,repair,salvage,template,instantiate,validateDocument,actions,recordMind,educate,transferMind,fuseMinds,biologicalRepair,fieldStrip,stability,structureCheck,exportEngineering,supportedModes,linkMachine,operateMachine,activeGuardMachine,hardlightArmor,hardlightShieldMax,projectionRate,upkeepProjections,activateProjectors,interceptBarrier,blockHardlight,equippedCybers,cyberneticIssues,activateCybernetic,upkeepCybernetics,serviceCybernetics,mortalReserveDamage,loadAutoinjector,useAutoinjector};
 
+
+Object.assign(module.exports,(typeof __require==='function'?__require('orbcraft-graph'):require('./orbcraft-graph.js'))(module.exports,{calculate:(c,rules)=>getE().calculate(c,rules)}));

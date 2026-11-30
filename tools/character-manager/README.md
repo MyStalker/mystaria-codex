@@ -1,5 +1,15 @@
 # Mystaria Character Manager — Orbcraft expansion
 
+Revision `2026-11-29.graph.4` adds the connected construction chart. Select a construction in **Crafting > Build & equip**. The Frame/body anchors the chart; function modules are red, Codexes blue, Hex handling purple, plating white, and support types have their own accents. The large background symbol can be changed with **Appearance** (gun, sword, glove, suit, mecha or industrial mecha).
+
+Click any part for its explanation, construction/material choices, compatible submodules and connections. All Orbcraft choice menus use button-style choices, with search for long lists, rather than dropdowns. **Add component** installs directly into the selected construction. Adding another primary function promotes a single-function housing to an assembly while retaining its identity; slot counts, physical support and real action/resource limits still apply. **Slot existing gadget / part** mounts the original complete item with its condition and reserves.
+
+The connection editor links Codexes to individual functions and **Codex > Hex Filter > Hex-Cell** waste paths. Sources, filters and cells can be shared or dedicated. Capture uses the actual paid source Quality and available connected cell space; extra paths never duplicate particles. Legacy constructions retain inferred equivalent connections until explicitly edited. Graph views do not mutate old saves.
+
+Warnings explain missing suggested hardware, missing required parts, overload, incompatible mana, empty stores and insufficient discharge. Clicking a warning opens the responsible part, refilling, connections or component selection. Bars show actual available machine ratings and hide inapplicable ones. Examples include this graph in read-only inspection.
+
+**Delete construction** is a red button with an in-app Cancel/Delete choice. It can remove the complete record and contents or remove only the housing while keeping parts. It refunds no Gems or resources. Frame/Structure material choices include Boughsteel, Springsteel, Adamantite, Reprise Bronze and Skyvein. Skyvein's exact uplift completion is explicitly provisional; gravity and physical inertia remain separate.
+
 Open `dist/Mystaria-Character-Manager-Orbcraft.html` in a current browser. It is self-contained and works offline; no server or installation is required. Existing Warlock/Jester profiles, JSON backups, progression, inventory, Spell Workshop, portraits and shared-storage code remain in the original application.
 
 Choose **Unlock Orbcraft** to activate the grey **Crafting** sidebar tab. Learning Fabrication I from **Edit Mode > Crafts & upgrades** also unlocks it, at the existing 5 SP cost. The unlock button itself makes no purchase. Create a Gadget, acquire a primary and its supporting parts, and inspect its live construction checks. Create an Assembly to mount existing Gadgets and extra Codexes. Select each Gadget to assign dedicated/shared sources.

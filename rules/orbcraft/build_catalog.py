@@ -215,6 +215,12 @@ data=dict(version=VERSION,canonCommit='453e52e483f7e78bd6be5047a0c4d5f7ac573899'
  status='playable provisional completion; existing author-approved profiles preserved',
  sizes=SIZES,sizeScale=SIZE,qualityFactor=QF,handheldWeightFactor=WQ,power=POWER,accuracy=ACCURACY,
  skills=skills,components=components,
+ constructionMaterials=[
+  dict(id='Boughsteel',name='Boughsteel',frameHP=1,weight=1,sustained=1,burst=1,description='Balanced standard construction.'),
+  dict(id='Springsteel',name='Springsteel',frameHP=.8,weight=.8,sustained=1,burst=2,description='Lighter and less durable; strong tolerance for sudden structural forces.'),
+  dict(id='Adamantite',name='Adamantite',frameHP=2,weight=2.5,sustained=2,burst=2,description='Twice the frame durability and structural capacity, at two-and-a-half times the material Weight.',frameDescription='Twice the Frame HP for 2.5 times its physical Weight. Changing the Frame alone does not add Structure capacity.',structureDescription='Twice the steady and sudden-force capacity for 2.5 times the Structure Weight.'),
+  dict(id='Reprise Bronze',name='Reprise Bronze',frameHP=.75,weight=1,sustained=.75,burst=.75,description='Flexible construction with reduced durability/capacity. Purpose-built collapsing machinery is a separate design requirement.'),
+  dict(id='Skyvein',name='Skyvein',frameHP=.6,weight=1,sustained=.75,burst=.75,gravity=-.5,provisional=True,description='Retains physical mass and inertia. Nourished material supplies negative gravitational Weight. Physical mass x1 and net gravity x-0.5 are provisional calibration; HP/capacity follow the approved material factors.',frameDescription='60% of reference Frame HP. Nourished material reduces gravitational burden, while physical inertia remains. Physical mass x1 and net gravity x-0.5 are explicitly provisional.',structureDescription='75% of reference steady and sudden-force capacity; nourished uplift does not erase inertia or supply automatic flight. Uplift calibration remains provisional.')],
  tables=dict(mounts=[0,1,2,4,8,16],magnitudeMP=[1,2,4,10,30,60],
   barrierRange=[10,30,60,90,5280],hardlightRange=[2.5,5,10,20,40],
   fabricationMP=[1,2,4,8,12,20],investment=[1,1.25,1.5,2,2.5,3],fabricatorImplement=[0,10,20,35,50,65,80],
