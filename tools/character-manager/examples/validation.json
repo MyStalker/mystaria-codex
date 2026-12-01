@@ -1,0 +1,282 @@
+[
+  {
+    "name": "Entry-level Kobold engineer",
+    "level": 1,
+    "unspentSP": 1,
+    "unspentStats": 0,
+    "hp": 127,
+    "roots": [
+      {
+        "name": "omniwrench",
+        "weight": 3.1,
+        "mounts": 1,
+        "mountLimit": 1,
+        "loadS": 3.1,
+        "capacityS": 4,
+        "loadB": 3.1,
+        "capacityB": 4,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Technological marksman",
+    "level": 25,
+    "unspentSP": 54,
+    "unspentStats": 0,
+    "hp": 147,
+    "roots": [
+      {
+        "name": "laser",
+        "weight": 8.525,
+        "mounts": 1,
+        "mountLimit": 2,
+        "loadS": 3.525,
+        "capacityS": 6,
+        "loadB": 3.525,
+        "capacityB": 6,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Multipurpose Fabricator specialist",
+    "level": 100,
+    "unspentSP": 149,
+    "unspentStats": 0,
+    "hp": 287,
+    "roots": [
+      {
+        "name": "Six-mode Fabricator",
+        "weight": 37.6,
+        "mounts": 6,
+        "mountLimit": 16,
+        "loadS": 37.6,
+        "capacityS": 48,
+        "loadB": 37.6,
+        "capacityB": 48,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Screws & Wirecraft specialist",
+    "level": 50,
+    "unspentSP": 89,
+    "unspentStats": 0,
+    "hp": 207,
+    "roots": [
+      {
+        "name": "Threaded engineering rig",
+        "weight": 19.4,
+        "mounts": 2,
+        "mountLimit": 4,
+        "loadS": 19.4,
+        "capacityS": 32,
+        "loadB": 19.4,
+        "capacityB": 32,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Battlefield scavenger",
+    "level": 25,
+    "unspentSP": 54,
+    "unspentStats": 0,
+    "hp": 187,
+    "roots": [
+      {
+        "name": "Scavenger rig",
+        "weight": 14.3,
+        "mounts": 1,
+        "mountLimit": 2,
+        "loadS": 14.3,
+        "capacityS": 24,
+        "loadB": 14.3,
+        "capacityB": 24,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Cybernetic warrior",
+    "level": 50,
+    "unspentSP": 84,
+    "unspentStats": 0,
+    "hp": 278,
+    "roots": [
+      {
+        "name": "Warrior cybernetics",
+        "weight": 4,
+        "mounts": 0,
+        "mountLimit": 4,
+        "loadS": 0,
+        "capacityS": 8,
+        "loadB": 0,
+        "capacityB": 8,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Hybrid dermal armor user",
+    "level": 75,
+    "unspentSP": 124,
+    "unspentStats": 0,
+    "hp": 370,
+    "roots": [
+      {
+        "name": "Hybrid dermal protection",
+        "weight": 81.3125,
+        "mounts": 0,
+        "mountLimit": 8,
+        "loadS": 1.25,
+        "capacityS": 10,
+        "loadB": 1.25,
+        "capacityB": 10,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Prismind engineer",
+    "level": 50,
+    "unspentSP": 79,
+    "unspentStats": 0,
+    "hp": 207,
+    "roots": [
+      {
+        "name": "Prismind workshop",
+        "weight": 16.9,
+        "mounts": 1,
+        "mountLimit": 4,
+        "loadS": 16.9,
+        "capacityS": 32,
+        "loadB": 16.9,
+        "capacityB": 32,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Animind researcher",
+    "level": 100,
+    "unspentSP": 154,
+    "unspentStats": 0,
+    "hp": 287,
+    "roots": [
+      {
+        "name": "anima projector",
+        "weight": 8.8,
+        "mounts": 1,
+        "mountLimit": 16,
+        "loadS": 8.8,
+        "capacityS": 12,
+        "loadB": 8.8,
+        "capacityB": 12,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Autonomous drone operator",
+    "level": 50,
+    "unspentSP": 84,
+    "unspentStats": 0,
+    "hp": 247,
+    "roots": [
+      {
+        "name": "Autonomous field drone",
+        "weight": 115.8,
+        "mounts": 1,
+        "mountLimit": 4,
+        "loadS": 206.8,
+        "capacityS": 256,
+        "loadB": 206.8,
+        "capacityB": 256,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Powered armor user",
+    "level": 50,
+    "unspentSP": 99,
+    "unspentStats": 0,
+    "hp": 267,
+    "roots": [
+      {
+        "name": "Powered armor",
+        "weight": 40.4,
+        "mounts": 1,
+        "mountLimit": 4,
+        "loadS": 61.9,
+        "capacityS": 64,
+        "loadB": 61.9,
+        "capacityB": 64,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Piloted mecha engineer",
+    "level": 75,
+    "unspentSP": 144,
+    "unspentStats": 0,
+    "hp": 267,
+    "roots": [
+      {
+        "name": "Piloted mecha",
+        "weight": 131.375,
+        "mounts": 1,
+        "mountLimit": 8,
+        "loadS": 186.375,
+        "capacityS": 320,
+        "loadB": 186.375,
+        "capacityB": 320,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Autonomous mecha engineer",
+    "level": 100,
+    "unspentSP": 174,
+    "unspentStats": 0,
+    "hp": 325,
+    "roots": [
+      {
+        "name": "Autonomous mecha",
+        "weight": 153.7,
+        "mounts": 1,
+        "mountLimit": 16,
+        "loadS": 221.7,
+        "capacityS": 384,
+        "loadB": 221.7,
+        "capacityB": 384,
+        "validation": []
+      }
+    ]
+  },
+  {
+    "name": "Multiple mounted gadgets & Codexes",
+    "level": 50,
+    "unspentSP": 99,
+    "unspentStats": 0,
+    "hp": 247,
+    "roots": [
+      {
+        "name": "Modular utility vehicle",
+        "weight": 102.3,
+        "mounts": 3,
+        "mountLimit": 4,
+        "loadS": 134.3,
+        "capacityS": 256,
+        "loadB": 134.3,
+        "capacityB": 256,
+        "validation": []
+      }
+    ]
+  }
+]

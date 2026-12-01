@@ -1,0 +1,7 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const elements=new Map();function node(id){if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',className:'',style:{},dataset:{},open:false,setAttribute(){},querySelector(){return null},querySelectorAll(){return[]}});return elements.get(id);}
+const document={documentElement:{dataset:{}},querySelector:s=>['#app','#save-state','#toast','#modal','#modal-content'].includes(s)?node(s):null,getElementById(){return null},addEventListener(){}};
+const memory=new Map(),localStorage={getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)};
+const ctx=vm.createContext({window:{addEventListener(){},scrollTo(){}},document,localStorage,navigator:{locks:{request:async(key,fn)=>await fn()}},structuredClone,crypto:require('node:crypto').webcrypto,console,FormData,HTMLDetailsElement:class{},setTimeout:()=>1,setInterval:()=>1,clearInterval(){},clearTimeout(){},Event,URL,Blob});
+const script=fs.readFileSync(require('path').join(__dirname,'../../dist/manager-script.js'),'utf8').replace('cache=new BrowserCache()','cache=new MemoryCache()');
+Promise.resolve(vm.runInContext(script,ctx)).then(()=>{assert.match(node('#app').innerHTML,/Veridian/);assert.doesNotMatch(node('#app').innerHTML,/chronicle could not open/);assert.match(node('#save-state').textContent,/Saved on this device/);assert.equal(document.documentElement.dataset.theme,'harlequin');console.log('PASS Complete application startup with in-memory browser services');}).catch(e=>{console.error(e);process.exitCode=1});
