@@ -16,6 +16,7 @@ Choose a tradition for what you want to do and who your character is. Knowing a 
 | **Veilcraft / Witchcraft** | Corvyn | Living Ink and teaching/borrowed casting through Starspawn Witchbonds. |
 | **Orbcraft / Mirrorcraft** | Kobold traditions | Magical interfaces, light-borne information, and engineering. |
 | **Wetcraft** | Nymbrin | Elixirs, venoms, ordnance, reshaping, recomposition, and living transmutation. |
+| **Lovecraft** | Chyrin tradition, learnable by others | Potions, environmental bombs, poisons and alternative delivery. |
 | **Wyrmcraft** | Drakyn | Sorcery metamagic across five disciplines. |
 | **Mnemonic Arts** | Qualified memory specialists | Recording, cutting, receiving, and safeguarding Echoes. |
 
@@ -349,3 +350,7 @@ Imperial accelerator firearms use lifetime Matter Cores instead of tracked ordin
 ### Imperial firearm configurations and ordnance families
 
 Imperial Field Modulator configurations vary in inherent output, native fuel and Weight or Handling requirements. Pistols and SMGs are economical; battle rifles and shotguns emphasize damage; snipers emphasize individual attacks; miniguns require automatic fire. Grenade launchers remain distinct from reusable mana-powered Rupture Emitters: Auxiliary (one ready grenade, 60 ft), Dedicated (one, 120 ft), Repeating (four, 90 ft). Fire a ready grenade or reload one position for one action; the grenade is consumed and retains its own damage and Accuracy. Rupture Pistol, Launcher, Cannon and Siege Emitter instead project area effects using mana, with hardware-defined output. Full construction profiles remain table questions.
+
+## Lovecraft
+
+Biochemistry, Exochemistry and Toxochemistry unlock Quality I–V products; Delivery unlocks Gastronomy, Aerosol, Encapsulation, Symbiosis and Mutagen. Ingredient refinement processes unlock with overall mastery rather than separate SP. Perfect balance improves scalable potency by 50%; matching-tier casks can add another 50% over sixteen days, additively. Preparation does not increase a potion's base Toxicity. Gastronomy allows one meal bonus alongside potions; eat within an hour of cooking, ten minutes to eat, one-hour cooldown. Lovefeeding can be learned by others, while Chyrin require love for survival. Feeding a grappled opponent requires a further Technique check, drains eligible available MP for ten-minute nonstacking Afterglow, incapacitates the donor for ten minutes and leaves them at 1 HP. Horde gives none, Minion half, Henchman full. Chyrin can transfer Afterglow by direct kiss without extending its timer, or turn it into honey for nourishment only. Exact recipes, mastery thresholds and numerical calibration remain table questions.

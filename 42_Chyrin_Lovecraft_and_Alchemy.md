@@ -1,0 +1,70 @@
+# Chyrin Lovecraft and Alchemy
+December 1, 2026. Author-approved framework and working numerical candidates. The latest explicit author corrections control. This is the new Chyrin potion discipline formerly called Wetcraft in the Chyrin discussion; do not globally rename the separate established Nymbrin Wetcraft/transmutation tradition. Chyrin species details beyond the decisions recorded here require their own reconciliation.
+
+## Approved core: Toxicity
+Track active Toxicity (each ongoing potion effect has its own contribution) and residual Toxicity (instant effects). Effective Toxicity T=max(0, active+residual−Afterglow). Use ordinary effective status HP H (current ordinary HP, Hero floor 25% maximum ordinary HP unless explicitly revised). Toxicity is a named exception to the normal three-round buildup and no-spontaneous-escalation rules: it persists and dynamically reevaluates severity as HP changes. Below H: tolerated. At H: Toxicity I; newly gained Toxicity causes immediate ordinary HP damage at 50% coefficient. At 2H: Toxicity II retains I and deals max(0,T−2H) ordinary HP damage at end of each turn. Toxicity damage bypasses Shimmer Guard. Potions still work at any severity; no additional Pressure Points, no forced rejection cap. Full-dose vs excess-only triggering, resolution order, rounding, exact knockout interaction, and whether Afterglow suppresses immediate damage as well as threshold calculation remain to formalize (prototype used full triggering dose and post-restoration HP). No artificial hard cap.
+Instant effects leave residue cleared only by qualifying rest/sleep, not ordinary Cleanse. Ordinary ongoing effects last while their active contribution persists, expire by sleep, and their active Toxicity ends with them. Special Mutagen recipes may persist through sleep. Cleansing active Toxicity can dispel its associated effects; newest-first Purgation, oldest-first Bloodwash. Partial-removal granularity remains open. Ordinary magical healing baseline residual Toxicity is half actual HP restored; crafted healing potion Toxicity is half its unmodified base healing, not its balance/fermentation-modified healing. Poor and perfect products of the same base recipe/Quality generate the same Toxicity. Overhealing handling for crafted potions remains open; full-dose charge was suggested. Symbiosis may improve healing efficiency. Existing mana potion base restoration 5/10/20/40/80 MP remains; translate old percentage mana restoration Toxicity into new point system later. This supersedes old wound-based Toxicity thresholds and +20 percentage-point wound healing schedule for HP-era ordinary healing; legacy special scar treatment conversion remains open. Draw/drink action costs remain one each.
+
+## Approved Lovefeeding and Afterglow
+Lovefeeding is learned through Lovecraft by any eligible race, while Chyrin require love to survive. Feeding may be performed offensively on a grappled opponent with an additional Technique check; willing allies may be donors. Donor is incapacitated for ten minutes and left at 1 HP afterward. Drain actual available mana equal to amount absorbed. Existing threat bands: Horde gives zero, Minion half available MP, Henchman full available MP; Elite/Boss full is the accepted working proposal, subject to lawful delivery. No automatic new grapple or action waiver; exact check/action details open. Each Afterglow point offsets one Toxicity. Afterglow lasts ten minutes; new application replaces old, never stacks (even if smaller). No ramping accumulation across fights. Chyrin may expel love as honey before expiration; consumed honey provides nourishment only, not Afterglow. Direct kiss can transfer actual Afterglow without duplication, original expiry retained; transferred status also obeys replacement. Exact splitting, costs and donor repeat restrictions open. Warlock Mana Harvest skill of the same name is a separate referent.
+
+## Approved discipline architecture
+Four SP trees: Biochemistry (bodily potions), Exochemistry (bombs, thrown/environmental potions), Toxochemistry (offensive poisons), each ranks I–V unlock corresponding product Quality and increasingly exotic recipe access. Delivery ranks I Gastronomy, II Aerosol, III Encapsulation, IV Symbiosis, V Mutagen. Existing ordinary universal rank gates and costs are not altered; exact Lovecraft SP/mastery thresholds unresolved. Do not add a paid Refinement or Brewing tree. Refinements unlock automatically as overall alchemy mastery increases.
+Gastronomy cooks managmins into dishes, works with almost any effect including healing and Phoenix, one active meal bonus at a time, may stack with potion bonus, must be eaten within one hour of preparation, eating takes ten minutes, one-hour cooldown. Ordinary Toxicity still applies unless specified. Aerosol trades per-target potency for area coverage. Encapsulation includes rockets, mines, syringes and other mechanical delivery, conditional activation candidate; use actual delivery hardware/action rules. Symbiosis delivers compatible effects gradually (e.g. Healing/Mana), improved Toxicity efficiency; no separate Regeneration/Clarity potion. Mutagen enables persistent potions surviving sleep, not most instant effects. Exact delivery coefficients and compatibility open.
+
+## Refinement Arts (approved concepts; exact math pending)
+Raw ingredients become extracts through processes. Purification removes selected mana by percentage of total ingredient mana, with roughly half that loss in other colors (per-color versus pooled loss to confirm). Concentration increases mana while reducing highest mana color; once per ingredient, +1 hour processing time. Dilution reduces every color proportionally. Fermentation ages finished potions in appropriate casks. Subtraction consumes one ingredient to subtract its color quantities from another (floor zero candidate); once per ingredient. Fusion adds two ingredients' color quantities; each ingredient may fuse once. Track constituent history to prevent unlimited chaining; exact rules pending. Additional hour for other processes and bypass via suitable lab equipment are desired direction, exact times/equipment open. No separate SP cost. Earlier suggested coefficients, unlock order and ingredient caps are not approved. Concentration must not generate infinite power. Ingredient availability should vary by biome and region; naturally complementary ingredients are valuable.
+Five colors red/blue/green/white/black; managmins and mana interchangeable in potion recipes, not a grant of personal MP. Ideal recipe composition and total mana requirements to be developed.
+
+## Balance and fermentation
+Perfectly balanced product target +50% scalable effect, additive with fermentation. Casks of Quality I–V can handle potions up to their corresponding Quality; all can ferment up to 16 days for +50% potency. Combined +100% (2x base). Linear aging proposal: bonus=0.5*min(days,16)/16. No repeated cask reset or ruined-potion rescue proposed. Poorly balanced and excellent same-base products cost the same Toxicity (including healing); better brewing improves efficiency. Categorical abilities need not scale, never bypass rank unlocks or hard caps.
+Working balance candidates (not finalized, reconcile with Potionomics): total variation deviation=half sum absolute percentage-point color ratio differences. Exact=+50%, >0–5%=+25%, >5–10%=0, >10–20%=−25%, >20–30%=−50%, >30%=ruined. Effect=base*(1+B+F). Rounding and absolute mana minimums open.
+
+## Biochemistry catalogue
+Author broadly accepted first numerical pass as about right factoring balance/fermentation; the following are WORKING BASELINES for calibration, not validated simulation outputs. Explicit corrections override them. All effects flat where practicable; if effect scales with user stat, matching Toxicity should scale. Ordinary QV recipes require sufficient managmins, not necessarily rare named reagents; five exotic rank V families require specific rarest ingredients in Mystaria as well. No prices or mana recipes approved.
+| Rank I family | QI | QII | QIII | QIV | QV |
+|---|---:|---:|---:|---:|---:|
+| Healing HP |20|50|100|150|200|
+| Mana MP (existing approved base)|5|10|20|40|80|
+| Might STR, Finesse DEX, Wisdom INT, Fortitude END, Precision SKL, Swiftness SPD (each)|3|6|10|14|18|
+| Purgation (newest active first), Antidote (poison buildup), each|20|50|100|150|200|
+Attribute ladder mirrors Mixed enchantments; perfect fully aged matches Blank. No identical ordinary potion effect stacking proposed; meals exception. Attribute changes do not grant advancement points.
+| Rank II family | QII | QIII | QIV | QV |
+|---|---:|---:|---:|---:|
+| Stoneskin AR / Spellskin MR (each)|10|20|30|40|
+| Vigor maximum HP|25|50|75|100|
+| Deepwell maximum MP|5|10|15|20|
+| Surefoot defensive displacement/trip Technique|2|3|4|5|
+| Catseye Perception|4|6|8|10|
+| Catseye smoke/fog penalty reduction|2|4|6|8|
+| Gills swim speed relative to land|50%|75%|100%|150%|
+| Elemental Resistance one selected status buildup reduction|10%|20%|30%|40%|
+| Lightstep jump distance multiplier|2|3|4|5|
+| Lightstep falling damage remaining|50%|25%|0|0|
+| Bloodwash (oldest active first)|50|100|150|200|
+Vigor/Deepwell do not automatically refill new capacity (proposal). Catseye improves darkness vision, QIV prevents flanking, QV omnidirectional awareness (not wall vision). Gills grants fins/gills. Lightstep makes lighter, doubles jumps at II, eliminates fall damage IV, improves jumping each tier; exact intermediate values above. Surefoot is half Catseye Perception, not generic Technique.
+| Rank III family | QIII | QIV | QV |
+|---|---|---|---|
+| Spiderwalk (includes Adhesion)|25% movement, 3 limbs|50%, 2 limbs|100%, 1 digit|
+| Invisibility (candidate)|stationary|walking|unrestricted movement|
+| Ghoststep (candidate)|−5 to sound-based detection|−10|silent footsteps|
+| Dragonbreath fire/frost Power and matching buildup|60|100|150|
+| Dragonbreath Attack bonus (candidate)|+2|+4|+6|
+| Painkiller Shimmer HP|200|300|400|
+Spiderwalk resists forcible dislodgement. Dragonbreath repeatable while active, no personal MP, 20-foot cone, costs ONE action AND consumes turn's offensive attack allowance; fire adds Burning, frost Freeze. Normal attack legality. Balance/fermentation increase Power and associated buildup, not proposed Attack bonus. Painkiller restores Shimmer at twice equivalent ordinary healing and negates pain; no automatic broken-Guard repair. Exact Shimmer Toxicity and invisibility combat rules open.
+| Rank IV family | QIV candidate | QV candidate |
+|---|---|---|
+| Greater Regeneration|organs/lost digits|lost limbs|
+| Phasing|3 rounds, wisp, move only|same, improved movement/obstacle capability candidate|
+| Levitation|flight at 50% movement|100%|
+| Reflection|50% chance, 100 Power limit|75% chance, 150 Power limit|
+| Spell Eater|+30 MR, 25% MP spent, 30 MP cap|+40 MR, 40% MP spent, 60 MP cap|
+| Amorphous Form|quarter-width opening|extremely narrow openings|
+| Suspension|150 suppressed buildup|200|
+Reflection fully reflects eligible spells randomly, max 75% chance, particularly high Toxicity (double ordinary comparable budget candidate); improve Power limit not chance cap. Spell Eater converts portion of **actual MP spent by hostile caster**, NOT spell Power, to drinker's MP, capped. MR remains after capacity exhausted (candidate). Suspension can suppress potion effects and linked active Toxicity, poison, fear and magical conditions; timers continue (candidate). Phasing is 3 rounds, move only as little wisp, no attacks, spells, interactions; magical vulnerability and materialization unresolved.
+Rank V exotic elixirs: Phoenix (one qualifying incapacitation prevention via healing, candidate 200 HP; no resurrection), Chimera (selected biological ability, not just appearance), Elemental Incarnation (use universal elemental transformation mechanics, conversion pending), Philosopher's (instantaneous lasting affinity/color swap including existing bodily mana, no quantity increase; residual Toxicity; compatibility/racial exceptions unresolved), Fountain of Youth (returns to prime of youth; retains memories/XP/identity candidate; resumes aging). Rare ingredients mandatory, no need for numerical scaling on binary effects such as Chimera or Fountain. Perfect-only recipe requirement for binary effects suggested, not approved.
+Disguise rank 0: small permanent cosmetic changes, multiple doses to transform gradually; I–II fewer doses (candidate), III single complete transformation and nonliving object shapes, IV monster forms, V action to freely change shape during ongoing effect. Q0–IV instantaneous lasting changes vs V active capability and Toxicity is working interpretation. Chyrin metamorphosis is separate natural biology, Disguise a defining racial practice; exact functional anatomy and ability transfer open, do not automatically copy stats or learned powers.
+Removed Venomfang, Truesight, Elastic Form, Adhesion (merged), Regeneration, Clarity (Symbiosis), Liquid Mirror (Disguise V), Second Heart. Compression and Giant's Blood relocated to Exochemistry environmental bombs affecting creatures. Exochemistry and Toxochemistry catalogues not yet developed.
+
+## Next task (not yet executed)
+Use Potionomics ingredient wiki https://potionomics.fandom.com/wiki/Ingredients as research starting point. Adapt its numerical ingredient mana vectors/ratios into original uniquely named Mystaria ingredients, preserve the mathematical distribution where useful, avoid copying creative names or descriptions; confirm cauldron capacities by tier and potion quality tiers/requirements from sources. Compare to this framework, map the five colors explicitly, retain original Mystaria lore and mark unknown biome/rarity/recipes as proposals. Do not assume exact number of tiers before checking. Build a reusable catalogue and cauldron/recipe limits, then calibrate refinement math and Toxicity. No research, simulation or ingredient import performed in this pass.

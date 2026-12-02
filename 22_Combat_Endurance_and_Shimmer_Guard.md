@@ -1,3 +1,7 @@
+## December 1, 2026 — HP-era Toxicity supersession
+
+See [Lovecraft and Alchemy](42_Chyrin_Lovecraft_and_Alchemy.md) for the approved new point-based Toxicity status, dynamic thresholds, healing costs and Shimmer bypass. Old wound/percentage Toxicity rules below are historical where replaced; exact mana restoration and special scar conversion remain unresolved.
+
 ## November 27, 2026 — AUTHOR APPROVED: unified Accuracy, Agility and derived Poise
 
 For current HP/d20, retire separate Physical Accuracy and Magical Accuracy training, Technique, Evasion, Reflex and Initiative training. Use one universal Accuracy training investment for physical, magical and technological attack checks, including lawful offensive maneuvers. Keep each attack's existing applicable attribute contribution and modifiers. Agility consolidates Evasion, Reflex and Initiative training, using the existing Evasion attribute foundation. Direct defense is 10 + Agility; Reflex saves and initiative rolls use Agility in place of their former independently trained base modifiers. Preserve distinct roll procedures and context-specific modifiers (an initiative-only bonus is not a general Agility bonus).

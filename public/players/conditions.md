@@ -6,7 +6,7 @@ The shared HP status foundation uses **standard severity at 1× effective status
 
 Criticals double eligible buildup. Accumulation normally lasts three rounds and refreshes on a valid application. A condition's active duration can be a separate timer. A later reduction in HP does not spontaneously promote existing buildup to a higher severity.
 
-Specific statuses can have named exceptions. Use their actual delivery, resistance, threshold, and reduction rules.
+Toxicity is a named exception: its severity changes as HP changes and its buildup does not expire after three rounds. Specific statuses can have named exceptions. Use their actual delivery, resistance, threshold, and reduction rules.
 
 ## Conditions you are likely to meet
 
@@ -63,3 +63,7 @@ Ordinary creatures process about 3 Hex particles per day at the reference capaci
 | V | +75% | -15% | -40% |
 
 Apply the listed tier, not all previous tiers together. Exceptional Living Alchemy may reverse damage at the expense of resistance. Resolve a Hex coma once per medical crisis; the highest effective healing Quality shifts 10 percentage points per tier from death to recovery, capped at 40. Mutation remains 50% under conventional treatment. Recovery does not guarantee absence of lasting damage. Exact exposure conversion, inoculation advancement and crisis duration are table questions.
+
+## Toxicity and Afterglow
+
+Toxicity combines ongoing potion contributions and residue from instant restoration. Subtract Afterglow one for one. At 1× effective status HP new Toxicity causes HP damage equal to half the gain; at 2× also take the excess over twice effective status HP at the end of each turn. Toxicity bypasses Shimmer, but does not prevent more potion use. Cleanse can remove active contributions and associated effects; residue requires rest. Ordinary magical healing adds half actual HP healed as residue; crafted healing potions use half base healing regardless of preparation. Afterglow lasts ten minutes, replaces previous Afterglow and never stacks. Exact rounding, mana potion conversion and triggering order are table questions.
