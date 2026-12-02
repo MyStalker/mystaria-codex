@@ -1,5 +1,9 @@
 Mystarian food supplies **managmins**: dietary magical nutrition made biologically available through digestion. The balance of colors matters as well as the total amount. A filling bowl of grain can still leave a person poorly nourished.
 
+## Magical meals
+
+Gastronomy preserves the nutritional managmins in food. Digestion activates its prepared magical pattern; potion brewing instead turns managmins into active pure mana and sacrifices almost all nutritional value. Food cannot undergo potion Refinement Arts. A meal can contain up to three ordered courses, each reproducing an eligible potion effect with sufficient recipe balance. Their base potencies are 100%, 50%, and 25%; qualifying dishes gain no further bonus or penalty from recipe balance. The dominant mana color determines affinity (tied or within one percentage point may count as either). Compare the second and third courses to the first: adjacent colors on the red–blue–green–black–white–red cycle each add 50 percentage points to all courses; distinct nonadjacent colors each subtract 25. Red followed by blue and green therefore gives 125%, 75%, 50%. Same-color handling, negative potency, exact recipe tolerance, meal Toxicity and nutritional targets remain table questions. Ordinary survival food need not be a magical meal.
+
 ## The staple crops
 
 | Crop | What it is | Dietary role |
