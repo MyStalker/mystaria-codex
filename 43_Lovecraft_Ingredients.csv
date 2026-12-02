@@ -1,0 +1,207 @@
+ID,Ingredient,Habitat,Rarity,Red,Green,White,Blue,Black,Total,Ratio
+001,Cinderbell Bulb,F,1,4,0,0,0,0,4,1:0:0:0:0
+002,Hearthberry,F,1,6,0,0,0,0,6,1:0:0:0:0
+003,Russet Riverling,F,1,8,0,0,0,0,8,1:0:0:0:0
+004,Dustflame Bud,W,1,12,0,0,0,0,12,1:0:0:0:0
+005,Sulfurthorn Rose,V,2,16,0,0,0,0,16,1:0:0:0:0
+006,Marsh Cherry,M,1,18,0,0,0,0,18,1:0:0:0:0
+007,Thornback Jelly,W,2,18,0,0,0,0,18,1:0:0:0:0
+008,Dusklight Petal,S,1,20,0,0,0,0,20,1:0:0:0:0
+009,Insideout Briar,X,2,22,0,0,0,0,22,1:0:0:0:0
+010,Bog Ribbonfish,M,1,24,0,0,0,0,24,1:0:0:0:0
+011,Spurhorn Jelly,P,2,30,0,0,0,0,30,1:0:0:0:0
+012,Copperplum,P,1,30,0,0,0,0,30,1:0:0:0:0
+013,Reefcoil Tentacle,O,1,40,0,0,0,0,40,1:0:0:0:0
+014,Furnacecap,D,1,66,0,0,0,0,66,1:0:0:0:0
+015,Buttonmoss Cap,F,1,0,4,0,0,0,4,0:1:0:0:0
+016,Whisperroot,F,1,0,6,0,0,0,6,0:1:0:0:0
+017,Reedviper Tongue,F,1,0,8,0,0,0,8,0:1:0:0:0
+018,Marshmantle Fungus,M,1,0,12,0,0,0,12,0:1:0:0:0
+019,Verdigrain Ore,W,2,0,12,0,0,0,12,0:1:0:0:0
+020,Glade Skink Eye,C,2,0,16,0,0,0,16,0:1:0:0:0
+021,Burrowroot,W,1,0,18,0,0,0,18,0:1:0:0:0
+022,Tallbonnet Mushroom,P,1,0,20,0,0,0,20,0:1:0:0:0
+023,Sunscale Lens,D,2,0,22,0,0,0,22,0:1:0:0:0
+024,Ashnewt Tongue,W,1,0,24,0,0,0,24,0:1:0:0:0
+025,Mireheart Turnip,M,3,0,27,0,0,0,27,0:1:0:0:0
+026,Saltleaf Radish,O,3,0,30,0,0,0,30,0:1:0:0:0
+027,Coilroot,O,1,0,30,0,0,0,30,0:1:0:0:0
+028,Shriekbat Tongue,S,1,0,40,0,0,0,40,0:1:0:0:0
+029,Vitriol Tuber,V,1,0,48,0,0,0,48,0:1:0:0:0
+030,Starseam Yam,X,4,0,66,0,0,0,66,0:1:0:0:0
+031,Ivory Grub,F,1,0,0,4,0,0,4,0:0:1:0:0
+032,Pale Jelly,F,1,0,0,6,0,0,6,0:0:1:0:0
+033,Meadowhart Horn,F,1,0,0,8,0,0,8,0:0:1:0:0
+034,Silkgrave Pupa,W,2,0,0,12,0,0,12,0:0:1:0:0
+035,Cloudmarble Ore,H,2,0,0,16,0,0,16,0:0:1:0:0
+036,Nestmilk Jelly,M,1,0,0,18,0,0,18,0:0:1:0:0
+037,Saltwing Fly,O,2,0,0,20,0,0,20,0:0:1:0:0
+038,Winterglass Ore,I,4,0,0,22,0,0,22,0:0:1:0:0
+039,Tricrown Antler,M,1,0,0,24,0,0,24,0:0:1:0:0
+040,Reverie Cap,S,3,0,0,30,0,0,30,0:0:1:0:0
+041,Pearlskin Jelly,S,1,0,0,30,0,0,30,0:0:1:0:0
+042,Pale Empress Wing,V,1,0,0,32,0,0,32,0:0:1:0:0
+043,Cloudstag Antler,P,2,0,0,40,0,0,40,0:0:1:0:0
+044,Manywing Chitin,X,4,0,0,44,0,0,44,0:0:1:0:0
+045,Dreamveil Mushroom,C,1,0,0,48,0,0,48,0:0:1:0:0
+046,Alpine Crown Antler,H,1,0,0,64,0,0,64,0:0:1:0:0
+047,Snowgiant Horn,I,1,0,0,88,0,0,88,0:0:1:0:0
+048,Fenwater Pearl,M,2,0,0,0,12,0,12,0:0:0:1:0
+049,Lament Lily,M,1,0,0,0,12,0,12,0:0:0:1:0
+050,Mirageglass Ore,W,1,0,0,0,18,0,18,0:0:0:1:0
+051,Evening Pearl,S,2,0,0,0,20,0,20,0:0:0:1:0
+052,Stormvein Ore,P,2,0,0,0,30,0,30,0:0:0:1:0
+053,Rainmirror Pearl,C,2,0,0,0,32,0,32,0:0:0:1:0
+054,Brinemelon,O,2,0,0,0,40,0,40,0:0:0:1:0
+055,Steamshell Pearl,D,3,0,0,0,44,0,44,0:0:0:1:0
+056,Plumewater Jelly,C,2,0,0,0,48,0,48,0:0:0:1:0
+057,Sourflood Melon,V,1,0,0,0,64,0,64,0:0:0:1:0
+058,Skating Jelly,I,2,0,0,0,66,0,66,0:0:0:1:0
+059,Voidwater Gourd,X,2,0,0,0,76,0,76,0:0:0:1:0
+060,Inkbell Blossom,O,3,0,0,0,0,30,30,0:0:0:0:1
+061,Charcoal Weaver,P,3,0,0,0,0,30,30,0:0:0:0:1
+062,Obsidian Shorecrab,H,3,0,0,0,0,32,32,0:0:0:0:1
+063,Graveclaw Lobster,I,2,0,0,0,0,44,44,0:0:0:0:1
+064,Tombspinner Silk,H,2,0,0,0,0,48,48,0:0:0:0:1
+065,Nightmaw Musk,H,2,0,0,0,0,64,64,0:0:0:0:1
+066,Shroudleg Spider,I,2,0,0,0,0,66,66,0:0:0:0:1
+067,Emberwyrm Musk,D,2,0,0,0,0,88,88,0:0:0:0:1
+068,Russet Brooklimpet,F,2,4,4,0,0,0,8,1:1:0:0:0
+069,Sandmane Flea,W,3,12,6,0,0,0,18,2:1:0:0:0
+070,Surfhide Louse,O,3,10,20,0,0,0,30,1:2:0:0:0
+071,Thornsnail Shell,W,2,12,12,0,0,0,24,1:1:0:0:0
+072,Sunshield Terrapin Shell,P,1,20,20,0,0,0,40,1:1:0:0:0
+073,Glassclaw Carapace,V,1,32,32,0,0,0,64,1:1:0:0:0
+074,Orbitcoil Shell,X,4,44,44,0,0,0,88,1:1:0:0:0
+075,Silvermane Mite,C,2,96,48,0,0,0,144,2:1:0:0:0
+076,Crownwyrm Tick,D,2,132,66,0,0,0,198,2:1:0:0:0
+077,Silt Shrimplet,M,3,6,0,12,0,0,18,1:0:2:0:0
+078,Reedjaw Fang,M,1,6,0,12,0,0,18,1:0:2:0:0
+079,Brookscale Musk,F,2,4,0,4,0,0,8,1:0:1:0:0
+080,Bogrunner Musk,M,2,12,0,12,0,0,24,1:0:1:0:0
+081,Tidespine Musk,O,1,20,0,20,0,0,40,1:0:1:0:0
+082,Veilclaw Crayfish,S,3,10,0,20,0,0,30,1:0:2:0:0
+083,Ironhide Castshade,C,1,32,0,32,0,0,64,1:0:1:0:0
+084,Skycoil Castshade,D,1,44,0,44,0,0,88,1:0:1:0:0
+085,Cloudbelly Bladder,C,2,96,0,48,0,0,144,2:0:1:0:0
+086,Rimequill Bladder,I,2,132,0,66,0,0,198,2:0:1:0:0
+087,Gloam Lanternflower,M,2,18,0,0,6,0,24,3:0:0:1:0
+088,Windlamp Blossom,C,2,24,0,0,8,0,32,3:0:0:1:0
+089,Thunderpoppy,P,3,40,0,0,20,0,60,2:0:0:1:0
+090,Steamspike Lily,D,2,33,0,0,11,0,44,3:0:0:1:0
+091,Potback Gel,V,1,32,0,0,32,0,64,1:0:0:1:0
+092,Bastion Gel,X,2,44,0,0,44,0,88,1:0:0:1:0
+093,Cliffshrike Gizzard,C,2,16,0,0,32,0,48,1:0:0:2:0
+094,Frostmaw Heart,I,2,22,0,0,44,0,66,1:0:0:2:0
+095,Redsurf Salt,O,2,30,0,0,0,10,40,3:0:0:0:1
+096,Marrow Salt,H,2,24,0,0,0,8,32,3:0:0:0:1
+097,Nightcrystal Salt,I,2,33,0,0,0,11,44,3:0:0:0:1
+098,Sootveil Mold,V,2,16,0,0,0,48,64,1:0:0:0:3
+099,Stalkshadow Fungus,X,2,22,0,0,0,66,88,1:0:0:0:3
+100,Glade Prismstone,F,2,0,4,4,0,0,8,0:1:1:0:0
+101,Wakingstone,W,2,0,12,12,0,0,24,0:1:1:0:0
+102,Weblight Crystal,S,2,0,20,20,0,0,40,0:1:1:0:0
+103,Cloudfang Gem,H,1,0,32,32,0,0,64,0:1:1:0:0
+104,Rimeheart Gem,I,1,0,44,44,0,0,88,0:1:1:0:0
+105,Mirthapple,W,2,0,18,6,0,0,24,0:3:1:0:0
+106,Milkfern Berries,M,1,0,10,20,0,0,30,0:1:2:0:0
+107,Glassorchard Fruit,O,4,0,10,30,0,0,40,0:1:3:0:0
+108,Reverie Pear,V,3,0,24,8,0,0,32,0:3:1:0:0
+109,Dreadseed Apple,X,2,0,33,11,0,0,44,0:3:1:0:0
+110,Greenweeping Ore,V,1,0,32,64,0,0,96,0:1:2:0:0
+111,Flowstone Ore,X,3,0,44,88,0,0,132,0:1:2:0:0
+112,Fenmist Spores,M,2,0,18,0,6,0,24,0:3:0:1:0
+113,Lumenspore,S,4,0,10,0,30,0,40,0:1:0:3:0
+114,Cliffveil Spores,H,1,0,48,0,16,0,64,0:3:0:1:0
+115,Snowweb Spores,I,2,0,66,0,22,0,88,0:3:0:1:0
+116,Tonguefire Pepper,C,1,0,32,0,32,0,64,0:1:0:1:0
+117,Steamsting Pepper,D,1,0,44,0,44,0,88,0:1:0:1:0
+118,Watchbell Daisy,C,1,0,16,0,48,0,64,0:1:0:3:0
+119,Rimehound Daisy,I,2,0,22,0,66,0,88,0:1:0:3:0
+120,Nightjackal Fang,S,2,0,30,0,0,10,40,0:3:0:0:1
+121,Stonepeel Lemon,H,2,0,16,0,0,48,64,0:1:0:0:3
+122,Furnace Orange,D,2,0,22,0,0,66,88,0:1:0:0:3
+123,Coiljaw Tooth,V,1,0,48,0,0,16,64,0:3:0:0:1
+124,Unworld Tusk,X,4,0,66,0,0,22,88,0:3:0:0:1
+125,Glasshopper Haunch,W,4,0,0,24,12,0,36,0:0:2:1:0
+126,Stormhare Ambergris,P,2,0,0,30,10,0,40,0:0:3:1:0
+127,Threejaw Coprolite,C,2,0,0,64,32,0,96,0:0:2:1:0
+128,Wyrm Kilnstone,D,2,0,0,88,44,0,132,0:0:2:1:0
+129,Tempest Kite Quill,P,3,0,0,30,0,10,40,0:0:3:0:1
+130,Starfleck Gel,C,2,0,0,32,0,16,48,0:0:2:0:1
+131,Crownspangle Gel,D,1,0,0,44,0,22,66,0:0:2:0:1
+132,Siltwyrm Slough,V,2,0,0,0,48,16,64,0:0:0:3:1
+133,Hollowmimic Husk,X,3,0,0,0,66,22,88,0:0:0:3:1
+134,Triform Jelly,F,3,3,3,3,0,0,9,1:1:1:0:0
+135,Manyneck Vertebra,M,1,9,9,9,0,0,27,1:1:1:0:0
+136,Sparktail Eel,P,2,10,10,10,0,0,30,1:1:1:0:0
+137,Stormburst Crystal,P,2,30,10,20,0,0,60,3:1:2:0:0
+138,Boiler Eel,V,2,24,24,24,0,0,72,1:1:1:0:0
+139,Riftjaw Eel,X,2,33,33,33,0,0,99,1:1:1:0:0
+140,Worldscar Lamprey,L,3,42,42,42,0,0,126,1:1:1:0:0
+141,Courtlace Blossom,C,4,8,24,24,0,0,56,1:3:3:0:0
+142,Terraheart Geode,W,3,18,12,0,10,0,40,9:6:0:5:0
+143,Glacierheart Geode,H,3,48,32,0,16,0,96,3:2:0:1:0
+144,Winterheart Geode,I,3,55,55,0,22,0,132,5:5:0:2:0
+145,Leyheart Geode,L,3,70,70,0,28,0,168,5:5:0:2:0
+146,Vitriol Crystal,V,3,64,48,0,32,0,144,4:3:0:2:0
+147,Starfracture Crystal,X,4,66,33,0,66,0,165,2:1:0:2:0
+148,Frostcourt Blossom,I,3,11,33,0,33,0,77,1:3:0:3:0
+149,Throneveil Blossom,L,4,28,70,0,70,0,168,2:5:0:5:0
+150,Tideheart Mineral,O,2,30,20,0,0,10,60,3:2:0:0:1
+151,Reefjade Ore,O,3,30,10,0,0,20,60,3:1:0:0:2
+152,Canopy Lazurite,C,3,64,48,0,0,32,144,4:3:0:0:2
+153,Wyrmglass Ore,D,2,66,66,0,0,33,165,2:2:0:0:1
+154,Gloamgilt Ore,L,4,84,84,0,0,42,210,2:2:0:0:1
+155,Bloodnet Fern,S,4,10,0,20,0,30,60,1:0:2:0:3
+156,Acidcup Creeper,V,2,16,0,40,0,40,96,2:0:5:0:5
+157,Jawvine,X,3,22,0,55,0,55,132,2:0:5:0:5
+158,Heartcatcher Vine,L,4,28,0,70,0,70,168,2:0:5:0:5
+159,Murkfin,M,1,12,0,0,6,6,24,2:0:0:1:1
+160,Fivefold Veinstone,L,4,84,0,0,84,42,210,2:0:0:2:1
+161,Duskcrow Castshade,M,3,0,10,12,18,0,40,0:5:6:9:0
+162,Sunless Castshade,L,4,0,70,70,28,0,168,0:5:5:2:0
+163,Dawnbird Tear,C,4,0,24,24,8,0,56,0:3:3:1:0
+164,Forgecrested Wyrm Tear,D,2,0,33,33,11,0,77,0:3:3:1:0
+165,Opalback Beetle,C,2,0,24,24,24,0,72,0:1:1:1:0
+166,Lavashell Beetle,D,1,0,33,33,33,0,99,0:1:1:1:0
+167,Leyborer Beetle,L,3,0,42,42,42,0,126,0:1:1:1:0
+168,Sulfurcell Gel,V,3,0,48,32,16,0,96,0:3:2:1:0
+169,Riftcell Gel,X,4,0,55,55,22,0,132,0:5:5:2:0
+170,Spiritcell Gel,L,4,0,70,70,28,0,168,0:5:5:2:0
+171,Veilweaver Castshade,S,3,0,0,30,20,10,60,0:0:3:2:1
+172,Marrowwalker Shank,C,2,0,0,40,40,16,96,0:0:5:5:2
+173,Oneeye Cranial Fragment,L,4,0,0,42,42,42,126,0:0:1:1:1
+174,Frost Revenant Shin,I,2,0,0,55,55,22,132,0:0:5:5:2
+175,Deathless Marrow,L,4,0,0,70,70,28,168,0:0:5:5:2
+176,Foamglass Jelly,M,4,9,9,12,12,0,42,3:3:4:4:0
+177,Brassbelly Jelly,P,3,15,15,15,15,0,60,1:1:1:1:0
+178,Moonmetal Jelly,C,2,24,24,24,24,0,96,1:1:1:1:0
+179,Sunmetal Jelly,D,3,33,33,33,33,0,132,1:1:1:1:0
+180,Crownmetal Jelly,L,3,42,42,42,42,0,168,1:1:1:1:0
+181,Cliffsong Cricket,H,1,24,24,32,32,0,112,3:3:4:4:0
+182,Snowvault Hopper,I,1,33,33,44,44,0,154,3:3:4:4:0
+183,Leygrazer Locust,L,4,28,28,140,28,0,224,1:1:5:1:0
+184,Buriallace Mushroom,C,3,32,64,64,32,0,192,1:2:2:1:0
+185,Emberwake Fungus,D,4,88,88,44,44,0,264,2:2:1:1:0
+186,Necropolis Lace,L,3,56,112,112,56,0,336,1:2:2:1:0
+187,Floodheart Grenadine,L,4,28,28,28,140,0,224,1:1:1:5:0
+188,Smokebunch Grape,V,3,48,0,48,24,24,144,2:0:2:1:1
+189,Riftvine Grape,X,4,66,0,66,33,33,198,2:0:2:1:1
+190,Mourning Vintage,L,4,80,0,80,80,40,280,2:0:2:2:1
+191,Tanglekelp,O,3,20,20,15,0,15,70,4:4:3:0:3
+192,Canopy Noose,C,4,24,24,24,0,24,96,1:1:1:0:1
+193,Wintergrasp Vine,I,4,33,33,33,0,33,132,1:1:1:0:1
+194,Worldknot Briar,L,3,42,42,42,0,42,168,1:1:1:0:1
+195,Wandering Heart Truffle,L,4,0,42,42,42,42,168,0:1:1:1:1
+196,Prismatic Dew,S,4,15,15,15,15,15,75,1:1:1:1:1
+197,Fivefold Hoarfrost,H,4,24,24,24,24,24,120,1:1:1:1:1
+198,Crucible Resin,D,4,50,40,30,20,10,150,5:4:3:2:1
+199,Starfall Amber,X,4,33,33,33,33,33,165,1:1:1:1:1
+200,Worldroot Lacquer,L,4,42,42,42,42,42,210,1:1:1:1:1
+201,Polar Crown Resin,I,4,35,45,55,65,75,275,7:9:11:13:15
+202,Vermilion Leyblossom,L,4,98,28,28,28,28,210,7:2:2:2:2
+203,Verdant Leyblossom,L,4,28,98,28,28,28,210,2:7:2:2:2
+204,Ivory Leyblossom,L,4,28,28,98,28,28,210,2:2:7:2:2
+205,Cerulean Leyblossom,L,4,28,28,28,98,28,210,2:2:2:7:2
+206,Obsidian Leyblossom,L,4,28,28,28,28,98,210,2:2:2:2:7
