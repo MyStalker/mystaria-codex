@@ -1,3 +1,7 @@
+## December 3, 2026 — Author direction: metric regional agricultural ledger and Thornkin distance
+
+Owner: [Canopy economy](39_Canopy_Kingdoms_and_Mana_Economy.md). Adopt metric measurements in future agricultural work; Thornkin reference location about 240 km from commercial-industrial zone. Retain five-tier regional model and proposed shares as working assumptions rather than surveyed geography; draft crop extrapolations in [regional ledger](44_Regional_Crop_Ledger_DRAFT.md), not newly approved prices or yields. Route mode and crop-specific regional shares remain open.
+
 ## December 3, 2026 — AUTHOR APPROVED: Pearlfruit reference orchard economics
 
 Owner: [Canopy economy](39_Canopy_Kingdoms_and_Mana_Economy.md). Approves 950 MM/kg Red15 White50 Green15 Blue15 Black5, four-year first commercial harvest, 3–6 week shelf life, industrial 120-acre/720-tonne gross orchard, 5% loss, 7.5 FTE, 52607.50 silver annual cost including contingency, ~0.09229 farmgate and ~0.15 accessible regional retail, 0.12 exceptional/local target. Machinery and establishment costs remain working placeholders, not engineered recipes. Next: regional industrialization, rural and heartland production ledgers and geographic pricing; no geographic shares approved. No simulation.
