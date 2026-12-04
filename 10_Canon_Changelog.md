@@ -1,3 +1,7 @@
+## December 3, 2026 — Author direction: freight security across all modes
+
+Owner: [Canopy economy](39_Canopy_Kingdoms_and_Mana_Economy.md). Low-end guards level 5–10, upper low-end professional level 25 with QII gear/magic, typical upper commercial expeditionary mercenary level 50. Ten-wagon woodland caravan working escort 8–12 rather than four low-end guards; four level-25 equipped guards potentially viable depending on threat. Mana-tempered arms, Drakyn territorial protection, mercenary/knightly transport operators; land, sea and air face Starspawn, assess elapsed exposure including continuous operations. Refrigerated wagons exist; compare Skyvein economics and develop clockwork caravans. Exact wages, security rates and machinery remain unresolved. No simulation.
+
 ## December 3, 2026 — Author direction: metric regional agricultural ledger and Thornkin distance
 
 Owner: [Canopy economy](39_Canopy_Kingdoms_and_Mana_Economy.md). Adopt metric measurements in future agricultural work; Thornkin reference location about 240 km from commercial-industrial zone. Retain five-tier regional model and proposed shares as working assumptions rather than surveyed geography; draft crop extrapolations in [regional ledger](44_Regional_Crop_Ledger_DRAFT.md), not newly approved prices or yields. Route mode and crop-specific regional shares remain open.
