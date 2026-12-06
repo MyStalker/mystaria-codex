@@ -8,6 +8,12 @@ The website explicitly selects these files in its reading manifest, ingests the 
 
 The economy comparison and mana/food/trade guides also draw from [mystaria-economy](https://github.com/MyStalker/mystaria-economy). The latest approved owning subject reference remains controlling when a teaching summary needs reconciliation.
 
+## DM navigation and source use
+
+For AI-assisted DM retrieval, start with [the DM Quickstart Index](../../DM_Quickstart_Index.md), which maps these introductions to approved owning subject files and relevant sections. Both Mystaria campaigns share that rules entry point while retaining separate continuity. The current additive HP/d20 system governs; superseded mechanics are archive-only.
+
+These teaching pages are not complete mechanical specifications. Source-table directives such as `{{table:...}}` are expanded by the website, not by raw GitHub retrieval; missing rendered rows require the owning source, not guessed values. Website route links such as `/learn/...` are site navigation, not repository file paths. Use the file links below or the quickstart when reading on GitHub. Retrieve only the relevant Craft from the longer disciplines guide.
+
 ## Guides
 
 - [anvilcant](anvilcant.md)

@@ -1,4 +1,3 @@
-
 # Slate's Mystaria
 
 ## Campaign Identity
@@ -29,7 +28,17 @@ quests, environments, and narrative development.
 Rackette's player retains authority over Rackette's voluntary
 actions, dialogue, thoughts, and decisions.
 
+## Shared Canon: Start Here
+
+Read [the root DM Quickstart Index](../../DM_Quickstart_Index.md) first for shared Mystaria rules. Its exact repository path is `DM_Quickstart_Index.md` in `MyStalker/mystaria-codex` on `main`. Shared rules are **outside** `campaigns/slate_dm/`: follow the index into root subject files and `public/players/`, rather than searching this campaign directory alone.
+
+Use [repository instructions](../../AGENTS.md), the current additive HP/d20 rules, and the latest approved owning subject sections. Player-facing guides are concise explanations; they do not supersede mechanical specifications. Retrieve only relevant sections and targeted approval entries. Historical/superseded mechanics are archive-only, not fallback rules. Report specific missing sources or unresolved conversions; do not invent them.
+
+This is the same shared-rules entry point used by Lillia's game. It does not merge the games' continuity or change Slate's campaign authority or Rackette's player agency.
+
 ## Campaign Records
+
+The following are **planned record locations**, not verified existing files in this directory as of December 6, 2026. Create them when campaign material is supplied; do not report them as retrieved or import Lillia's records as substitutes.
 
 - Live_Chronicle.md: Confirmed campaign events.
 - Roleplay_Protocol.md: Campaign procedures.
@@ -39,7 +48,7 @@ actions, dialogue, thoughts, and decisions.
 
 ## Shared Rules
 
-Consult current Mystaria repository canon for gameplay rules.
+Use [DM_Quickstart_Index.md](../../DM_Quickstart_Index.md) as the primary shared-canon entry point, then the owning approved rule sections.
 Historical and superseded mechanics are archive-only.
 
 Do not duplicate shared rules into this campaign directory

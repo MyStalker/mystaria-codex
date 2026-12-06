@@ -1,3 +1,5 @@
+> **Current retrieval boundary — December 6, 2026:** Use the [DM Quickstart Index](DM_Quickstart_Index.md) before this large revision-bearing manuscript. The current additive HP/d20 system governs normal play; pre-d20 wound/Impact, quadratic damage and superseded mechanics below are archive-only. Older “LATEST,” “CANON,” “prototype” or “operative wound engine” wording does not override that boundary. Use the latest specifically approved current section and its corrections; adoption does not finalize unresolved candidates or authorize saved-record migration. See [retrieval issues](DM_Retrieval_Audit.md).
+
 ## December 1, 2026 — HP-era Toxicity supersession
 
 See [Lovecraft and Alchemy](42_Chyrin_Lovecraft_and_Alchemy.md) for the approved new point-based Toxicity status, dynamic thresholds, healing costs and Shimmer bypass. Old wound/percentage Toxicity rules below are historical where replaced; exact mana restoration and special scar conversion remain unresolved.

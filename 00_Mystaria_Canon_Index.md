@@ -1,3 +1,9 @@
+# Mystaria Master Canon Index
+
+**Primary DM entry point:** [DM_Quickstart_Index.md](DM_Quickstart_Index.md). This large index remains a secondary directory and revision ledger; retrieve relevant headings instead of loading it in full. Follow [repository instructions](AGENTS.md) for precedence and approval requirements.
+
+> **Current retrieval boundary — December 6, 2026:** Use the [DM Quickstart Index](DM_Quickstart_Index.md) before this large revision-bearing manuscript. The current additive HP/d20 system governs normal play; pre-d20 wound/Impact, quadratic damage and superseded mechanics below are archive-only. Older “LATEST,” “CANON,” “prototype” or “operative wound engine” wording does not override that boundary. Use the latest specifically approved current section and its corrections; adoption does not finalize unresolved candidates or authorize saved-record migration. See [retrieval issues](DM_Retrieval_Audit.md).
+
 ## December 3, 2026 — AUTHOR APPROVED: clockwork freight and mana depots
 
 See [Canopy economy](39_Canopy_Kingdoms_and_Mana_Economy.md#december-3-2026--author-approved-clockwork-road-freight-fuel-and-mana-depots). Working heavy road train 20 t, 60 km/day, 250 MP/day; lighter classes 2 t/40 km/50 MP and 8 t/50 km/125 MP. Depots 30–60 km, 25% emergency fuel reserve, ordinary stock 3–7 days, frozen Essence reserves 15–30 days. Crew surplus supplemental; reference freight ~0.50 silver/t-km, not universal tariff. Engineering and fuel conversion remain open.
@@ -3125,7 +3131,7 @@ Direction 4, detailed ink-and-color fantasy illustration, is the defining offici
 | [`27_Kobold_Imperial_Fashion.md`](27_Kobold_Imperial_Fashion.md) | Approved Kobold everyday and prestigious professional clothing, cave-adapted eyesight, spectacles, free/enslaved dress contrast; ceremonial proposals segregated | **CANON** with labeled **PROPOSALS** |
 | [`26_Imperial_Fashion_and_Dress.md`](26_Imperial_Fashion_and_Dress.md) | Approved Naga everyday, matriarchal, courtly, occupational and ritual dress; historic chains, circlets and regional variations | **CANON** — legal requirement and literal ritual binding explicitly limited |
 | [`18_The_Gilded_Coil_Imperial_Gazetteer.md`](18_The_Gilded_Coil_Imperial_Gazetteer.md) | Approved southeastern Naga homeland: Worldspindles/Coilworks, four cities, Cipherlight/Coilnet Rainbows, Conclave, Scale Register, Mirrorwardens and Spindlewatch, economy, ecology, slavery and adventure setting | **CANON** — sole capital Sathryx; enslaved central-city majority with no approved percentage |
-| [`22_Combat_Endurance_and_Shimmer_Guard.md`](22_Combat_Endurance_and_Shimmer_Guard.md) | Approved impact, wounds, Shimmer Guard, heal burn and firearm principles; armor numerical scaling not finalized | **CANON with explicit PROPOSAL/UNRESOLVED subsections** |
+| [`22_Combat_Endurance_and_Shimmer_Guard.md`](22_Combat_Endurance_and_Shimmer_Guard.md) | Current additive HP/d20 combat, Accuracy/Agility/Poise, attack commitment, HP/Shimmer and corrections; historical wound rules retained | **Use latest approved HP/d20 sections; unresolved candidates remain unresolved; pre-d20 mechanics archive-only** |
 | [`19_The_Mnemonic_Arts_and_Echo_Economy.md`](19_The_Mnemonic_Arts_and_Echo_Economy.md) | Mindprism retina-based Cipherlight, Echo records, memory return/Everseals, Skillprints, Dreamcasting, Echo Vaults and Living Reliquaries | **CANON** — unresolved technical rates and exact MP/Gem pricing marked |
 
 ## November 4 repository audit — approved maintenance
@@ -3176,6 +3182,8 @@ Read [`12_Languages_and_Linguistic_Customs.md`](12_Languages_and_Linguistic_Cust
 **Kobold racial index resolved November 4:** `02_Races.md` now records Kobolds and their expressly approved base **STR 2 / DEX 8 / END 3 / INT 10 / SPD 7**, with **STR −10%, DEX +10%, INT +20%** racial modifiers. Effective initial total **32.6**. This approval establishes no additional Orbcraft ranks, mana affinity, or starting SP grants.
 
 ## Fast mechanics at a glance
+
+> **Historical mixed summary, not a current rules shortcut.** This table retains superseded SPD attributes, equipment prices and Drakyn mana statements alongside still-valid material. For normal play use the [current DM index](DM_Quickstart_Index.md) and latest approved owning sections; do not copy the table as a current sheet or tariff.
 
 | System | Canon pricing / progression |
 |---|---|

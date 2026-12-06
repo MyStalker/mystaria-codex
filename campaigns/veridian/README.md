@@ -7,7 +7,7 @@
 
 This directory records **campaign-specific continuity and DM preparation**, not universal Mystaria canon. Events, NPCs, locations, rewards, interpretations, and homebrew created here apply to this campaign unless separately approved as official canon by Stalker.
 
-Consult the repository's `AGENTS.md`, `00_Mystaria_Canon_Index.md`, `10_Canon_Changelog.md`, and relevant approved subject files for official setting facts and mechanics. Do not treat campaign inventions or proposals as global canon.
+Start with [DM_Quickstart_Index.md](../../DM_Quickstart_Index.md) and [repository instructions](../../AGENTS.md), then retrieve the relevant approved shared subject sections. Shared rules live outside this campaign directory. Use the same current additive HP/d20 rules as the other Mystaria games; historical mechanics are archive-only. Consult targeted master-index/changelog entries when needed, not entire large documents by default. Do not treat campaign inventions or proposals as global canon, or import another campaign's events without explicit confirmation.
 
 ## Campaign records
 

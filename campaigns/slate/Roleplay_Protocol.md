@@ -3,6 +3,12 @@
 **Status:** DM-approved operating protocol, November 6, 2026.
 **Scope:** Slate's solo Mystaria campaign. This is a campaign workflow, not a change to Mystaria world lore.
 
+## Shared canon retrieval
+
+At session start, use [the DM Quickstart Index](../../DM_Quickstart_Index.md) to locate shared current additive HP/d20 rules outside this campaign folder, then retrieve only relevant approved subject sections. Read the current [Roleplay Prose Protocol](../../Roleplay_Prose_and_Dialogue_Fusion_Protocol.md) and relevant confirmed campaign records. Use targeted master-index/changelog entries to resolve status; do not default to loading either entire document. Historical mechanics are archive-only.
+
+This navigation applies the same shared rules as Slate's DM / Rackette game, without importing its events, altering the canonical handoff below, changing the DM's authority, or taking control of Lillia from Slate.
+
 ## Commands
 - `[OOC]` (also accept `[OC]`, case-insensitive): The user is talking to Pipkin as the DM. Pause RP. Discussion, corrections, options and proposed prose here are not events in the fictional world by themselves.
 - `[RP]`: Request a short in-character continuation. Replies are **draft suggestions** written by Pipkin for the DM's review.

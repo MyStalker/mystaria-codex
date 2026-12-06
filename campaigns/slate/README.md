@@ -2,7 +2,9 @@
 
 **Status:** Active solo tabletop campaign. **Player:** Slate. **Player character:** Lillia (Lilly).
 
-This directory records **campaign continuity**, not universal Mystaria canon. Consult the repository's `AGENTS.md`, `00_Mystaria_Canon_Index.md`, and relevant approved canon files for rules and setting facts. Do not promote campaign inventions to global canon without explicit approval.
+This directory records **campaign continuity**, not universal Mystaria canon. Start shared-rules discovery with [DM_Quickstart_Index.md](../../DM_Quickstart_Index.md) and [repository instructions](../../AGENTS.md), then retrieve relevant approved subject sections. Shared rules live outside this campaign directory; use the same current additive HP/d20 canon as Slate's DM / Rackette game. Player guides are introductions; the latest approved owning specification controls. Historical mechanics are archive-only. Do not promote campaign inventions to global canon without explicit approval.
+
+Keep this game's DM authority, Slate's control of Lillia, and independent continuity intact. Use [Roleplay Protocol](Roleplay_Protocol.md) for procedures and [Live Chronicle](Live_Chronicle.md) for confirmed play; Rackette's events do not automatically apply here. The quickstart is navigation, not a change to campaign records or frozen saves.
 
 ## Records
 - [Characters](party-and-characters.md)

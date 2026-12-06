@@ -4,11 +4,17 @@ These instructions apply to the entire repository. Mystaria is an evolving ficti
 
 ## Start here, every task
 
-1. Read `00_Mystaria_Canon_Index.md` first to find the owning canon references and document status.
-2. Read `10_Canon_Changelog.md` for approvals, revisions, superseded rules, and unresolved matters.
-3. Read the relevant subject-specific Markdown files **before** proposing or changing lore or mechanics.
+1. Read [DM_Quickstart_Index.md](DM_Quickstart_Index.md) first for lightweight shared-canon navigation, especially when assisting a Mystaria DM. Shared rules live outside campaign directories.
+2. Use its subject routes to find the owning approved references. Retrieve targeted headings/line ranges and newer relevant corrections; use `00_Mystaria_Canon_Index.md` as a secondary directory and targeted `10_Canon_Changelog.md` entries for approval, supersession and unresolved status. Do not load either enormous document in full by default.
+3. Read the relevant subject-specific sections **before** proposing or changing lore or mechanics. `public/players/` offers concise current-game teaching explanations; owning approved specifications retain precedence. Identify source gaps rather than filling them from older systems.
 4. For dialogue, stories and cultural expressions, read `12_Languages_and_Linguistic_Customs.md`; for illustrations, diagrams, sites and visual design, read `11_Visual_Style_Guide.md` and consult the approved visual reference artwork.
 5. Check whether repository files are older than the most recent explicitly approved user decision. A file's presence or date alone does not make it authoritative.
+
+## Current rules and archive boundary
+
+The **current additive HP/d20 system is authoritative**. Pre-d20 wound/Impact ratios, quadratic or multiplicative damage formulas, SPD-era combat and other superseded mechanics are historical/archive-only; retrieve them only when the user explicitly asks for history or comparison. Older “LATEST,” “CANON,” “not yet operative” and wound-engine-preservation labels do not override this current system boundary. Preserve historical content and frozen records without applying it to normal play.
+
+This boundary does not approve every experimental HP candidate, finalize missing conversions, change prices or authorize automatic saved-sheet migration. Follow the latest specifically approved subject rule, flag gaps, and keep research separate from operative rules. See [the retrieval audit](DM_Retrieval_Audit.md) for known hazards.
 
 ## Canon precedence (highest first)
 
@@ -24,7 +30,7 @@ An assistant proposal, brainstorming transcript, worked example, or unapproved d
 - **Only canonize explicitly approved changes.** Put speculative additions in clearly labeled `PROPOSAL` sections or separate draft files, not into operative canon.
 - Preserve established names, race identities, spell and Craft ranks, **SP/MP costs**, level gates, prerequisites, affinities, handling limits, and Shimmer mechanics unless the user explicitly changes them.
 - Do not invent numeric costs, formulas, rank effects, durations, prices, or lore merely to fill gaps. Mark missing details **UNRESOLVED**.
-- Keep `SP`, attribute points, `MP`, `Gems`, and `Soul Strain` distinct.
+- Keep `SP`, `TP`, attribute points, `MP`, `Gems`, and `Soul Strain` distinct.
 - Respect existing exceptions (for example, Skillprints may count compatible Shimmer skills as purchased for zero SP, subject to their approved constraints).
 - In ordinary in-world speech, refer to magical energy by **color** (red/blue/green/white/black); reserve `mana` for technical or mechanically precise language. Cultural speech patterns are tendencies, not mandatory accents.
 - For visual work, Mystaria's identifying color is purple and the Shimmer is purple; preserve the approved **five mana symbols** and follow the global graphic animated art specification in `11_Visual_Style_Guide.md`: Direction 4 detailed ink-and-color fantasy illustration: delicate occasionally broken ink contours, sparse hatching, restrained color washes, economical expressive faces, believable clothing and equipment, grouped fur/feathers and selective detail on subtle paper texture. Race Image Origin and its Direction 4 study are linked in that guide. Prioritize race reference sheets; the earlier website illustration queue and placement requirements are deferred. This supersedes the former painterly Living Storybook rendering requirement. Never label new art or palette variations as approved without the user's explicit approval.
@@ -56,9 +62,13 @@ An assistant proposal, brainstorming transcript, worked example, or unapproved d
 - Clearly report files changed, any unresolved issues, and what still needs the user's approval.
 - State whether edits exist **only on a branch**, in an open pull request, or **merged**. Never say repository files were updated when no successful write occurred.
 
-## Mandatory Mystaria DM safeguard — wound-route viability (AUTHOR APPROVED November 15, 2026)
+## Mandatory Mystaria DM safeguard — encounter viability
 
-**When running Mystaria as a DM inside ChatGPT, check every combat encounter intended to be won by wounds *before* presenting it.** The Hero must have at least one **plausible, actually available, rules-legal way to wound the relevant enemy**, given the Hero's real inventory/abilities, Power, the target's END/armor/shield, reach, terrain, Sweep clearance and reachable coverage. Apply the strict **Impact >0.75** threshold, rather than assuming hitting implies wounding. Do not invent an exposed weak point, offer a weapon not possessed, or rely on otherwise impossible hit/target conditions. If no wound route exists, revise the enemy/setup or make **an attainable non-wounding objective** explicit in encounter design; deliberate invincible or overwhelming threats can serve escape, rescue, negotiation and survival scenes when the Hero is not required to wound them. **Winnable in principle does not mean easy or guaranteed success.** The approved owner is `22_Combat_Endurance_and_Shimmer_Guard.md`. Preserve existing stats and combat mechanics; this is an encounter-preparation requirement.
+**Before presenting a combat encounter, verify a plausible, actually available, rules-legal route to its intended victory condition.** Preserve the November 15, 2026 author's encounter-preparation safeguard using the now-authoritative additive HP/d20 rules. For a damage-based victory, check actual post-mitigation HP damage and applicable defenses with the Hero's real inventory, abilities, resources, reach, terrain, Sweep clearance and reachable coverage. Hitting alone does not guarantee damage. For status or other objectives, verify their actual requirements and attainable outcome.
+
+Do not invent an exposed weak point, equipment not possessed, or impossible hit/target conditions. If the required route is unavailable, revise the enemy/setup or make **an attainable alternative objective** explicit; overwhelming threats can support escape, rescue, negotiation or survival without requiring their defeat. **Winnable in principle does not mean easy or guaranteed success.** [Combat](22_Combat_Endurance_and_Shimmer_Guard.md) owns the mechanics; this remains a preparation requirement, not a new damage formula or balance rule.
+
+The former strict Impact threshold in this instruction belongs to superseded wound combat and must not be applied to current HP/d20 encounters. Historical wording remains in Git history and the dated subject record.
 
 ---
 
