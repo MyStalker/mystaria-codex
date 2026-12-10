@@ -1,5 +1,10 @@
 # Mystaria Master Canon Index
 
+## December 9, 2026 — AUTHOR APPROVED: universal Fabricator toolkit, tether length and hardware specializations
+
+Owner: [Orbcraft](40_Kobold_Technology_and_Orbcraft.md#december-9-2026--author-approved-fabricator-and-engineering-tool-submodules). Any complete Fabricator supports all established Fabricator skill modes; one 20-ft tether per screw. Arcane Field Emitter primary, supporting hardware and optional submodules in owner; Screw Matrix +50% capacity, Collimator +50% range, Amplifier +50% equipment Power/MP/applicable Strain, Economizer −25% MP/−10% Power, Precision +2 engineering checks, Stabilizer disruption advantage, Reclaimer −25% generated Hex, Lightweight Housing −20% baseline Weight with durability drawback, fixed-color Chromatic Conduit. Approved working relative hardware weights and qualitative color roles recorded in owner. Original detailed tool catalogue and baseline numbers not verified; prices, color numbers, durability and stacking remain open. No simulation.
+
+
 **Primary DM entry point:** [DM_Quickstart_Index.md](DM_Quickstart_Index.md). This large index remains a secondary directory and revision ledger; retrieve relevant headings instead of loading it in full. Follow [repository instructions](AGENTS.md) for precedence and approval requirements.
 
 > **Current retrieval boundary — December 6, 2026:** Use the [DM Quickstart Index](DM_Quickstart_Index.md) before this large revision-bearing manuscript. The current additive HP/d20 system governs normal play; pre-d20 wound/Impact, quadratic damage and superseded mechanics below are archive-only. Older “LATEST,” “CANON,” “prototype” or “operative wound engine” wording does not override that boundary. Use the latest specifically approved current section and its corrections; adoption does not finalize unresolved candidates or authorize saved-record migration. See [retrieval issues](DM_Retrieval_Audit.md).
