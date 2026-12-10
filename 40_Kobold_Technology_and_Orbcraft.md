@@ -1,4 +1,20 @@
-## November 27, 2026 — AUTHOR APPROVED: asymmetric technological acceleration and provisional world demographics
+## December 9, 2026 — AUTHOR APPROVED: Fabricator baseline ratings and fuel
+
+Standard finished Fabricator ratings (Weight includes matched handheld standard Codex and waste hardware):
+
+| Quality | Equipment Power | Screw capacity | Operating range (ft) | Weight |
+|---|---:|---:|---:|---:|
+| Junk | 16 | 4 | 15 | 1.5 |
+| I | 20 | 6 | 20 | 2 |
+| II | 40 | 8 | 30 | 3 |
+| III | 60 | 10 | 40 | 4 |
+| IV | 80 | 12 | 50 | 5 |
+| V | 100 | 14 | 60 | 6 |
+| VI | 120 | 16 | 70 | 6 |
+
+VI requires existing Mastercraft qualifications. This is an independent Fabricator progression, not approval of higher-Quality ordinary implement Power. Standard operation MP: ordinary tool 0.25; Hardlight Screw deployment 0.5 per screw; powered manipulation 1 per action; high-output engineering 2 per action. These tariffs are independent of Quality, subject to individual tool calibration; high-output functions exploiting higher ratings may require later approved scaling. Use actual Codex capacity, discharge, recharge and Hex rules, not a new inherent fuel pool. Matched handheld standard Codex Junk–VI capacity 3.75/7.5/11.25/15/18.75/22.5/26.25 MP. Economizer and Amplifier combine multiplicatively for applicable equipment Power and MP (both: 1.35 Power, 1.125 MP). Preserve fractions pending general rounding.
+
+Standard finished Weight allocation: primary Emitter 40%, Codex 25%, Hex management 15%, controller and screw reservoir 10%, housing 10%. Optional submodule Weight is based on standard primary Emitter Weight, not finished item Weight. Lightweight Housing reduces baseline finished Weight by 20% before optional upgrades and physical equipment HP by 25%. All eight other listed upgrades together add 90% of baseline Weight. Actual alternative components and compatibility remain subject to Orbcraft rules. Original detailed tool effects, screw replenishment, colored tether numbers, recipes, prices, exact individual tool action/MP assignments and relevant baseline physical HP remain unresolved. No simulation performed.
 
 ## December 9, 2026 — AUTHOR APPROVED: Fabricator and engineering tool submodules
 
@@ -20,6 +36,8 @@ Optional submodules specialize the single Gadget through actual hardware, Weight
 
 Chromatic Tethers retain 20 ft per screw. Red: thermal cutting/burning; Blue: precise manipulation and tension; Green: reinforced load-bearing; White: reduced powered maintenance cost; Black: exceptional tension and mechanical force at increased fuel and structural cost. Exact color effect values, damage, checks and activation/maintenance tariffs remain unresolved; no automatic recurring contact damage granted. Actual compatible supply, discharge, waste, handling, action economy and structural constraints apply. Exact baseline Power, Weight, screw capacity, range, mana consumption, durability penalty, recipes, prices and interaction/stacking order remain to calibrate. No simulation performed.
 
+
+## November 27, 2026 — AUTHOR APPROVED: asymmetric technological acceleration and provisional world demographics
 
 The Imperium inherited primitive but compatible Cipherlight and Orbcraft technology from the Serpentari era; Orbs existed then. Following the Serpentari era, Imperial technology likely declined for a few millennia, followed by prolonged stagnation; precise dates remain open. Clockwork has advanced faster than Orbcraft in recent history, despite Orbcraft's more futuristic appearance. Both are now accelerating asymmetrically. Prisminds and cybernetic augmentation are the major exceptions to Orbcraft's historically slow progress and are proposed central drivers of its contemporary acceleration. Prisminds were central to the Cogmind Crisis earlier in the clockwork industrial timeline; their future potential remains deliberately open, analogous to the transformative potential of AI. Do not infer ancient Prisminds merely from ancient Orbs, or invent new mechanical capabilities. Cybernetics may revolutionize industry on a scale comparable to the clockwork harvester, through different mechanisms. Preserve existing clockwork invention/industrialization chronology and current mechanical rules. Modern craftsmanship generally surpasses recent historical craftsmanship; a century-old pinnacle sword may compare to modern QIII, and wealthy Heroes may replace cutting-edge rifles after five years. These are illustrations, not automatic depreciation or Quality conversion rules. Ancient treasures that equal or exceed modern capabilities are generally associated with Serpentari, God War, El Dorado or comparable advanced societies; exceptions possible.
 

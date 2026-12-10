@@ -1,3 +1,7 @@
+## December 9, 2026 — AUTHOR APPROVED: Fabricator baseline ratings, operation costs and component Weight
+
+Owner: [Orbcraft](40_Kobold_Technology_and_Orbcraft.md#december-9-2026--author-approved-fabricator-baseline-ratings-and-fuel). Junk–VI Power 16/20/40/60/80/100/120, screws 4/6/8/10/12/14/16, range ft 15/20/30/40/50/60/70, Weight 1.5/2/3/4/5/6/6. Ordinary tool .25 MP, screw .5 each, powered manipulation 1/action, high-output 2/action; tool-specific calibration pending. Matched handheld Codex existing ratings retained. Weight shares Emitter/Codex/Hex/controller+reservoir/housing 40/25/15/10/10%; Lightweight Housing −25% physical HP in addition to approved Weight reduction. Multiplicative Amplifier/Economizer interaction approved. No ordinary implement progression change. Detailed tool effects, replenishment, color numbers, recipes and prices remain open. No simulation.
+
 ## December 6, 2026 — DM shared-canon navigation and current-system retrieval boundary
 
 ## December 9, 2026 — AUTHOR APPROVED: universal Fabricator toolkit, tether length and hardware specializations
