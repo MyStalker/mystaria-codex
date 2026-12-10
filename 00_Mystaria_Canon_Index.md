@@ -1,6 +1,10 @@
 # Mystaria Master Canon Index
 
 
+## December 10, 2026 — AUTHOR APPROVED: Amplifier × Economizer extends to Barrier Projectors and Hardlight
+
+Owner: [Orbcraft](40_Kobold_Technology_and_Orbcraft.md#december-10-2026--author-approved-amplifier--economizer-extends-to-barrier-projectors-and-hardlight). The multiplicative Amplifier/Economizer interaction approved for the Fabricator (December 9, 2026) also applies to Barrier Projectors and Hardlight: the two modules' effects multiply. Barrier Projector with both: 1.35× BR and 1.125× operating cost. Hardlight: the product of its approved module effects (1.35× Power, 1.125× MP under the shared optional module references). Resolves the open question of whether the Fabricator approval extended beyond the Fabricator; Barrier Projectors previously had no approved combined result. Duplicate equivalent modules still do not stack. Unresolved: dual-field Emitter with either module, whether the shared module references apply to each Hardlight form and which ratings count as applicable Power, Hardlight module Weight/recipes/prices. No simulation.
+
 ## December 9, 2026 — AUTHOR APPROVED: Fabricator baseline ratings, operation costs and component Weight
 
 Owner: [Orbcraft](40_Kobold_Technology_and_Orbcraft.md#december-9-2026--author-approved-fabricator-baseline-ratings-and-fuel). Junk–VI Power 16/20/40/60/80/100/120, screws 4/6/8/10/12/14/16, range ft 15/20/30/40/50/60/70, Weight 1.5/2/3/4/5/6/6. Ordinary tool .25 MP, screw .5 each, powered manipulation 1/action, high-output 2/action; tool-specific calibration pending. Matched handheld Codex existing ratings retained. Weight shares Emitter/Codex/Hex/controller+reservoir/housing 40/25/15/10/10%; Lightweight Housing −25% physical HP in addition to approved Weight reduction. Multiplicative Amplifier/Economizer interaction approved. No ordinary implement progression change. Detailed tool effects, replenishment, color numbers, recipes and prices remain open. No simulation.

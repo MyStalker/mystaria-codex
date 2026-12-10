@@ -1,3 +1,14 @@
+## December 10, 2026 — AUTHOR APPROVED: Amplifier × Economizer extends to Barrier Projectors and Hardlight
+
+The approved Fabricator rule that Economizer and Amplifier combine multiplicatively for applicable equipment Power and MP (December 9, 2026, above) **also applies to Barrier Projectors and Hardlight**. One Amplifier and one Economizer on the same equipment multiply their effects rather than adding them.
+
+| Equipment | Amplifier | Economizer | Both |
+|---|---|---|---|
+| Barrier Projector | +50% BR, +50% operating cost | −10% BR, −25% operating cost | 1.35× BR, 1.125× operating cost |
+| Hardlight | The approved Amplifier effect for that Hardlight equipment | The approved Economizer effect for that Hardlight equipment | The product of the two; with the shared optional module references (Amplifier +50% Power and MP, Economizer −10% Power and −25% MP) this is 1.35× Power, 1.125× MP |
+
+Preserve fractions pending general rounding. The existing "no duplicate stacking of equivalent effects" boundary still applies: two Amplifiers or two Economizers do not stack. This ruling sets how the two modules combine; it does not itself approve new per-module Hardlight values. **UNRESOLVED:** a second dual-field Emitter combined with either module; whether the shared optional module references apply to each Hardlight Armor/Shield/Weapon form and which Hardlight ratings count as "applicable equipment Power" for each form; Amplifier/Economizer Weight, recipes and prices for Hardlight hardware. No simulation.
+
 ## December 9, 2026 — AUTHOR APPROVED: Fabricator baseline ratings and fuel
 
 Standard finished Fabricator ratings (Weight includes matched handheld standard Codex and waste hardware):
