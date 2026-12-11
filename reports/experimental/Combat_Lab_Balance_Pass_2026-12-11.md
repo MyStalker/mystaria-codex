@@ -72,7 +72,7 @@ The round 3 sweeps show that every remaining single-number move changes the mean
 | Deflection Evasion (Medium) | +2 | +1 | Honed-Deflect won 57–67% at L1–25 before. Only Medium was tested, so Light and Heavy stay open. |
 | INT magical contribution bands | 1 / 1.5 / 2 per point (bands at 50 and 100) | 1.25 / 1.25 / 1.5 | The caster won 29–31% at L10–25 before. |
 | Attribute Evasion | floor((DEX + END)/20) | floor((DEX + END)/16) | Helped at every round 1 level swept. |
-| Armor training per rank | Experimental lab value, flat per rank | 2 / 3 / 4 / 6 / 8 / 12 at L1 / 5 / 10 / 25 / 50 / 100, linear between | The heavy-armor build was weak at L25, L50 and L100 (36–39%). Strong AR is still experimental in canon. |
+| Armor training per rank | Lab ordinary policy: 1 AR per rank at every level | 2 / 3 / 4 / 6 / 8 / 12 at L1 / 5 / 10 / 25 / 50 / 100, linear between | The heavy-armor build was weak at L25, L50 and L100 (36–39%). This curve is the lab's existing "strong AR" variant from job `ba931a10…0011`, which canon still lists as experimental. |
 | Equipment armor rating | As catalogued | ×0.875 | Round 3: helped at L25, L75 and L100, was neutral at L10 and L50, and cost 0.7 at L5. |
 | Accuracy training prices | Lab ladder (2 TP for ranks 1–4, quadratic bands after) | ×1.5, rounded up | Helped at L10–25 in round 1 and keeps Accuracy closer to Agility prices. |
 | HP per training rank | Lab schedule, 10 at L1 rising to 30 at L25 | ×0.85 (8.5 rising to 25.5) | Offsets the armor and Hulking cuts so HP-heavy builds don't take over. |
