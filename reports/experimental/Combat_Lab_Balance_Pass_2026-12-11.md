@@ -91,3 +91,32 @@ The round 3 sweeps show that every remaining single-number move changes the mean
 - **The AR-specialist** (80% of training in armor) stays under 10% from L10 up under every setting tried, consistent with the Nov 26 note that armor-specialist spending remains open. Is that build meant to be viable?
 - **Honed-Deflect at L1** is still 62%. Cutting Deflection or Honed fixes L1 but hurts L5–75.
 - **Hulking caps at L50–75:** raising them by about 15% helped in round 3 (−0.6 to −0.8 points). This is a candidate for the next round.
+
+## Rounds 4–5 update: armor investment and equal Accuracy/Agility prices
+
+At the author's request, round 4 started from C6b and tested stronger armor investment, plus fully equal Accuracy and Agility price ladders per the Nov 27 direction. A 13th build was added: a "tank" with 50% of its training in armor (25% Accuracy, 25% damage). The scores below still leave out the tank and the 80% AR-specialist. Evidence: round 4 jobs `ee016579-19a5-4406-bea2-de8b9b4b9650` (armor), `6b9555b6-036a-4b42-8deb-15d1c64a207c` (prices), `dd0c52c7…` and `20b82012…` (sweeps); round 5 jobs `932b4c08-caa6-4fc4-817d-a63923adef6d` (validation), `02b87856…` and `a216764e…` (sweeps). 400 trials per pairing for validation.
+
+**Findings.**
+
+- **Armor investment is a cliff.** The specialist stays near zero until armor nearly cancels incoming damage, and then it dominates. Doubling armor training took the 80% build from under 10% to 63–73% at L50+. Moderate buffs work only when paired with less equipment armor, so the heavy-armor build doesn't run away.
+- **Equal ladders cost balance on their own.** C6b scored 6.75. With both stats on the Agility (Upgrade 3.1) ladder it scored 7.40, and the other equal options scored 7.76–9.89. Evasion builds take over at L75–100 unless Accuracy per attribute point rises.
+
+**Round 5 result (13-build roster):** C6b 7.59; candidate **C8 6.63**.
+
+| Build | Rule set | L1 | L5 | L10 | L25 | L50 | L75 | L100 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Tank (50% armor) | C6b | 44.1 | 34.6 | 30.0 | 22.7 | 22.1 | 22.4 | 23.6 |
+| Tank (50% armor) | C8 | 41.0 | 46.6 | 39.8 | 45.4 | 34.4 | 45.6 | 52.5 |
+| AR-specialist (80%) | C6b | 44.1 | 32.0 | 7.7 | 0.8 | 2.3 | 3.1 | 7.6 |
+| AR-specialist (80%) | C8 | 41.0 | 45.8 | 17.5 | 27.2 | 24.3 | 21.0 | 30.7 |
+
+**C8 = C6b with these changes:**
+
+| Area | C6b | C8 |
+|---|---|---|
+| Armor training per rank | 2 / 3 / 4 / 6 / 8 / 12 at L1 / 5 / 10 / 25 / 50 / 100 | 3 / 5 / 8 / 12 / 14 / 17 |
+| Equipment armor rating | ×0.875 | ×0.5 |
+| Accuracy and Agility training prices | Accuracy: lab ladder ×1.5; Agility: Upgrade 3.1 ladder | **Both on the Upgrade 3.1 ladder** (2/8/14/22/32/44/58/74 TP per two ranks), equal as the Nov 27 direction asks |
+| Attribute Accuracy | floor((STR + DEX)/20) | (STR + DEX) × 0.05625, about /17.8; a round /18 is untested |
+
+**Remaining issues for C8:** at L1, Honed-Deflect (66%), Hulking-STR (65%) and Barbarian (62%) run hot. Health falls to 34% at L100, and Accuracy reaches 65% at L75. Sweeps around the round 5 candidates suggest less base HP at L10 and a higher Evasion coefficient at L100. Equipment armor at ×0.5 halves catalogue AR, and that interacts with Deflection's 50% equipment AR rule. Both need an author decision before any catalogue change.
