@@ -1,5 +1,9 @@
 > **Current retrieval boundary — December 6, 2026:** Use the [DM Quickstart Index](DM_Quickstart_Index.md) before this large revision-bearing manuscript. The current additive HP/d20 system governs normal play; pre-d20 wound/Impact, quadratic damage and superseded mechanics below are archive-only. Older “LATEST,” “CANON,” “prototype” or “operative wound engine” wording does not override that boundary. Use the latest specifically approved current section and its corrections; adoption does not finalize unresolved candidates or authorize saved-record migration. See [retrieval issues](DM_Retrieval_Audit.md).
 
+## December 11, 2026 — AUTHOR CLARIFICATION: Hulking doubles only the marginal STR contribution
+
+"Hulking doubles that contribution" (November 26 rebase compensation) means the Hulking weapon adds the **marginal STR curve contribution** (1 per point through 50, 1.5 through 100, 2 above) a second time. The flat base 10 of the conventional STR-derived contribution is **not** doubled. Hulking's other approved terms (working nominal weapon contribution, ×1.5 Weight, strict accuracy caps 8 at L25 reference and 16 at L100 reference) are unchanged by this clarification. A separate numerical balance proposal from the same date is **NOT CANON**: see [Combat Lab balance pass, rounds 1–3](reports/experimental/Combat_Lab_Balance_Pass_2026-12-11.md).
+
 ## December 1, 2026 — HP-era Toxicity supersession
 
 See [Lovecraft and Alchemy](42_Chyrin_Lovecraft_and_Alchemy.md) for the approved new point-based Toxicity status, dynamic thresholds, healing costs and Shimmer bypass. Old wound/percentage Toxicity rules below are historical where replaced; exact mana restoration and special scar conversion remain unresolved.
