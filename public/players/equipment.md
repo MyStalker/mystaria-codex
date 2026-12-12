@@ -46,18 +46,18 @@ Ordinary conventional melee weapons, armor and shields use shared Weight rather 
 ::: detail Honed and Hulking weapons
 **Honed** weapons trade striking power for accuracy through careful balance. They retain the Weight of equivalent conventional weapons and require applicable DEX Handling.
 
-**Hulking** weapons are heavier and emphasize very large blows. Their working design increases the STR-derived damage contribution and constrains accuracy. They do not have a universal STR entry gate: an END-focused fighter may carry a heavy weapon by forgoing armor.
+**Hulking** weapons are heavier and emphasize very large blows. They add your marginal STR damage contribution a second time (not the flat base 10), with no extra weapon-rating bonus. Your total Accuracy with a Hulking weapon is capped at 1 at level 1, 2.5 at level 10, 5 at level 25 and 14 at level 100. Between those levels the cap rises steadily; round it down. They do not have a universal STR entry gate: an END-focused fighter may carry a heavy weapon by forgoing armor.
 
 Honed weapons use the working effective DEX Handling ladder 6/18/32/46/60 at Quality I–V. Junk cannot have these specialties. Hulking Weight is 150% of ordinary Weight. Deflection armor replaces its conventional Weight with an equal DEX Handling requirement; it consumes no armor Weight. Exact Quality Weight progression is being reconciled. Choose the finished item profile supplied by your GM.
 :::
 
 ## Armor
 
-Armor Rating reduces eligible incoming physical damage after penetration. Better conventional protection costs Weight. Use a single armor ensemble of the chosen class; the old Partial/Standard/Full coverage and armor hit-location rules are suspended for current play.
+Armor Rating reduces eligible incoming physical damage after penetration. Worn armor contributes **half its catalogued AR**. Armor training adds 3 AR per rank at level 1, rising to 5 at level 5, 8 at level 10, 12 at level 25, 14 at level 50 and 17 at level 100. Owned ranks always use your current level's value. Better conventional protection costs Weight. Use a single armor ensemble of the chosen class; the old Partial/Standard/Full coverage and armor hit-location rules are suspended for current play.
 
 Light, Medium, and Heavy identify protection choices. They are not automatic character-level restrictions. Your actual Weight budget, handling, availability, and item profile determine what you can equip.
 
-**Deflection armor** trades some equipment Armor Rating for Evasion. It retains half its equipment-derived AR and adds +1/+2/+3 Evasion for Light/Medium/Heavy. Armor training still contributes its full benefit. Its Handling equals the Weight of the corresponding conventional armor; the armor itself costs no Weight.
+**Deflection armor** trades some equipment Armor Rating for Evasion. It retains half its equipment-derived AR and adds +1/+1/+3 Evasion for Light/Medium/Heavy (Light and Heavy still being tested). Armor training still contributes its full benefit. Its Handling equals the Weight of the corresponding conventional armor; the armor itself costs no Weight.
 
 ## Weight and handling
 

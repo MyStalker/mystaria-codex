@@ -73,6 +73,8 @@ In the current HP/d20 Hero game, a newly created level-1 Hero receives **2 alloc
 
 ## November 26, 2026 — AUTHOR APPROVED: rebase compensation finalization
 
+> **December 12, 2026 update:** INT-derived magical contribution now uses marginal INT bands 1.25/1.25/1.5, Hulking doubles only the marginal STR contribution (not the base 10), and the Accuracy/Agility attribute foundations changed. See [Combat: working balance candidate C8](22_Combat_Endurance_and_Shimmer_Guard.md#december-12-2026--author-approved-working-balance-candidate-c8-combat-lab-rounds-15).
+
 Apply the +10 compensation to ordinary natural capacity before existing racial capacity multipliers, retaining Soul Strain and affinity rules. Moontouched usable natural MP remains hard-capped at zero, but the +10 is included in Soul Strain capacity accounting. Drakyn have a natural maximum MP and recover only by consuming Starspawn, never by resting.
 
 For the practical noncombat waist-height lift benchmark, pounds = 100 × (max(0,effective STR+10)/15)^2. Restore the removed offset in other legacy noncombat benchmarks dependent on that old scale, not in separately compensated combat equations; exact other benchmark conversions remain open.

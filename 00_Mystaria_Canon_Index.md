@@ -1,6 +1,14 @@
 # Mystaria Master Canon Index
 
 
+## December 12, 2026 — Working balance candidate C8 adopted
+
+Owner: [Combat](22_Combat_Endurance_and_Shimmer_Guard.md#december-12-2026--author-approved-working-balance-candidate-c8-combat-lab-rounds-15). Current working Hulking caps, Deflection, INT bands, Accuracy/Agility foundations and prices, armor training, equipment AR scaling and HP per rank. Evidence: [Combat Lab balance pass](reports/experimental/Combat_Lab_Balance_Pass_2026-12-11.md).
+
+## December 11, 2026 — Hulking clarification and Combat Lab balance proposal
+
+Owner: [Combat](22_Combat_Endurance_and_Shimmer_Guard.md#december-11-2026--author-clarification-hulking-doubles-only-the-marginal-str-contribution). AUTHOR CLARIFICATION: Hulking doubles only the marginal STR contribution, not the base 10. NOT CANON: numerical balance proposal C6b with study evidence in [Combat Lab balance pass](reports/experimental/Combat_Lab_Balance_Pass_2026-12-11.md).
+
 ## December 10, 2026 — AUTHOR APPROVED: Amplifier × Economizer extends to Barrier Projectors and Hardlight
 
 Owner: [Orbcraft](40_Kobold_Technology_and_Orbcraft.md#december-10-2026--author-approved-amplifier--economizer-extends-to-barrier-projectors-and-hardlight). The multiplicative Amplifier/Economizer interaction approved for the Fabricator (December 9, 2026) also applies to Barrier Projectors and Hardlight: the two modules' effects multiply. Barrier Projector with both: 1.35× BR and 1.125× operating cost. Hardlight: the product of its approved module effects (1.35× Power, 1.125× MP under the shared optional module references). Resolves the open question of whether the Fabricator approval extended beyond the Fabricator; Barrier Projectors previously had no approved combined result. Duplicate equivalent modules still do not stack. Unresolved: dual-field Emitter with either module, whether the shared module references apply to each Hardlight form and which ratings count as applicable Power, Hardlight module Weight/recipes/prices. No simulation.

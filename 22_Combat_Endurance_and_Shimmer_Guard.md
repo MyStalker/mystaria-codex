@@ -1,5 +1,29 @@
 > **Current retrieval boundary — December 6, 2026:** Use the [DM Quickstart Index](DM_Quickstart_Index.md) before this large revision-bearing manuscript. The current additive HP/d20 system governs normal play; pre-d20 wound/Impact, quadratic damage and superseded mechanics below are archive-only. Older “LATEST,” “CANON,” “prototype” or “operative wound engine” wording does not override that boundary. Use the latest specifically approved current section and its corrections; adoption does not finalize unresolved candidates or authorize saved-record migration. See [retrieval issues](DM_Retrieval_Audit.md).
 
+## December 12, 2026 — AUTHOR APPROVED: working balance candidate C8 (Combat Lab rounds 1–5)
+
+The author adopts Combat Lab balance candidate **C8** as the current working HP/d20 numbers "for now". These supersede the conflicting earlier current-system values listed below; preserve frozen historical engines and saved sheets (no automatic migration or TP refunds). Evidence, method and stand-ins: [Combat Lab balance pass](reports/experimental/Combat_Lab_Balance_Pass_2026-12-11.md). Validation was in stationary one-on-one Hero duels (13 representative builds, levels 1–100). The mean distance from a 50% universal win rate fell from 7.59 (C6b) and 10.3 (the previous working numbers with the Dec 11 Hulking reading) to **6.63**.
+
+**Hulking.** Remove the working +25% nominal weapon contribution (the tested +0.7×WR term). Hulking still doubles only the marginal STR contribution (December 11 clarification) and keeps ×1.5 Weight and no universal STR gate. Strict accuracy caps: **1 at level 1, 2.5 at level 10, 5 at level 25, 14 at level 100** (tested by character level), interpolated linearly between anchors and rounded down when applied. This supersedes the caps of 8 at the L25 reference and 16 at the L100 reference, and resolves the open intermediate caps for current play.
+
+**Deflection.** Medium Deflection adds **+1 Evasion** (was +2). Light (+1) and Heavy (+3) were not separately tested and remain the working values pending testing (**UNRESOLVED**). Deflection still keeps half its equipment-derived AR (after the equipment-AR scaling below) and full trained AR. Honed accuracy is unchanged.
+
+**INT-derived magical contribution.** 10 + marginal INT at **1.25 per point through 50, 1.25 through 100, 1.5 above**, extending the first band linearly to −10. This supersedes INT's use of the STR curve (1/1.5/2) in the November 26 rebase compensation. STR and END curves are unchanged.
+
+**Attribute foundations of Accuracy and Agility.** Physical Accuracy contribution floor((effective STR + effective DEX) × 0.05625); magical Accuracy contribution floor((effective INT + effective DEX) × 0.05625); Agility contribution **floor((effective DEX + effective END) / 16)**. These replace the /20 foundations. Purchased bonuses add separately as before.
+
+**Accuracy and Agility prices.** Universal Accuracy and Agility both use the **November 23 Upgrade 3.1 evasion price ladder**, including its continuation: 2 TP per rank for ranks 1–4, then 8/14/22/32/44/58/74 TP per rank for each successive pair of ranks 5–18. This satisfies the November 27 direction to test equal prices first and selects that ladder for both.
+
+**Armor.** Armor training grants per rank **3 / 5 / 8 / 12 / 14 / 17 AR at levels 1 / 5 / 10 / 25 / 50 / 100**, interpolated linearly. Owned ranks use the current-level benefit. Worn-armor equipment AR is applied at **×0.5** of its catalogued value; catalogue tables are not rewritten. Shields, machine plating and magical resistance are not covered (**UNRESOLVED**).
+
+**HP training benefit.** HP per purchased rank **8.5 at level 1 rising linearly to 25.5 at level 25, and 25.5 thereafter**. The purchased-HP ceiling (1.5 × natural HP + k(L) × S) is unchanged.
+
+**Tested alongside, not newly approved:** the lab's HP price ladder (1 TP for ranks 1–4, 2 TP for ranks 5–8, then the original ladder), the original-schedule prices for armor and damage training and the existing physical damage training schedule. Price ladders for those statistics remain **UNRESOLVED**. Open balance notes: at level 1, Honed-Deflect, Hulking-STR and Barbarian run hot (62–66%). Health falls to 34% at L100. Accuracy reaches 65% at L75. Movement, groups, objectives and Orbcraft equipment are untested.
+
+## December 11, 2026 — AUTHOR CLARIFICATION: Hulking doubles only the marginal STR contribution
+
+"Hulking doubles that contribution" (November 26 rebase compensation) means the Hulking weapon adds the **marginal STR curve contribution** (1 per point through 50, 1.5 through 100, 2 above) a second time. The flat base 10 of the conventional STR-derived contribution is **not** doubled. Hulking's other approved terms (working nominal weapon contribution, ×1.5 Weight, strict accuracy caps 8 at L25 reference and 16 at L100 reference) are unchanged by this clarification. A separate numerical balance proposal from the same date is **NOT CANON**: see [Combat Lab balance pass, rounds 1–3](reports/experimental/Combat_Lab_Balance_Pass_2026-12-11.md).
+
 ## December 1, 2026 — HP-era Toxicity supersession
 
 See [Lovecraft and Alchemy](42_Chyrin_Lovecraft_and_Alchemy.md) for the approved new point-based Toxicity status, dynamic thresholds, healing costs and Shimmer bypass. Old wound/percentage Toxicity rules below are historical where replaced; exact mana restoration and special scar conversion remain unresolved.
