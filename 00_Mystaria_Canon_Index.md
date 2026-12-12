@@ -1,6 +1,10 @@
 # Mystaria Master Canon Index
 
 
+## December 12, 2026 — Working balance candidate C8 adopted
+
+Owner: [Combat](22_Combat_Endurance_and_Shimmer_Guard.md#december-12-2026--author-approved-working-balance-candidate-c8-combat-lab-rounds-15). Current working Hulking caps, Deflection, INT bands, Accuracy/Agility foundations and prices, armor training, equipment AR scaling and HP per rank. Evidence: [Combat Lab balance pass](reports/experimental/Combat_Lab_Balance_Pass_2026-12-11.md).
+
 ## December 11, 2026 — Hulking clarification and Combat Lab balance proposal
 
 Owner: [Combat](22_Combat_Endurance_and_Shimmer_Guard.md#december-11-2026--author-clarification-hulking-doubles-only-the-marginal-str-contribution). AUTHOR CLARIFICATION: Hulking doubles only the marginal STR contribution, not the base 10. NOT CANON: numerical balance proposal C6b with study evidence in [Combat Lab balance pass](reports/experimental/Combat_Lab_Balance_Pass_2026-12-11.md).

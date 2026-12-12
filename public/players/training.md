@@ -69,13 +69,13 @@ Add this bonus after your racial mana-capacity calculation. The same reservoir s
 | **Movement and other supported training** | Particular capabilities defined by the table's selected rules. |
 
 ::: detail Attribute contributions to Accuracy and Agility
-These are the training-system foundation formulas. Purchased bonuses are added separately; the same Accuracy purchase applies to both attack formulas. Exact Strength-only Poise conversion and final Accuracy/Agility price ladders remain to be calibrated.
+These are the training-system foundation formulas. Purchased bonuses are added separately; the same Accuracy purchase applies to both attack formulas. Exact Strength-only Poise conversion remains to be calibrated. Accuracy and Agility share one price ladder: 2 TP per rank for ranks 1–4, then 8, 14, 22, 32, 44, 58 and 74 TP per rank for each following pair of ranks.
 
 | Statistic | Attribute contribution |
 |---|---|
-| Physical accuracy | floor((effective STR + effective DEX) / 20) |
-| Magical accuracy | floor((effective INT + effective DEX) / 20) |
-| Agility | floor((effective DEX + effective END) / 20) |
+| Physical accuracy | floor((effective STR + effective DEX) × 0.05625) |
+| Magical accuracy | floor((effective INT + effective DEX) × 0.05625) |
+| Agility | floor((effective DEX + effective END) / 16) |
 
 There is no automatic flat level bonus in this training foundation. Equipment, statuses, and temporary effects apply under their own rules.
 :::
@@ -88,6 +88,6 @@ You can specialize through attributes, TP, equipment, or a mixture. Those choice
 
 ## Check the menu with your GM
 
-The full training price list and HP-per-rank schedule are still being calibrated. Use one declared menu for your table. Use the selected menu your GM supplies for actual purchases.
+HP training adds 8.5 HP per rank at level 1, rising steadily to 25.5 at level 25 and staying there. Prices for HP, armor and damage training are still being calibrated. Use one declared menu for your table. Use the selected menu your GM supplies for actual purchases.
 
 When a benefit scales with level, owned ranks use your **current-level** benefit; buying early should not require repurchasing the same rank. Check HP caps before spending on a rank that may be partly or wholly ineffective. Gear changes do not automatically refund previous TP purchases.

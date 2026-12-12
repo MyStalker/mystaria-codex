@@ -1,6 +1,8 @@
 # Combat Lab balance pass, rounds 1–3 — December 11, 2026
 
-**NUMERICAL PROPOSAL FOR AUTHOR REVIEW, NOT CANON.** This report records win-rate studies run on the installed Combat Lab (research-1 engine, worker 4.0.0) and the number changes they support. Nothing here changes operative rules until the author approves it. The one exception is the Hulking clarification in the changelog entry of the same date, which the author confirmed on December 11, 2026.
+**Status update, December 12, 2026:** the author adopted candidate **C8** (rounds 4–5 below) as the current working numbers. See [Combat](../../22_Combat_Endurance_and_Shimmer_Guard.md#december-12-2026--author-approved-working-balance-candidate-c8-combat-lab-rounds-15). Earlier candidates (C5, C6b) in this report are research history.
+
+**Originally filed as a numerical proposal for author review.** This report records win-rate studies run on the installed Combat Lab (research-1 engine, worker 4.0.0) and the number changes they support. Nothing here changes operative rules until the author approves it. The one exception is the Hulking clarification in the changelog entry of the same date, which the author confirmed on December 11, 2026.
 
 ## Method
 
