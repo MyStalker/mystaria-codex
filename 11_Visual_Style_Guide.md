@@ -1,5 +1,9 @@
 # Mystaria — Visual Style Guide and Approved Mana Emblems
 
+### December 14, 2026 — Centaur anatomy (author-approved)
+
+Depict ordinary Centaurs with the upper body of an anthropomorphic horse: one equine head with a horse muzzle, an upright torso and two arms with hands, joined to the established four-legged equine lower body. This supersedes earlier human-headed depictions. The equine skull applies to skeletal art as well. Preserve the existing rendering direction and the separate fully equine Firstshaped Pony form. See [Centaurs and Smithcraft](07_Centaurs_and_Smithcraft.md).
+
 ### November 8, 2026 — Approved Kharak master character reference (CANON ART)
 
 **APPROVED MASTER ART:** The user's chosen **second character-sheet image** titled *Kharak — Rexfolk of the Imperium*, showing a dominant full-body white-scaled, gold-marked red-eyed female Kharak with dark industrial Imperial attire, giant manufactured sword, long cape-style coat, smooth strong tail, scaled clawed bare feet, crest, fitted chained Claspjaw, expression sketches, anatomy turnarounds, and detail/palette inset. Exact approved original PNG is saved to the user's **persistent Library**, `/Mystaria/Approved_Art/Mystaria_Kharak_Approved_Master_Reference_White_Gold.png`. **Use this artwork as the primary visual reference** for future Kharak racial depictions, while allowing established natural red, blue, deep-green and other variation; the model outfit/color combination is an approved example, not a universal uniform. This approval establishes **visual** style and anatomy, not stats, item costs or a specific character's life history. The separate author-approved *Claspjaw* chained technical drawing remains authoritative for precise collar construction and fittings. Note: the PNG itself is **not yet tracked in GitHub**; the repository carries this reference and file locator.

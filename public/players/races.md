@@ -16,7 +16,7 @@ Race shapes your anatomy, inherited gifts, cultural expectations, and possible m
 | **Driders** | Two arms, six spider legs, and four pupil-less eyes. | Imposing anatomy, sacred silk traditions, and devotion to Arrest. |
 | **Untouched Serpentari** | Humanoid Serpentari, distinct from the ancient true serpents. | A character shaped by that inheritance without the ancient true form. |
 | **Kharak — Rexfolk** | Powerful upright tyrannosaur people with humanoid arms and hands. | Imperial service, Warclans, martial traditions, and personal Tattao. |
-| **Centaurs** | Equine-bodied people renowned for smithwork and engineering. | Anvilcant, crafted equipment, and clockwork. |
+| **Centaurs** | Horsefolk with an equine head, upright torso and two hands above a four-legged horse body; renowned for smithwork and engineering. | Anvilcant, crafted equipment, and clockwork. |
 
 These thirteen races have established player-stat references. The HP/training starting conversion still needs your GM's selected sheet; do not copy an old Speed score into Skill automatically.
 

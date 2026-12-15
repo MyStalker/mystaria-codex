@@ -1,5 +1,9 @@
 # Mystaria Master Canon Index
 
+## December 14, 2026 — Centaur horsefolk anatomy
+
+[Centaurs and Smithcraft](07_Centaurs_and_Smithcraft.md) owns the updated anatomy: an equine-headed, anthropomorphic horse upper body joined to the existing four-legged equine lower body. Earlier human-headed descriptions are superseded. The [changelog](10_Canon_Changelog.md#december-14-2026--author-approved-centaur-horsefolk-anatomy) records the scope; Firstshaped Ponies and mechanics are unchanged.
+
 
 ## December 12, 2026 — Working balance candidate C8 adopted
 
